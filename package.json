@@ -130,7 +130,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "cypress run",
+    "test:e2e": "cypress run --config excludeSpecPattern=cypress/e2e/website.cy.js",
     "test:e2e:open": "cypress open",
     "test:e2e:website": "cross-env CYPRESS_BASE_URL=http://127.0.0.1:8787 cypress run --spec cypress/e2e/website.cy.js",
     "tauri": "tauri",
