@@ -1,0 +1,114 @@
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+
+# dotenv environment variables files
+.env.*
+.env
+!.env.example
+
+# VS Code settings
+.vscode/
+
+# Sonarlint settings
+.sonarlint/
+
+# SonarScanner CLI working directory
+.scannerwork/
+
+# Claude settings
+.claude/settings.local.json
+
+# Claude Code git worktrees (local checkouts, not part of the tracked codebase)
+.claude/worktrees/
+
+# MCP server config
+.mcp.json
+
+# Game assets (stored in Cloudflare R2, not in git)
+resources/
+
+# Local assets version marker
+.resources-version
+
+# Temp output of the asset packaging scripts
+.package-assets-tmp/
+
+# Coverage
+coverage/
+*.lcov
+.vitest-coverage/
+
+# Test reports (JUnit XML written by Vitest in CI)
+reports/
+
+# Vite build output
+dist/
+
+# bundle-optimizer report (pnpm run build:analyze)
+stats.html
+
+# Cypress (E2E run artefacts)
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/
+
+# Legacy game engine: FF5's code, all rights reserved. It stays on disk (the dev server and the legacy-engine
+# plugin read it) but must never be committed or redistributed.
+src/js/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Sentry Config File
+.env.sentry-build-plugin
+
+# Android signing (never commit the keystore! or its credentials)
+src-tauri/keystore.properties
+
+# Wrangler local state (wrangler dev)
+.wrangler/
+
+# File for extension Claude Code
+skill-nudge-state
+.claude-md-backup/
+
+# Spck CLI project data
+.spck-editor/
+
+# Untouched originals kept while migrating legacy scripts (legacy-to-esm skill)
+.legacy-reference/
+
+# Tauri / Rust / Android build output and generated files
+src-tauri/target/
+src-tauri/gen/schemas/
+src-tauri/plugins/**/android/build/
+src-tauri/plugins/**/android/.gradle/
+src-tauri/plugins/**/android/.tauri/
+# Only the hand-edited files of the generated Android project are tracked.
+# Each parent directory must be re-included, then its content ignored again:
+# Git never looks inside an ignored directory.
+src-tauri/gen/android/*
+!src-tauri/gen/android/build.gradle.kts
+!src-tauri/gen/android/gradle.properties
+!src-tauri/gen/android/gradle/
+src-tauri/gen/android/gradle/*
+!src-tauri/gen/android/gradle/wrapper/
+src-tauri/gen/android/gradle/wrapper/*
+!src-tauri/gen/android/gradle/wrapper/gradle-wrapper.properties
+!src-tauri/gen/android/buildSrc/
+src-tauri/gen/android/buildSrc/*
+!src-tauri/gen/android/buildSrc/build.gradle.kts
+!src-tauri/gen/android/buildSrc/gradle.lockfile
+!src-tauri/gen/android/app/
+src-tauri/gen/android/app/*
+!src-tauri/gen/android/app/build.gradle.kts
+!src-tauri/gen/android/app/gradle.lockfile
+!src-tauri/gen/android/app/src/
+src-tauri/gen/android/app/src/*
+!src-tauri/gen/android/app/src/main/
+*.jks
+*.keystore

@@ -1,0 +1,5 @@
+The original HatMP game was developed by FF5 (https://www.patreon.com/cw/FF5).
+
+No licence is granted for the original content (code, story, artwork): all
+rights remain with its authors. It is distributed in this repository with the
+permission of FF5. Do not redistribute it without the authors' consent.
