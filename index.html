@@ -1,0 +1,558 @@
+<!-- htmlhint meta-description-require:false,href-abs-or-rel:false -->
+<!--
+  SPDX-FileCopyrightText: 2026 FF5 (https://www.patreon.com/cw/FF5)
+  SPDX-FileCopyrightText: 2026 Codyxander
+  SPDX-License-Identifier: Apache-2.0 AND LicenseRef-FF5-All-Rights-Reserved
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="rating" content="adult">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="FF5, Codyxander">
+    <meta name="application-name" content="HatMP">
+    <meta name="theme-color" content="#f5f5f5" media="(prefer-color-scheme: light)">
+    <meta name="theme-color" content="#1a1a1a" media="(prefer-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <title>HatMP</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon.png" type="image/png">
+    <script src="src/main.ts" type="module"></script>
+  </head>
+  <body>
+    <main id="main-content" tabindex="-1">
+      <dialog id="age-gate" class="age-gate" role="alertdialog" closedby="none" open aria-labelledby="age-gate-heading" aria-describedby="age-gate-message">
+        <h2 id="age-gate-heading">Age Verification</h2>
+        <p id="age-gate-message">
+          <strong>
+            This game contains explicit adult content and is intended for adults only. You must be 18 years old or older (or the age of majority in your country of residence) to play this game. Please confirm below whether you meet this requirement.
+          </strong>
+        </p>
+        <div class="age-gate-button">
+          <button type="button" id="age-gate-adult" class="age-gate-btn age-gate-btn-confirm" autofocus>I am of age</button>
+          <button type="button" id="age-gate-minor" class="age-gate-btn age-gate-btn-quit">I am a minor</button>
+        </div>
+      </dialog>
+
+      <section class="settings-page">
+        <div id="home-view" class="home-view">
+          <h1 id="home-heading" tabindex="-1">HatMP</h1>
+          <section class="authorization" aria-labelledby="authorization-message">
+            <p id="authorization-message">
+              <strong>
+                This version is distributed with the permission of the original developer, namely FF5.
+              </strong>
+            </p>
+            <p id="modifications-message">
+              The original code and content come from the game by FF5. Codyxander has made modifications to adapt it to this version.
+            </p>
+          </section>
+          <button id="settings-open" class="settings-open" type="button" aria-label="Settings">⚙️</button>
+          <button id="play-game" class="play-game" type="button" disabled>Play</button>
+        </div>
+        <div id="settings-view" class="settings-view" hidden>
+          <button id="settings-back" class="settings-back" type="button">Back</button>
+          <h2 id="settings-heading" tabindex="-1">Settings</h2>
+          <div class="language-picker">
+            <label for="lang-select"><span aria-hidden="true">🌐</span> <span>Language</span></label>
+            <select id="lang-select" name="language">
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="it">Italiano</option>
+              <option value="es">Español</option>
+              <option value="pt">Português</option>
+            </select>
+          </div>
+        </div>
+        <section class="developer-links" aria-labelledby="developer-heading">
+          <h3 id="developer-heading">Original developer (FF5)</h3>
+            <a href="https://patreon.com/FF5" target="_blank" rel="noopener noreferrer">FF5 on Patreon</a>
+          </section>
+      </section>
+
+      <div id="asset-sync-screen" class="asset-sync-screen" hidden>
+        <output id="asset-sync-message">Downloading assets...</output>
+        <div class="asset-sync-progress-track">
+          <progress id="asset-sync-progress-bar" class="asset-sync-progress-bar" aria-labelledby="asset-sync-message" max="100" value="0"></progress>
+        </div>
+        <p id="asset-sync-percent">0%</p>
+        <button type="button" id="asset-sync-retry" hidden>Retry</button>
+      </div>
+
+      <dialog id="update-dialog" class="update-dialog" aria-labelledby="update-heading" aria-describedby="update-message">
+        <h2 id="update-heading">Update available</h2>
+        <p id="update-message"></p>
+        <p id="update-notes" class="update-notes" hidden></p>
+        <div id="update-progress-block" class="update-progress-block" hidden>
+          <progress id="update-progress" class="update-progress" max="100" aria-labelledby="update-status"></progress>
+          <output id="update-status" class="update-status"></output>
+        </div>
+        <div class="update-buttons">
+          <button type="button" id="update-install" class="update-btn update-btn-install">Install
+            now</button>
+          <button type="button" id="update-later" class="update-btn update-btn-later">Later</button>
+        </div>
+      </dialog>
+      <div id="game">
+        <div class="room-full">
+          <dialog id="room-export" aria-labelledby="room-export-heading">
+            <h2 id="room-export-heading">Game Export / Import</h2>
+            <div id="room-export-text">
+              <p>
+                <strong>
+                  Below is the saved game text. To export your game for use on another device or browser or to share your
+                  save,
+                  copy the text below. Be sure to copy everything, otherwise the data will be lost. Once you have the text
+                  you can
+                  click on the phone, then click the save icon, then the import button and paste the text into the box.
+                </strong>
+              </p>
+            </div>
+            <div id="room-import-text">
+              <p>
+                To import a saved game, paste the save game text into the box below, then click the load button.
+              </p>
+            </div>
+            <label for="room-export-data">Paste your save game text here:</label>
+            <textarea id="room-export-data" placeholder="Paste your save game text here..." autocomplete="off" autocapitalize="off"
+              spellcheck="false"></textarea>
+            <div class="room-export-buttons">
+              <button type="button" id="room-export-load">Load</button>
+              <button type="button" id="room-export-load-file">Load from File</button>
+              <button type="button" id="room-export-file">Export to File</button>
+              <button type="button" id="room-export-hide">Cancel / Close</button>
+            </div>
+          </dialog>
+          <div class="room-topper"></div>
+          <div class="room-main">
+            <div id="room-numbers" class="room-numbers is-positioned-absolute hide-start">
+              <div class="char-clock-container">
+                <time id="char-clock-time" class="char-clock resize-text float-left" datetime="00:00">00:00</time>
+                <time id="char-clock-date" class="char-clock resize-text float-right" datetime="0000-00-00">0000-00-00</time>
+              </div>
+            </div>
+            <div class="room-menu-bar">
+              <button type="button" id="room-time" class="room-menu hide-start">
+                <img data-resource="images/inv/time.png" alt="Pass Time" title="Pass Time">
+              </button>
+              <button type="button" id="room-change" class="room-menu hide-start">
+                <img data-resource="images/inv/change.png" alt="Change Clothes"
+                  title="Change Clothes">
+              </button>
+              <button type="button" id="room-inv" class="room-menu hide-start">
+                <img data-resource="images/inv/backpack.png" alt="Inventory"
+                  title="Inventory">
+              </button>
+              <button type="button" id="room-menu" class="room-menu hide-start">
+                <img data-resource="images/inv/phone_basic.png" alt="Game Menu"
+                  title="Game Menu">
+              </button>
+            </div>
+            <div id="room-background"></div>
+            <div id="room-buttons"></div>
+            <div id="room-menu-buttons"></div>
+            <div id="room-video-box" class="room-video-box">
+              <button type="button" id="room-close-video" class="room-close room-event" aria-label="Close video">
+                <span aria-hidden="true">&times;</span>
+              </button>
+              <div class="room-video-frame">
+                <video id="room-video" controls aria-label="Video"></video>
+              </div>
+            </div>
+            <div id="room-animation-standby" class="room-animation-layer"></div>
+            <div id="room-animation-front" class="room-animation-layer"></div>
+          </div>
+          <aside class="room-left">
+            <div id="room-left-char">
+              <div class="char-container">
+                <div class="char-layer char-bg" id="char-bg"></div>
+                <div class="char-layer char-bg-1" id="char-bg-1"></div>
+                <div class="char-layer char-legs" id="char-legs"></div>
+                <div class="char-layer char-buttplug" id="char-buttplug"></div>
+                <div class="char-layer char-chest" id="char-chest"></div>
+                <div class="char-layer char-head" id="char-head"></div>
+                <div class="char-layer char-cock" id="char-cock"></div>
+                <div class="char-layer char-acc-body" id="char-acc-body"></div>
+                <div class="char-layer char-body-hair" id="char-body-hair"></div>
+                <div class="char-layer char-cum" id="char-cum"></div>
+                <div class="char-layer char-necklace" id="char-necklace"></div>
+                <div class="char-layer char-panties" id="char-panties"></div>
+                <div class="char-layer char-bra" id="char-bra"></div>
+                <div class="char-layer char-socks" id="char-socks"></div>
+                <div class="char-layer char-shoes" id="char-shoes"></div>
+                <div class="char-layer char-pants" id="char-pants"></div>
+                <div class="char-layer char-shirt" id="char-shirt"></div>
+                <div class="char-layer char-lips" id="char-lips"></div>
+                <div class="char-layer char-eyeliner" id="char-eyeliner"></div>
+                <div class="char-layer char-eyes" id="char-eyes"></div>
+                <div class="char-layer char-hair" id="char-hair"></div>
+                <div class="char-layer char-acc-head" id="char-acc-head"></div>
+              </div>
+              <div class="char-divider"></div>
+              <button type="button" class="char-mod-btn" data-t="f">
+                <img data-resource="images/general/b1.png" alt="Front" title="Front">
+              </button>
+              <button type="button" class="char-mod-btn" data-t="b">
+                <img data-resource="images/general/b2.png" alt="Back" title="Back">
+              </button>
+              <button type="button" class="char-mod-btn" data-t="p">
+                <img data-resource="images/general/b3.png" alt="Bladder" title="Bladder">
+              </button>
+              <button type="button" class="char-mod-btn" data-t="a">
+                <img data-resource="images/general/b4.png" alt="Sissy Pussy" title="Sissy Pussy">
+              </button>
+              <div class="char-divider"></div>
+              <div class="char-stat-display" id="char-cock-display"></div>
+              <div class="char-divider"></div>
+              <div class="char-stats">
+                <span id="char-arousal-label">Arousal</span>
+                <div class="asset-container-outer">
+                  <progress class="asset-container-inner asset-container-pink" id="char-arousal"
+                    aria-labelledby="char-arousal-label" max="100" value="0"></progress>
+                </div>
+              </div>
+            </div>
+            <div id="room-left-map" class="left-menu"></div>
+            <div id="room-left-walk" class="left-menu">
+              <div id="room-left-walk-sub" class="resize"></div>
+            </div>
+            <div id="room-left-graph" class="left-menu">
+              <div class="glob-bg room-left-graph">
+                <div class="char-char-display mt-50x" id="char-character-display"></div>
+                <div class="char-20 mb-10" id="rl-appearance">Boy</div>
+                <div class="menu-box stat-cash">
+                  <img data-resource="images/general/stat_cash.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content menu-box-content-cash">
+                    <div class="char-20 bold" id="char-money">$0</div>
+                  </div>
+                </div>
+                <div class="menu-box stat-energy">
+                  <img data-resource="images/general/stat_energy.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold" id="energy-label">Energy</div>
+                    <div class="char-20 rl-level light-grey" data-name="energy"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="energy" class="resize-height rl-bar energy-bar" aria-labelledby="energy-label"
+                      max="100" value="0"></progress>
+                  </div>
+                </div>
+                <h2>Trans</h2>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_xdress.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="xdress-label" data-name="xdress">Sissiness</div>
+                    <div class="char-20 rl-level light-grey" data-name="xdress"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="xdress" class="resize-height rl-bar purple-bar" aria-labelledby="xdress-label"
+                      max="100" value="0"></progress>
+                  </div>
+                </div>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_hormone.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold" id="hormone-label">Hormones</div>
+                    <div class="char-20 rl-level light-grey" data-name="hormone"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height hormone-bar-bg">
+                    <progress data-name="hormone" class="resize-height rl-bar hormone-bar" aria-labelledby="hormone-label"
+                      max="100" value="0"></progress>
+                  </div>
+                </div>
+                <h2>Abilities</h2>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_fitness.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="fitness-label" data-name="fitness">Fitness</div>
+                    <div class="char-20 rl-level light-grey" data-name="fitness"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="fitness" class="resize-height rl-bar pink-bar" aria-labelledby="fitness-label"
+                      max="100" value="0"></progress>
+                  </div>
+                </div>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_strength.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="strength-label" data-name="strength">Strength</div>
+                    <div class="char-20 rl-level light-grey" data-name="strength"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="strength" class="resize-height rl-bar pink-bar" aria-labelledby="strength-label"
+                      max="100" value="0"></progress>
+                  </div>
+                </div>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_charisma.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="charisma-label" data-name="charisma">Charisma</div>
+                    <div class="char-20 rl-level light-grey" data-name="charisma"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="charisma" class="resize-height rl-bar pink-bar" aria-labelledby="charisma-label"
+                      max="100" value="0"></progress>
+                  </div>
+                </div>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_pi.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="pi-label" data-name="pi">
+                      Investigation</div>
+                    <div class="char-20 rl-level light-grey" data-name="pi"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="pi" class="resize-height rl-bar purple-bar" aria-labelledby="pi-label" max="100"
+                      value="0"></progress>
+                  </div>
+                </div>
+                <h2>Skills</h2>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_makeup.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="makeup-label" data-name="makeup">
+                      Makeup</div>
+                    <div class="char-20 rl-level light-grey" data-name="makeup"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="makeup" class="resize-height rl-bar pink-bar" aria-labelledby="makeup-label"
+                      max="100" value="0"></progress>
+                  </div>
+                </div>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_heels.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="heels-label" data-name="heels">
+                      Heels</div>
+                    <div class="char-20 rl-level light-grey" data-name="heels"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="heels" class="resize-height rl-bar pink-bar" aria-labelledby="heels-label"
+                      max="100" value="0"></progress>
+                  </div>
+                </div>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_bj.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="oral-label" data-name="oral">Oral
+                    </div>
+                    <div class="char-20 rl-level light-grey" data-name="oral"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="oral" class="resize-height rl-bar pink-bar" aria-labelledby="oral-label" max="100"
+                      value="0"></progress>
+                  </div>
+                </div>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_anal.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="anal-label" data-name="anal">Anal
+                    </div>
+                    <div class="char-20 rl-level light-grey" data-name="anal"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="anal" class="resize-height rl-bar pink-bar" aria-labelledby="anal-label" max="100"
+                      value="0"></progress>
+                  </div>
+                </div>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_sub.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="sub-label" data-name="sub">Submissiveness</div>
+                    <div class="char-20 rl-level light-grey" data-name="sub"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="sub" class="resize-height rl-bar purple-bar" aria-labelledby="sub-label" max="100"
+                      value="0"></progress>
+                  </div>
+                </div>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_dom.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="dom-label" data-name="dom">
+                      Dominance</div>
+                    <div class="char-20 rl-level light-grey" data-name="dom"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="dom" class="resize-height rl-bar purple-bar" aria-labelledby="dom-label" max="100"
+                      value="0"></progress>
+                  </div>
+                </div>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_cum.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="cum-label" data-name="cum">Cum</div>
+                    <div class="char-20 rl-level light-grey" data-name="cum"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="cum" class="resize-height rl-bar pink-bar" aria-labelledby="cum-label" max="100"
+                      value="0"></progress>
+                  </div>
+                </div>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_pee.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="piss-label" data-name="piss">
+                      Watersports</div>
+                    <div class="char-20 rl-level light-grey" data-name="piss"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="piss" class="resize-height rl-bar pink-bar" aria-labelledby="piss-label" max="100"
+                      value="0"></progress>
+                  </div>
+                </div>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_knot.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="beast-label" data-name="beast">
+                      Knotty</div>
+                    <div class="char-20 rl-level light-grey" data-name="beast"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="beast" class="resize-height rl-bar pink-bar" aria-labelledby="beast-label"
+                      max="100" value="0"></progress>
+                  </div>
+                </div>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_fame.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="fame-label" data-name="fame">Fame
+                    </div>
+                    <div class="char-20 rl-level light-grey" data-name="fame"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="fame" class="resize-height rl-bar pink-bar" aria-labelledby="fame-label" max="100"
+                      value="0"></progress>
+                  </div>
+                </div>
+                <h2>Talents</h2>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_cheer.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="cheer-label" data-name="cheer">Cheerleader</div>
+                    <div class="char-20 rl-level light-grey" data-name="cheer"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="cheer" class="resize-height rl-bar pink-bar" aria-labelledby="cheer-label"
+                      max="100" value="0"></progress>
+                  </div>
+                </div>
+                <div class="menu-box">
+                  <img data-resource="images/general/stat_strip.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="stripper-label" data-name="stripper">Stripper</div>
+                    <div class="char-20 rl-level light-grey" data-name="stripper"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="stripper" class="resize-height rl-bar pink-bar" aria-labelledby="stripper-label"
+                      max="100" value="0"></progress>
+                  </div>
+                </div>
+                <div class="menu-box graph-last">
+                  <img data-resource="images/general/stat_whore.png" class="menu-box-img" alt="" aria-hidden="true">
+                  <div class="menu-box-content">
+                    <div class="char-20 bold rl-levelheader" id="whore-label" data-name="whore">
+                      Whore</div>
+                    <div class="char-20 rl-level light-grey" data-name="whore"></div>
+                  </div>
+                  <div class="left-graph-char-bar resize-height">
+                    <progress data-name="whore" class="resize-height rl-bar pink-bar" aria-labelledby="whore-label"
+                      max="100" value="0"></progress>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="room-footer" id="room-footer"></div>
+
+        <div class="room-chat-overlay" id="room-chat-overlay">
+          <div class="room-chat-box">
+            <div class="room-speak-group" aria-live="polite" aria-atomic="true">
+              <div class="room-chat-speaker" id="room-chat-speaker"></div>
+              <div class="room-chat-speak" id="room-footer-speech"></div>
+            </div>
+            <button type="button" class="room-chat-btn room-chat-btn-click" id="room-chat-btn-0" data-chatid=""
+              data-roomid=""></button>
+            <button type="button" class="room-chat-btn room-chat-btn-click" id="room-chat-btn-1" data-chatid=""
+              data-roomid=""></button>
+            <button type="button" class="room-chat-btn room-chat-btn-click" id="room-chat-btn-2" data-chatid=""
+              data-roomid=""></button>
+            <button type="button" class="room-chat-btn room-chat-btn-click" id="room-chat-btn-3" data-chatid=""
+              data-roomid=""></button>
+            <button type="button" class="room-chat-btn room-chat-btn-click" id="room-chat-btn-4" data-chatid=""
+              data-roomid=""></button>
+            <button type="button" id="room-chat-skip" class="room-chat-skip">
+              <img data-resource="images/general/skiptext.png" class="resize-height menu-button" alt="Skip text"
+                title="Skip text">
+            </button>
+          </div>
+        </div>
+
+        <dialog class="menu-parent" id="menu-parent" aria-label="Game Menu">
+          <div class="menu-menu">
+            <div role="tablist" aria-label="Game Menu">
+              <button type="button" class="menu-tab" role="tab" id="menu-tab-save-btn" tabindex="0" aria-selected="true"
+                aria-controls="menu-tab-todo" data-menu="save" data-child="menu-tab-save">Saves</button>
+              <button type="button" class="menu-tab" role="tab" id="menu-tab-pref-btn" tabindex="-1" aria-selected="false"
+                aria-controls="menu-tab-pref" data-menu="pref">Help and Support</button>
+              <button type="button" class="menu-tab" role="tab" id="menu-tab-admin-btn" tabindex="-1" aria-selected="false"
+                aria-controls="menu-tab-admin" data-menu="admin">Admin Menu</button>
+            </div>
+            <button type="button" class="menu-close" aria-label="Close menu">
+              <img data-resource="images/general/close.png" alt="" aria-hidden="true">
+            </button>
+            <div id="menu-tab-todo" class="menu-block-display" role="tabpanel" aria-labelledby="menu-tab-save-btn">
+              <div class="menu-list" id="menu-list"></div>
+            </div>
+            <div id="menu-tab-pref" class="menu-block-display" role="tabpanel" aria-labelledby="menu-tab-pref-btn" hidden>
+              <div class="menu-list"></div>
+            </div>
+            <div id="menu-tab-admin" class="menu-block-display" role="tabpanel" aria-labelledby="menu-tab-admin-btn" hidden>
+              <div class="menu-list">
+                <fieldset class="admin-row">
+                  <legend>Add Money</legend>
+                  <button type="button" class="admin-mod" data-type="money">+$1000</button>
+                </fieldset>
+                <fieldset class="admin-row">
+                  <legend>Horny</legend>
+                  <button type="button" class="admin-mod" data-type="hornyp">+</button>
+                  <button type="button" class="admin-mod" data-type="hornyd">-</button>
+                </fieldset>
+                <fieldset class="admin-row">
+                  <legend>Energy</legend>
+                  <button type="button" class="admin-mod" data-type="energyp">+</button>
+                  <button type="button" class="admin-mod" data-type="energyd">-</button>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+        </dialog>
+
+        <output class="char-alert" id="char-alert" aria-live="polite"></output>
+        <output class="char-alert-bottom" id="char-alert-bottom" aria-live="polite"></output>
+
+        <button type="button" class="rl-change" data-type="body">
+          <img data-resource="images/general/btnTits.jpg" alt="Body" title="Body">
+        </button>
+        <button type="button" class="resize rl-change" data-type="map">
+          <img data-resource="images/general/btnMap.jpg" alt="Map" title="Map">
+        </button>
+        <button type="button" class="resize rl-change" data-type="graph">
+          <img data-resource="images/general/btnGraph.jpg" alt="Graph" title="Graph">
+        </button>
+        <button type="button" class="resize rl-change" data-type="walk">
+          <img data-resource="images/general/btnHide.jpg" alt="Walkthrough" title="Walkthrough">
+        </button>
+        <button type="button" id="help-back-button" class="help-history hover-noevent" aria-label="Back">
+          <img data-resource="images/room/1001_rand/back_1.png" alt="" aria-hidden="true">
+        </button>
+      </div>
+    </main>
+  </body>
+</html>
