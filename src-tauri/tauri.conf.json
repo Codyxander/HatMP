@@ -1,0 +1,63 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "hatmp",
+  "version": "0.1.0",
+  "identifier": "com.hatmp.codyxander",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "HatMP",
+        "width": 1280,
+        "height": 720,
+        "minWidth": 960,
+        "minHeight": 540,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "assetProtocol": {
+        "enable": true,
+        "scope": ["$APPLOCALDATA/**"]
+      },
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: asset: https://assets.hatmp.com http://asset.localhost; media-src 'self' blob: asset: https://assets.hatmp.com http://asset.localhost; font-src 'self' asset: https://assets.hatmp.com http://asset.localhost; connect-src 'self' ipc: https://ipc.localhost http://ipc.localhost https://assets.hatmp.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "devCsp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: asset: https://assets.hatmp.com http://asset.localhost; media-src 'self' blob: asset: https://assets.hatmp.com http://asset.localhost; font-src 'self' asset: https://assets.hatmp.com http://asset.localhost; connect-src 'self' ipc: https://ipc.localhost http://ipc.localhost https://assets.hatmp.com ws:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "deb", "appimage", "rpm"],
+    "publisher": "Codyxander",
+    "license": "Apache-2.0",
+    "createUpdaterArtifacts": true,
+    "licenseFile": "../LICENSE",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "android": {
+      "debugApplicationIdSuffix": ".debug",
+      "minSdkVersion": 24
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey":"dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEUyRUUzMjdBQTU0Q0FCMDgKUldRSXEweWxlakx1NGt5TlJMaWQ1QjJvQmtUN1FLMUtwRjRPeG5rUlIyMHl6akRWSTlsWW81NTUK",
+      "endpoints": [
+        "https://github.com/Codyxander/HatMP_PNPM/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}
