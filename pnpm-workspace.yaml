@@ -1,0 +1,56 @@
+# pnpm settings for HatMP (single package: the root is the only workspace member).
+# Needs pnpm >= 10.26 (blockExoticSubdeps).
+
+packages:
+  - .
+
+# Lifecycle scripts of dependencies are blocked by default. Only these may run:
+#   cypress     downloads its binary (see README, "End-to-end tests")
+#   esbuild     picks its native binary (Vite)
+#   '@sentry/cli' downloads its binary (source map upload)
+#   workerd     native runtime of Wrangler
+# Anything else is reported by `pnpm install`; review it with `pnpm approve-builds`.
+# Fail the install when a dependency has an unapproved build script,
+# instead of only printing a warning.
+strictDepBuilds: true
+
+# Supply chain: do not install a version published less than 7 days ago
+# (value in minutes). Gives the registry time to pull a compromised release.
+# For an urgent security fix, whitelist the package with `minimumReleaseAgeExclude`.
+minimumReleaseAge: 10080
+
+# Transitive dependencies must come from the registry, not from git URLs or tarballs.
+blockExoticSubdeps: true
+
+# Refuse a version whose trust evidence (provenance, trusted publisher)
+# is weaker than that of an earlier release of the same package.
+trustPolicy: no-downgrade
+
+# Peer dependencies are installed automatically; a conflict is a warning, not a failure.
+strictPeerDependencies: false
+autoInstallPeers: true
+
+# Reproducible installs: only the lockfile decides versions.
+# (CI uses `pnpm install --frozen-lockfile`, which is the default when CI is set.)
+preferFrozenLockfile: true
+
+# Use exactly the Node declared in package.json "engines" / packageManager.
+engineStrict: true
+allowBuilds:
+  '@parcel/watcher': true
+  '@sentry/cli': true
+  cypress: true
+  esbuild: true
+  workerd: true
+overrides:
+  'cross-spawn@>=7.0.0 <7.1.0': '^7.1.2'
+  # GHSA-g3hv-75wg-m249 and the minimatch.escape() advisory: fixed in minimatch >= 11.0.8.
+  # Pulled by archiver > readdir-glob@3 (range ^10.2.2); readdir-glob only uses the `Minimatch` class, same in v11.
+  # Remove once archiver depends on readdir-glob >= 4 (which requires minimatch ^11).
+  'minimatch@>=10.0.0 <11.0.8': '^11.0.9'
+
+# 7.1.x was published less than 7 days ago: let this exact version through the minimumReleaseAge gate.
+# Remove this line once 7.1.2 is older than 7 days (2026-12-06).
+minimumReleaseAgeExclude:
+  - cross-spawn@7.1.2
+  - '@tauri-apps/*'
