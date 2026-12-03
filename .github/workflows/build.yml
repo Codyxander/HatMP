@@ -19,19 +19,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
-      - name: Set up Deno
-        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          deno-version: v2.x
-          cache: true
-      - name: Install dependencies and apply patches
-        run: deno task setup
+          node-version-file: package.json # engines.node
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
       - name: Typecheck
-        run: deno task typecheck
+        run: pnpm typecheck
       # Writes coverage/lcov.info (read by sonar.javascript.lcov.reportPaths below)
       # and reports/junit.xml (CI is set by GitHub Actions).
       - name: Test with coverage
-        run: deno task test:coverage
+        run: pnpm test:coverage
       - name: Cache SonarQube packages
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

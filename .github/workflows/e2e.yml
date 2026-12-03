@@ -24,34 +24,29 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up Deno
-        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
-        with:
-          deno-version: v2.x
-          cache: true
-      # Node is only the launcher of the Cypress CLI (test:e2e runs `node node_modules/cypress/bin/cypress`):
-      # under Deno the CLI dies with "Failed to open IPC channel from NODE_CHANNEL_FD".
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 'lts/*'
-      # The Cypress binary is downloaded by its install script (allowScripts in deno.json), outside node_modules.
+          node-version-file: package.json # engines.node
+          cache: pnpm
+      # The Cypress binary is downloaded by its install script (allowBuilds in pnpm-workspace.yaml), outside node_modules.
       - name: Cache the Cypress binary
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/Cypress
-          key: ${{ runner.os }}-cypress-${{ hashFiles('deno.lock') }}
+          key: ${{ runner.os }}-cypress-${{ hashFiles('pnpm-lock.yaml') }}
           restore-keys: ${{ runner.os }}-cypress-
-      - name: Install dependencies and apply patches
-        run: deno task setup
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
       - name: Start the dev server
         run: |
-          deno task dev > vite.log 2>&1 &
+          pnpm dev > vite.log 2>&1 &
           # Vite listens on 5173 (strictPort), the baseUrl of cypress.config.ts.
           timeout 60 bash -c 'until curl --silent --fail http://127.0.0.1:5173 > /dev/null; do sleep 1; done'
       # The legacy engine (src/js/legacy/) is not in the repository: its scripts are 404s that the loader
       # ignores, and the specs only need the Play button to be enabled, not the game.
       - name: Run the Cypress specs
-        run: deno task test:e2e
+        run: pnpm test:e2e
         env:
           CI: 'true' # cypress.config.ts retries failing specs twice on CI
       - name: Show the dev server log
