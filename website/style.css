@@ -1,0 +1,160 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+/* Copyright 2026 Codyxander */
+
+/* Dark-only page, matching the logo. */
+:root {
+  --bg: #14101f;
+  --surface: #1d1730;
+  --border: #4a3c70;
+  --text: #ece8f6;
+  --muted: #b9b2cc;
+  --accent: #6f3cf5;
+  --accent-hover: #5b2be0;
+  --link: #b394ff;
+  --warn: #ffb4a8;
+
+  accent-color: var(--accent);
+  color-scheme: light dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  background: var(--bg);
+  padding: 0 16px;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+  color: var(--text);
+  line-height: 1.5;
+  font-family: system-ui, sans-serif;
+}
+
+a {
+  color: var(--link);
+}
+
+a:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+
+
+.hero {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  padding: 24px 0 40px;
+  inline-size: 100%;
+  max-inline-size: 32rem;
+  text-align: center;
+}
+
+.logo {
+  inline-size: 128px;
+  block-size: 128px;
+}
+
+h1 {
+  margin: 16px 0 4px;
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.tagline {
+  margin: 0 0 28px;
+  color: var(--muted);
+}
+
+.primary:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  background: var(--accent);
+  padding: 14px 20px;
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.primary:hover {
+  background: var(--accent-hover);
+}
+
+.primary-meta {
+  opacity: 0.85;
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+.primary-meta:empty {
+  display: none;
+}
+
+.unsupported {
+  margin: 0 0 8px;
+  color: var(--warn);
+}
+
+.downloads-title {
+  margin: 28px 0 8px;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.875rem;
+}
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.downloads a,
+.all-versions {
+  display: inline-block;
+  padding: 4px 0;
+}
+
+.all-versions {
+  margin-block-start: 20px;
+  font-size: 0.875rem;
+}
+
+.footer {
+  border-block-start: 1px solid var(--border);
+  padding: 16px 0 24px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0 auto 8px;
+  max-inline-size: 40rem;
+}
+
+.alert {
+  margin: 16px 0 12px;
+  color: #ff2d2d;
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1.2;
+}

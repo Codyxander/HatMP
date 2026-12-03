@@ -1,0 +1,64 @@
+<!-- htmlhint href-abs-or-rel:false -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="rating" content="adult">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Codyxander">
+    <meta name="theme-color" content="#14101f">
+    <title>HatMP download portal</title>
+    <meta name="description" content="Download portal for the multiplatform game HatMP">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <main class="hero">
+      <img class="logo" src="logo.png" alt="HatMP game logo" width="128" height="128">
+
+      <h1>HatMP portal</h1>
+
+      <p class="alert" role="alert">You must be of legal age in your country of residence.</p>
+
+      <p class="tagline">HatMP is an adult video game featuring a gender-swapping protagonist.</p>
+
+      <a class="primary" id="primary-download" href="https://github.com/Codyxander/HatMP/releases/latest" hidden>
+        <span id="primary-label"></span>
+        <span class="primary-meta" id="primary-meta"></span>
+      </a>
+
+      <p class="unsupported" id="unsupported" hidden>HatMP is not available for your system.</p>
+
+      <h2 class="downloads-title" id="download-title">Download:</h2>
+
+      <ul class="downloads" aria-labelledby="download-title">
+        <li data-file="HatMP-windows-x64-setup.exe">
+          <a href="https://github.com/Codyxander/HatMP/releases/latest/download/HatMP-windows-x64-setup.exe">Windows (.exe)</a>
+        </li>
+        <li data-file="HatMP-android-arm64.apk">
+          <a href="https://github.com/Codyxander/HatMP/releases/latest/download/HatMP-android-arm64.apk">Android (.apk)</a>
+        </li>
+        <li data-file="HatMP-linux-x64.AppImage">
+          <a href="https://github.com/Codyxander/HatMP/releases/latest/download/HatMP-linux-x64.AppImage">Linux (.AppImage)</a>
+        </li>
+        <li data-file="HatMP-linux-x64.deb">
+          <a href="https://github.com/Codyxander/HatMP/releases/latest/download/HatMP-linux-x64.deb">Linux (.deb)</a>
+        </li>
+        <li data-file="HatMP-linux-x64.rpm">
+          <a href="https://github.com/Codyxander/HatMP/releases/latest/download/HatMP-linux-x64.rpm">Linux (.rpm)</a>
+        </li>
+      </ul>
+
+      <a class="all-versions" href="https://github.com/Codyxander/HatMP/releases">All versions on GitHub</a>
+    </main>
+
+    <footer class="footer">
+      <p id="credits">
+        The original game was developed by FF5. This version is developed with the original developer's permission.
+      </p>
+      <p><a href="https://www.patreon.com/cw/FF5">FF5 on Patreon</a></p>
+    </footer>
+  </body>
+</html>
