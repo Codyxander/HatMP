@@ -1,0 +1,18 @@
+# Hooks of Mistral Vibe, loaded only when the folder is trusted. They mirror .claude/settings.json and share
+# their checks (.claude/hooks/lib). The commands run from the project root.
+
+[[hooks]]
+name = "guard-protected-paths-and-reuse"
+type = "pre_tool"
+match = "re:bash|process_start|edit|write_file|search_replace"
+command = "node .vibe/hooks/pre-tool.js"
+timeout = 120.0
+description = "Refuse writes to protected paths and git commits that fail reuse lint."
+
+[[hooks]]
+name = "lint-edited-files"
+type = "post_tool"
+match = "re:edit|write_file|search_replace"
+command = "node .vibe/hooks/post-tool.js"
+timeout = 120.0
+description = "Run ESLint, Stylelint or HTMLHint on the files a tool call wrote."
