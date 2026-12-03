@@ -1,0 +1,173 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Codyxander
+
+/*
+ * Runtime device overrides.
+ *
+ * ResponsiveManager adds body.device-* classes after startup. Keeping these
+ * overrides under body selectors also prevents PostCSS from converting the
+ * fixed px values, so touch targets and text stay usable on Android while the
+ * legacy layout can still scale with viewport units elsewhere.
+ */
+
+body.device-mobile {
+  .room-left {
+    inline-size: min(240px, 32vw);
+  }
+
+  .room-menu-bar {
+    gap: 8px;
+    inset-block-start: max(8px, env(safe-area-inset-top));
+    inset-inline-end: max(8px, env(safe-area-inset-right));
+  }
+
+  .room-menu img {
+    inline-size: 64px;
+    block-size: 64px;
+  }
+
+  .char-12 {
+    font-size: 11px;
+  }
+
+  .char-20 {
+    font-size: 16px;
+  }
+
+  .char-30 {
+    font-size: 22px;
+  }
+
+  .menu-box {
+    padding: 8px 0;
+    min-block-size: 64px;
+  }
+
+  .left-graph-char-bar {
+    min-block-size: 10px;
+  }
+
+  .room-chat-box {
+    max-block-size: 45svh;
+    font-size: 16px;
+  }
+
+  .room-chat-speak {
+    padding-inline-start: 8px;
+    inline-size: 72%;
+  }
+
+  .room-chat-btn {
+    padding-block: 6px;
+    min-block-size: 36px;
+    font-size: 14px;
+  }
+
+  .room-close {
+    inset-block-start: max(32px, env(safe-area-inset-top));
+    inset-inline-end: max(32px, env(safe-area-inset-right));
+    border-radius: 40px;
+    inline-size: 40px;
+    block-size: 40px;
+    font-size: 28px;
+    line-height: 34px;
+  }
+
+  .menu-save-line {
+    inline-size: min(100%, 360px);
+  }
+
+  .menu-file-save,
+  #menu-tab-inv {
+    margin-block-start: 56px;
+  }
+
+  #room-left-walk-sub {
+    inset-block-start: 72px;
+    block-size: calc(100svh - 96px);
+  }
+
+  #room-export-data {
+    block-size: 58svh;
+  }
+
+  .room-export-buttons button {
+    padding: 10px 0;
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+}
+
+body.device-laptop {
+  .room-left {
+    inline-size: min(300px, 30vw);
+  }
+
+  .room-menu img {
+    inline-size: 80px;
+    block-size: 80px;
+  }
+
+  .char-12 {
+    font-size: 12px;
+  }
+
+  .char-20 {
+    font-size: 18px;
+  }
+
+  .char-30 {
+    font-size: 26px;
+  }
+
+  .menu-save-line {
+    inline-size: 360px;
+  }
+
+  #room-left-walk-sub {
+    block-size: calc(100svh - 120px);
+  }
+}
+
+body.device-desktop {
+  .room-left {
+    inline-size: min(340px, 28vw);
+  }
+
+  .room-menu img {
+    inline-size: 96px;
+    block-size: 96px;
+  }
+
+  .char-20 {
+    font-size: 20px;
+  }
+
+  .char-30 {
+    font-size: 30px;
+  }
+
+  #room-left-walk-sub {
+    block-size: calc(100svh - 130px);
+  }
+}
+
+body.device-ultrawide,
+body.device-wide {
+  .room-left {
+    inline-size: min(400px, 24vw);
+  }
+
+  .room-menu img {
+    inline-size: 112px;
+    block-size: 112px;
+  }
+
+  .char-20 {
+    font-size: 22px;
+  }
+
+  .char-30 {
+    font-size: 34px;
+  }
+}

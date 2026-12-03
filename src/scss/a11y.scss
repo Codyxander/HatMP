@@ -1,0 +1,174 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Codyxander
+
+/* Global accessibility styles */
+
+// Theme of the screens shown outside the game scene (page, age gate, asset download, save
+// export), following the system's light or dark preference, like the theme-color and
+// color-scheme <meta> tags of index.html. The game scene itself stays dark: its art and
+// texts are drawn for a dark background.
+// @media rather than light-dark(): the Browserslist targets (Chrome 100, Safari 15) lack it.
+:root {
+  color-scheme: light dark;
+
+  // light: --bg-color matches <meta name="theme-color" media="(prefers-color-scheme: light)">
+  --bg-color: #f5f5f5;
+  --surface-color: #fff;
+  --text-color: #1a1a1a;
+  --overlay-color: rgb(245 245 245 / 97%);
+  --accent-color: #c2185b; // 3.5:1 on the black game scene, 5.4:1 on --bg-color (WCAG 1.4.11)
+  --track-color: #d0d0d0;
+  --progress-color: #c00000; // 4:1 against --track-color (WCAG 1.4.11)
+
+  @media (prefers-color-scheme: dark) {
+    // --bg-color matches <meta name="theme-color" media="(prefers-color-scheme: dark)">
+    --bg-color: #1a1a1a;
+    --surface-color: #262626;
+    --text-color: #f5f5f5;
+    --overlay-color: rgb(10 10 10 / 97%);
+    --accent-color: #ff4081;
+    --track-color: #333;
+    --progress-color: #f00; // ~3.16:1 against --track-color (WCAG 1.4.11)
+  }
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 10000;
+    transition: top 0.3s;
+  inset-block-start: -3em;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  inset-inline-start: 0;
+  background: rgb(0 0 0);
+  padding: 0.5em;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:focus {
+    inset-block-start: 0;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.language-picker-page {
+  display: grid;
+  place-items: center;
+  min-block-size: 100vh;
+}
+
+.language-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-color);
+
+  select {
+    border: 1px solid var(--track-color);
+    border-radius: 0.375rem;
+    background-color: var(--surface-color);
+    padding: 0.5rem 0.75rem;
+    color: inherit;
+    font: inherit;
+  }
+}
+
+/* Normalize native dialog elements */
+dialog {
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+  padding: 0;
+  max-inline-size: none;
+  max-block-size: none;
+  color: inherit;
+
+  &:not([open]) {
+    display: none;
+  }
+}
+
+/* Game menu buttons accessibility */
+.room-menu {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  min-inline-size: 2.75em;
+  min-block-size: 2.75em;
+  touch-action: manipulation;
+
+  &:hover,
+  &:focus-visible {
+    transform: scale(1.1);
+  }
+
+  img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+}
+
+#landscape-warning {
+  display: none;
+  position: fixed;
+  justify-content: center;
+  align-items: center;
+  z-index: 10001;
+  box-sizing: border-box;
+  inset: 0;
+  background: rgb(0 0 0 / 92%);
+  padding: max(1.25em, env(safe-area-inset-top)) max(1.25em, env(safe-area-inset-right)) max(1.25em, env(safe-area-inset-bottom)) max(1.25em, env(safe-area-inset-left));
+  color: var(--text-color);
+  font-weight: 700;
+  font-size: clamp(1.2em, 4vw, 2em);
+  line-height: 1.35;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Ensure focus indicators are visible */
+:focus-visible {
+  outline: 0.18em solid var(--accent-color);
+  outline-offset: 0.12em;
+}
+
+/* Admin menu rows: a <fieldset> grouping a label (legend) with its buttons */
+.admin-row {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+
+  legend {
+    float: inline-start;
+    margin-inline-end: 0.5em;
+    padding: 0;
+  }
+}

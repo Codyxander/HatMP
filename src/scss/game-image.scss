@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Codyxander
+
+/**
+ * @file game-images.scss
+ * @description Centralized management for game images and responsive assets.
+ * Avoid fixed px here: PostCSS converts px to vw, which can make Android
+ * assets too small in portrait before the landscape guard appears.
+ */
+
+/* 1. Base responsive class for all game images */
+.responsive-img {
+    display: block;
+    image-rendering: pixelated;
+    max-inline-size: 100%;
+    block-size: auto;
+    object-fit: contain;
+}
+
+/* 2. Image containers with fixed aspect ratios (prevents layout shift) */
+.img-container {
+    display: flex;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    inline-size: 100%;
+    overflow: hidden;
+}
+
+/* 3. Predefined size classes */
+
+/* Small assets (icons, small items) */
+.asset-sm {
+    inline-size: 4em;
+    block-size: 4em;
+}
+
+/* Medium assets (character busts, UI elements) */
+.asset-md {
+    inline-size: min(100%, 20em);
+    block-size: auto;
+}
+
+/* Large assets (backgrounds, full characters) */
+.asset-lg {
+    inline-size: 100%;
+    max-inline-size: 80em;
+    block-size: auto;
+}
+
+/* 4. Device specific overrides using classes from ResponsiveManager */
+
+body {
+    /* On mobile, we often want images to take more space */
+    &.device-mobile {
+        .asset-md {
+            inline-size: min(100%, 25em);
+            max-inline-size: none;
+        }
+
+        .asset-lg {
+            inline-size: 100%;
+        }
+    }
+}
+
+/* Specific styling for character sprites */
+.character-sprite {
+    position: absolute;
+    transform: translateX(-50%);
+    z-index: 10;
+    inset-block-end: 0;
+    inset-inline-start: 50%;
+    inline-size: auto;
+    max-inline-size: 100%;
+    block-size: 90vh;
+    block-size: 90svh;
+    block-size: 90dvh;
+    object-fit: contain;
+}
+
+body.device-mobile .character-sprite {
+    block-size: 86svh;
+    block-size: 86dvh;
+}
+
+/* Specific styling for background images */
+.game-background {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 100%;
+    object-fit: cover;
+}

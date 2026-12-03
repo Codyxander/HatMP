@@ -1,0 +1,39 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Codyxander
+
+.room-main {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100vh;
+    block-size: 100svh;
+    overflow: hidden;
+}
+
+.room-menu-bar {
+    display: flex;
+    position: absolute;
+    flex-direction: row;
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+    z-index: 100;
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+}
+
+.room-menu {
+    cursor: pointer;
+    margin: 0;
+    border: 0;
+    background: none;
+    padding: 0;
+}
+
+/* Responsive icon sizing — overrides a11y.scss's block-size: auto */
+.room-menu img {
+    inline-size: clamp(5rem, 7vw, 7rem);
+    block-size: clamp(5rem, 7vw, 7rem);
+    object-fit: contain;
+}
+
+.hide-start {
+    display: none;
+}

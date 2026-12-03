@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Codyxander
+
+.age-gate {
+  display: flex;
+  position: fixed;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  box-sizing: border-box;
+  margin: 0;
+  inset: 0;
+  background-color: var(--overlay-color, rgb(10 10 10 / 97%));
+
+  // viewport-fit=cover: the notch sits on the left or right in landscape
+  padding: max(32px, env(safe-area-inset-top)) max(32px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(32px, env(safe-area-inset-left));
+  inline-size: 100%;
+  block-size: 100%;
+  overflow-y: auto;
+  color: var(--text-color, #f5f5f5);
+  text-align: center;
+
+  &:not([open]) {
+    display: none;
+  }
+}
+
+// A modal <dialog> sits in the top layer: without this, the page behind would
+// only be dimmed by the UA's default backdrop.
+.age-gate::backdrop {
+  background-color: var(--overlay-color, rgb(10 10 10 / 97%));
+}
+
+.age-gate-box {
+  border-radius: 12px;
+  background-color: var(--surface-color, #262626);
+  padding: 48px;
+  max-inline-size: 720px;
+  color: var(--text-color, #f5f5f5);
+  text-align: center;
+}
+
+#age-gate-heading {
+  margin: 0 0 24px;
+  font-size: 32px;
+}
+
+#age-gate-message {
+  margin: 0 0 32px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.age-gate-button {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.age-gate-btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 16px 32px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 20px;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.age-gate-btn-confirm {
+  background-color: #2e7d32;
+}
+
+.age-gate-btn-quit {
+  background-color: #c62828;
+}
+
+.age-gate-fallback-message {
+  color: var(--text-color, #f5f5f5);
+  font-size: 20px;
+}

@@ -1,0 +1,393 @@
+// SPDX-License-Identifier: Apache-2.0 AND LicenseRef-FF5-All-Rights-Reserved
+// Copyright FF5 (https://www.patreon.com/cw/FF5)
+// Copyright 2026 Codyxander
+// Mixed file: created by Codyxander from the inline styles of the original HatMP
+// index.html by FF5. The original rules are not licensed (all rights reserved); the
+// changes and additions by Codyxander are under the Apache License 2.0.
+
+// Layout styles extracted from index.html.
+$stat-panel-color: #fff;
+$video-backdrop-color: #000;
+$energy-color: #20c000;
+$purple-stat-color: #a976e9;
+$pink-stat-color: #ef5eea; // brightened from #cf25c9 for 3:1 contrast (WCAG 1.4.11) against the #333 bar track
+$hormone-track-color: #17415a; // darkened from #4e99e0 for 3:1 contrast (WCAG 1.4.11) against $hormone-value-color
+$hormone-value-color: #ff5ed1;
+
+.is-hidden {
+  display: none;
+}
+
+.is-positioned-absolute {
+  position: absolute;
+}
+
+.is-positioned-relative {
+  position: relative;
+}
+
+.float-left {
+  float: inline-start;
+}
+
+.float-right {
+  float: inline-end;
+}
+
+.text-left {
+  text-align: start;
+}
+
+.text-sm {
+  font-size: 0.75em;
+}
+
+.full-width {
+  inline-size: 100%;
+}
+
+.room-full {
+  position: relative;
+  background: #000;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  overflow: hidden;
+}
+
+.room-topper {
+  position: absolute;
+  z-index: 100;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+}
+
+.room-footer {
+  position: absolute;
+  z-index: 3;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  background: rgb(0 0 0 / 10%);
+  inline-size: 100%;
+  block-size: 3vw;
+}
+
+.room-video-box {
+  display: none;
+  position: absolute;
+  z-index: 200;
+  inset: 0;
+  background: $video-backdrop-color;
+}
+
+.room-video-frame {
+  display: flex;
+  justify-content: center;
+  margin-inline: auto;
+  margin-block-start: min(12svh, 6.25em);
+
+  video {
+    max-inline-size: 100vw;
+    max-block-size: 80svh;
+    max-block-size: 80dvh;
+  }
+}
+
+.room-animation-layer {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  pointer-events: none;
+}
+
+.room-left {
+  position: absolute;
+  z-index: 50;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border-inline-end: solid #000 2px;
+  background: rgb(0 0 0 / 70%);
+
+  // viewport-fit=cover: in landscape the notch can sit on this side
+  padding-inline-start: env(safe-area-inset-left);
+  inline-size: min(24rem, 32vw);
+  block-size: 100vh;
+  block-size: 100svh;
+  overflow: hidden;
+}
+
+.left-menu {
+  display: none;
+}
+
+.char-container {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  inline-size: 100%;
+}
+
+.char-layer {
+  position: absolute;
+  inset: 0;
+  background-position: center bottom;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.room-left-graph {
+  block-size: 100%;
+}
+
+.room-chat-skip {
+  position: absolute;
+  cursor: pointer;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  inline-size: 4.5em;
+  block-size: 3.25em;
+  touch-action: manipulation;
+
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+}
+
+.glob-bg {
+  background: rgb(0 0 0 / 40%);
+  padding: 0.3125em;
+  overflow: hidden scroll;
+  color: $stat-panel-color;
+  text-align: center;
+
+  @supports (scrollbar-width: thin) {
+    scrollbar-width: thin;
+  }
+
+  @supports (scrollbar-color: #e75480 #000) {
+    scrollbar-color: #e75480 #000;
+  }
+
+  &::-webkit-scrollbar {
+    inline-size: 8px;
+    block-size: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #000;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #e75480;
+  }
+
+  hr {
+    background: rgb(0 0 0 / 0%);
+    block-size: 5vh;
+    color: rgb(0 0 0 / 0%);
+  }
+}
+
+.menu-box {
+  position: relative;
+  border-radius: 5px;
+  background: #4f004a;
+  padding: 10px 0;
+  min-block-size: 4.5em;
+
+  &.menu-box-spacer {
+    margin-block-end: 9.375em;
+  }
+}
+
+.menu-box-img {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+.menu-box-content {
+  position: absolute;
+  margin-inline-start: 26%;
+  margin-block-start: 7%;
+  font-size: 0.75em;
+  text-align: start;
+}
+
+.menu-box-content-cash {
+  margin-block-start: 10%;
+}
+
+#char-money {
+  margin-block-start: 5%;
+}
+
+.rl-level {
+  font-size: 0.75em;
+  text-align: start;
+}
+
+.left-graph-char-bar {
+  position: absolute;
+  inset-block-end: 1%;
+  inset-inline-start: 0;
+  border: solid 1px #000;
+  border-radius: 20px;
+  border-block-start: none;
+  background: #333;
+  inline-size: 90%;
+}
+
+.energy-bar {
+  background-color: $energy-color;
+}
+
+.purple-bar {
+  background-color: $purple-stat-color;
+}
+
+.pink-bar {
+  background-color: $pink-stat-color;
+}
+
+.hormone-bar-bg {
+  background: $hormone-track-color;
+}
+
+.hormone-bar {
+  background-color: $hormone-value-color;
+}
+
+.graph-last {
+  margin-block-end: 9.375em;
+}
+
+.stat-content {
+  position: absolute;
+  margin-inline-start: 26%;
+  margin-block-start: 7%;
+}
+
+.stat-content-money {
+  margin-block-start: 10%;
+}
+
+.stat-money {
+  margin-block-start: 5%;
+}
+
+.stat-level-output {
+  font-size: 0.75em;
+  text-align: start;
+}
+
+.stat-meter {
+  position: absolute;
+  inset-block-end: 1%;
+  inset-inline-start: 0;
+  inline-size: 100%;
+}
+
+.rl-bar {
+  border-radius: 20px;
+}
+
+progress.rl-bar {
+  display: block;
+  appearance: none;
+  border: none;
+  background: none;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+progress.rl-bar::-webkit-progress-bar {
+  border-radius: 20px;
+  background: transparent;
+}
+
+progress.energy-bar::-webkit-progress-value {
+  border-radius: 20px;
+  background-color: $energy-color;
+}
+
+progress.purple-bar::-webkit-progress-value {
+  border-radius: 20px;
+  background-color: $purple-stat-color;
+}
+
+progress.pink-bar::-webkit-progress-value {
+  border-radius: 20px;
+  background-color: $pink-stat-color;
+}
+
+progress.hormone-bar::-webkit-progress-value {
+  border-radius: 20px;
+  background-color: $hormone-value-color;
+}
+
+.stat-meter-energy {
+  background-color: $energy-color;
+}
+
+.stat-meter-purple {
+  background-color: $purple-stat-color;
+}
+
+.stat-meter-pink {
+  background-color: $pink-stat-color;
+}
+
+.stat-meter-hormone {
+  background: $hormone-track-color;
+
+  >.rl-bar {
+    background-color: $hormone-value-color;
+  }
+}
+
+#help-back-button {
+  display: none;
+  position: absolute;
+  z-index: 100;
+  inset-block-start: 4.6875em;
+  inset-inline-start: 1.875em;
+  inline-size: 12.5em;
+  block-size: 4.1625em;
+}
+
+#room-export-heading {
+  margin: 0;
+  color: var(--text-color, #f5f5f5);
+  font-size: 1.2rem;
+}
+
+body.device-mobile {
+  // Copy/paste of long save strings is impractical on mobile — keep only file buttons.
+  #room-export-text,
+  #room-import-text,
+  #room-export-data {
+    display: none;
+  }
+
+  .room-video-frame {
+    margin-block-start: max(1em, env(safe-area-inset-top));
+  }
+
+  .room-chat-skip {
+    inline-size: 4em;
+    block-size: 3em;
+  }
+
+  #help-back-button {
+    inset-block-start: calc(env(safe-area-inset-top) + 1em);
+    inset-inline-start: calc(env(safe-area-inset-left) + 1em);
+    inline-size: 10em;
+    block-size: 3.33em;
+  }
+}

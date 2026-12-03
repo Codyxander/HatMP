@@ -1,0 +1,95 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Codyxander
+
+// In-app update dialog (src/js/updateDialog.js): a modal box over the game, light or dark like
+// the other screens outside the game scene (theme variables of a11y.scss).
+
+.update-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 10000;
+  box-sizing: border-box;
+  margin: auto;
+  border-radius: 12px;
+  background-color: var(--surface-color, #262626);
+  padding: 32px;
+  inline-size: min(560px, 90vw);
+  max-block-size: 90dvh;
+  overflow-y: auto;
+  color: var(--text-color, #f5f5f5);
+  text-align: center;
+
+  h2 {
+    margin: 0;
+    font-size: 28px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+}
+
+.update-dialog::backdrop {
+  background-color: var(--overlay-color, rgb(10 10 10 / 97%));
+}
+
+// Release notes: plain text from the manifest, line breaks kept
+.update-notes {
+  max-block-size: 30dvh;
+  overflow-y: auto;
+  text-align: start;
+  white-space: pre-line;
+}
+
+.update-progress-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.update-progress {
+  inline-size: 100%;
+  block-size: 12px;
+  accent-color: var(--progress-color, #f00);
+}
+
+.update-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.update-btn {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.update-btn-install {
+  background-color: #2e7d32;
+}
+
+.update-btn-later {
+  background-color: #555;
+}
