@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Codyxander
+
+name: SonarQube
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened]
+jobs:
+  build:
+    name: Build and analyze
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
+      - name: Set up Deno
+        uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.x
+          cache: true
+      - name: Install dependencies and apply patches
+        run: deno task setup
+      - name: Typecheck
+        run: deno task typecheck
+      # Writes coverage/lcov.info (read by sonar.javascript.lcov.reportPaths below)
+      # and reports/junit.xml (CI is set by GitHub Actions).
+      - name: Test with coverage
+        run: deno task test:coverage
+      - name: Cache SonarQube packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+      - uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2
+        id: auth
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        with:
+          args: >
+            -Dsonar.organization=codyxander
+            -Dsonar.projectKey=Codyxander_HatMP_Deno
+            -Dsonar.exclusions=coverage/**
+            -Dsonar.coverage.exclusions=__tests__/**,cypress/**,.claude/**,.agents/**,.codex/**,.vibe/**,**/*.config.*,**/*.ps1,**/*.kt,scripts/clear-images.js,scripts/apply-patches.js,scripts/move-migrator.js,scripts/package-assets.js,scripts/sync-agents.js
+            -Dsonar.cpd.exclusions=.agents/**,.codex/**,.vibe/**
+            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+            -Dsonar.issue.ignore.multicriteria=cypressAssertions
+            -Dsonar.issue.ignore.multicriteria.cypressAssertions.ruleKey=typescript:S2699
+            -Dsonar.issue.ignore.multicriteria.cypressAssertions.resourceKey=**/cypress/e2e/**
+
