@@ -112,3 +112,6 @@ src-tauri/gen/android/app/src/*
 !src-tauri/gen/android/app/src/main/
 *.jks
 *.keystore
+
+# Updater manifest: generated per release by scripts/updater-manifest.js, uploaded as a release asset
+/latest.json
