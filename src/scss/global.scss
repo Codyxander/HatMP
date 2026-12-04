@@ -295,6 +295,61 @@ hr {
   }
 }
 
+// The main character's portrait is a stack of cropped layers (body, makeup, hair...) built by the
+// engine (chat.js). The first image sizes the box, the others are laid over it at the same corner;
+// without this each <img> falls under the previous one and the face comes apart.
+.room-chatSpeaker-layers {
+  position: relative;
+
+  img {
+    display: block;
+
+    + img {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+    }
+  }
+}
+
+#room_chatSpeaker {
+  text-align: center;
+}
+
+// ##name## in the chat text (sc.replaceChat); its colour is set inline from the character's hex.
+.chat-name {
+  cursor: help;
+}
+
+.room-chatBtn .chat-name {
+  cursor: inherit;
+}
+
+// Hover (desktop) / tap (mobile) card shown by chat.js for a ##name## span: face and name.
+.chat-nameCard {
+  display: none;
+  position: fixed;
+  z-index: 200;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 60%);
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 8px;
+  background: rgb(20 16 24 / 92%);
+  padding: 6px 8px;
+  pointer-events: none;
+  text-align: center;
+
+  img {
+    display: block;
+    inline-size: calc(70px + 5vh);
+  }
+}
+
+.chat-nameCard-name {
+  margin-block-start: 4px;
+  font-size: calc(0.8em + 0.6vh);
+  text-shadow: 1px 1px 3px #000;
+}
+
 .room-chatSpeach {
   display: inline-block;
   vertical-align: top;
