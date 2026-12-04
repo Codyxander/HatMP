@@ -53,7 +53,7 @@
     "updater": {
       "pubkey":"dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEUyRUUzMjdBQTU0Q0FCMDgKUldRSXEweWxlakx1NGt5TlJMaWQ1QjJvQmtUN1FLMUtwRjRPeG5rUlIyMHl6akRWSTlsWW81NTUK",
       "endpoints": [
-        "https://github.com/Codyxander/HatMP_PNPM/releases/latest/download/latest.json"
+        "https://github.com/Codyxander/HatMP/releases/latest/download/latest.json"
       ],
       "windows": {
         "installMode": "passive"
