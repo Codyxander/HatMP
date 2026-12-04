@@ -71,11 +71,11 @@ describe('safePath', () => {
   });
 
   it('rejects a relative path that escapes the working directory', () => {
-    expect(() => safePath('../outside.json')).toThrow(/hors du dossier de travail/);
+    expect(() => safePath('../outside.json')).toThrow(/Path outside the working directory/);
   });
 
   it('rejects an absolute path outside the working directory', () => {
-    expect(() => safePath(join(tmpdir(), 'elsewhere.json'))).toThrow(/hors du dossier de travail/);
+    expect(() => safePath(join(tmpdir(), 'elsewhere.json'))).toThrow(/Path outside the working directory/);
   });
 
   it('throws when neither the file nor its parent directory exists', () => {
@@ -119,7 +119,7 @@ describe('releaseBaseUrl', () => {
   });
 
   it('throws when the endpoint does not look like a GitHub "latest" download', () => {
-    expect(() => releaseBaseUrl('https://example.com/latest.json', '1.2.3')).toThrow(/Endpoint de l'updater/);
+    expect(() => releaseBaseUrl('https://example.com/latest.json', '1.2.3')).toThrow(/Unexpected updater endpoint/);
   });
 });
 
@@ -241,7 +241,7 @@ describe('generateManifest', () => {
   });
 
   it('refuses an output path outside the working directory', () => {
-    expect(() => generateManifest({ ...windows, out: '../latest.json' })).toThrow(/hors du dossier de travail/);
+    expect(() => generateManifest({ ...windows, out: '../latest.json' })).toThrow(/Path outside the working directory/);
   });
 
   it('reads the configuration from a custom confPath', () => {
