@@ -14,12 +14,12 @@ const DEFAULT_SAVE_FILENAME = 'hatmp-save.txt';
  * Called once at startup when the panel exists in the DOM.
  */
 export function initSaveExport(): void {
-  const panel = document.getElementById('room-export');
-  const textarea = document.getElementById('room-export-data');
-  const btnLoad = document.getElementById('room-export-load');
-  const btnLoadFile = document.getElementById('room-export-load-file');
-  const btnExport = document.getElementById('room-export-file');
-  const btnHide = document.getElementById('room-export-hide');
+  const panel = document.getElementById('room_export');
+  const textarea = document.getElementById('room_export_data');
+  const btnLoad = document.getElementById('room_export_load');
+  const btnLoadFile = document.getElementById('room_export_load_file');
+  const btnExport = document.getElementById('room_export_file');
+  const btnHide = document.getElementById('room_export_hide');
 
   if (!(panel instanceof HTMLDialogElement)) return;
   const dataField = textarea instanceof HTMLTextAreaElement ? textarea : null;

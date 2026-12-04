@@ -63,6 +63,10 @@ $hormone-value-color: #ff5ed1;
 
 .room-footer {
   position: absolute;
+
+  // Same value as `.room-left`, as in the original game: the footer comes later in the DOM, so it
+  // is drawn above the panel, which the engine sizes to the full height of the window. A lower
+  // value leaves the room buttons (Church, ...) under it, visible but unclickable.
   z-index: 3;
   inset-block-end: 0;
   inset-inline-start: 0;
@@ -101,18 +105,41 @@ $hormone-value-color: #ff5ed1;
 
 .room-left {
   position: absolute;
-  z-index: 50;
+  z-index: 3;
   inset-block-start: 0;
   inset-inline-start: 0;
   border-inline-end: solid #000 2px;
   background: rgb(0 0 0 / 70%);
 
-  // viewport-fit=cover: in landscape the notch can sit on this side
-  padding-inline-start: env(safe-area-inset-left);
-  inline-size: min(24rem, 32vw);
+  // No safe-area padding here (the notch side in landscape): the panel must stay within the 350
+  // game px the engine leaves for it, and a notch inset (about 104px on a phone) pushed it to
+  // 436px, over the first column of the wardrobe. The panel is left-aligned and its content
+  // starts at the edge, which the cutout leaves free except for a corner.
+
+  // As in the original game the width is automatic (the content decides: the engine sizes the
+  // four buttons under the character to 300 game px, 280.3px at ratio 0.934). Only a floor is set:
+  // 300 game px, scaled like the engine does (g.setRatio in global.js: the smaller of height / 1080
+  // and width / 1920). A fixed width, even this one, wraps the buttons by a fraction of a pixel,
+  // and a larger one overlaps the screens the engine places from 350 game px (the wardrobe's first
+  // field is at left: 350).
+  min-inline-size: calc(300 * min(100svh / 1080, 100vw / 1920));
   block-size: 100vh;
   block-size: 100svh;
   overflow: hidden;
+}
+
+// On a window wider than the game, the panel goes in the free strip to the right of it instead of
+// over the scene. The game is 1920 x 1080 game px and, past 16:9, scaled by height (g.setRatio), so
+// it is `100svh * 16 / 9` wide and the strip starts there. The panel is about 317 game px wide:
+// (1920 + 317) / 1080 = 2.07, hence 2.08. Narrower windows keep it on the left, over the scene.
+// The engine's own "Alignment: right" setting writes `left` inline on the panel, which wins over
+// this rule, so that setting keeps its original behaviour.
+@media (aspect-ratio >= 208 / 100) {
+  .room-left {
+    inset-inline-start: calc(100svh * 16 / 9);
+    border-inline-start: solid #000 2px;
+    border-inline-end: 0;
+  }
 }
 
 .left-menu {
@@ -223,7 +250,7 @@ $hormone-value-color: #ff5ed1;
   margin-block-start: 10%;
 }
 
-#char-money {
+#char_money {
   margin-block-start: 5%;
 }
 
@@ -293,42 +320,11 @@ $hormone-value-color: #ff5ed1;
   inline-size: 100%;
 }
 
+// The legacy engine sets the fill with an inline `width: N%`, so these bars are plain divs, not <progress>.
 .rl-bar {
   border-radius: 20px;
-}
-
-progress.rl-bar {
-  display: block;
-  appearance: none;
-  border: none;
-  background: none;
-  inline-size: 100%;
+  inline-size: 0;
   block-size: 100%;
-}
-
-progress.rl-bar::-webkit-progress-bar {
-  border-radius: 20px;
-  background: transparent;
-}
-
-progress.energy-bar::-webkit-progress-value {
-  border-radius: 20px;
-  background-color: $energy-color;
-}
-
-progress.purple-bar::-webkit-progress-value {
-  border-radius: 20px;
-  background-color: $purple-stat-color;
-}
-
-progress.pink-bar::-webkit-progress-value {
-  border-radius: 20px;
-  background-color: $pink-stat-color;
-}
-
-progress.hormone-bar::-webkit-progress-value {
-  border-radius: 20px;
-  background-color: $hormone-value-color;
 }
 
 .stat-meter-energy {
@@ -351,7 +347,7 @@ progress.hormone-bar::-webkit-progress-value {
   }
 }
 
-#help-back-button {
+#help_backButton {
   display: none;
   position: absolute;
   z-index: 100;
@@ -371,7 +367,7 @@ body.device-mobile {
   // Copy/paste of long save strings is impractical on mobile — keep only file buttons.
   #room-export-text,
   #room-import-text,
-  #room-export-data {
+  #room_export_data {
     display: none;
   }
 
@@ -384,7 +380,7 @@ body.device-mobile {
     block-size: 3em;
   }
 
-  #help-back-button {
+  #help_backButton {
     inset-block-start: calc(env(safe-area-inset-top) + 1em);
     inset-inline-start: calc(env(safe-area-inset-left) + 1em);
     inline-size: 10em;

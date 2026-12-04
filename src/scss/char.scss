@@ -46,7 +46,7 @@ $stroke-black: -1px -1px 0 $color-black,
   block-size: 1px;
 }
 
-.char-mod-btn {
+.char-modBtn {
   z-index: 30;
   cursor: pointer;
   margin: 0;
@@ -89,8 +89,8 @@ $stroke-black: -1px -1px 0 $color-black,
   z-index: 15;
 }
 
-.char-acc-body,
-.char-body-hair,
+.char-accBody,
+.char-bodyHair,
 .char-cum {
   z-index: 16;
 }
@@ -136,7 +136,7 @@ $stroke-black: -1px -1px 0 $color-black,
   z-index: 27;
 }
 
-.char-acc-head {
+.char-accHead {
   z-index: 28;
 }
 
@@ -186,7 +186,7 @@ $stroke-black: -1px -1px 0 $color-black,
   @include stroke-text(black);
 }
 
-.char-stat-display {
+.char-statDisplay {
   position: relative;
   z-index: 1;
   margin-block-start: 5px;
@@ -212,6 +212,7 @@ $stroke-black: -1px -1px 0 $color-black,
 
 .asset-container-inner {
   border-radius: 10px;
+  inline-size: 0;
   block-size: 10px;
 }
 
@@ -247,59 +248,6 @@ $stroke-black: -1px -1px 0 $color-black,
 
 .asset-container-blue {
   background: #2a7da1;
-  background: linear-gradient(to bottom,
-      #2a7da1 0%,
-      #2a7da1 14%,
-      #6e91a0 24%,
-      #2a7da1 37%,
-      #1c4d68 100%);
-}
-
-progress.asset-container-inner {
-  display: block;
-  appearance: none;
-  border: none;
-  background: none;
-  inline-size: 100%;
-}
-
-progress.asset-container-inner::-webkit-progress-bar {
-  border-radius: 10px;
-  background: transparent;
-}
-
-progress.asset-container-orange::-webkit-progress-value {
-  border-radius: 10px;
-  background: linear-gradient(to bottom,
-      #ffcf7c 0%,
-      #ffcf7c 14%,
-      #ffcf7c 24%,
-      #ffcf7c 37%,
-      #ffa100 100%);
-}
-
-progress.asset-container-pink::-webkit-progress-value {
-  border-radius: 10px;
-  background: linear-gradient(to bottom,
-      #ffb6ca 0%,
-      #ffb6ca 14%,
-      #ffe6f0 24%,
-      #ffb6ca 37%,
-      #ff668e 100%);
-}
-
-progress.asset-container-purple::-webkit-progress-value {
-  border-radius: 10px;
-  background: linear-gradient(to bottom,
-      #ba25b7 0%,
-      #ba25b7 14%,
-      #b79ab6 24%,
-      #ba25b7 37%,
-      #560050 100%);
-}
-
-progress.asset-container-blue::-webkit-progress-value {
-  border-radius: 10px;
   background: linear-gradient(to bottom,
       #2a7da1 0%,
       #2a7da1 14%,

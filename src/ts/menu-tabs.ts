@@ -2,7 +2,7 @@
 // Copyright 2026 Codyxander
 
 /**
- * Wires the tabbed game menu declared in index.html (`#menu-parent`): a
+ * Wires the tabbed game menu declared in index.html (`#menu_parent`): a
  * WAI-ARIA tabs pattern with automatic activation and roving tabindex.
  *
  * - Click, or Arrow Left/Right (wrapping), Home and End, activate a tab.
@@ -28,7 +28,7 @@ function getPanel(tab: HTMLElement): HTMLElement | null {
  */
 export function initMenuTabs(): void {
   document
-    .querySelectorAll<HTMLElement>('#menu-parent [role="tablist"]')
+    .querySelectorAll<HTMLElement>('#menu_parent [role="tablist"]')
     .forEach(setupTablist);
 }
 

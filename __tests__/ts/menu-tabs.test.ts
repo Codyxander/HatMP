@@ -10,7 +10,7 @@ import { initMenuTabs } from '../../src/ts/menu-tabs.ts';
 function mount(selected?: string): HTMLElement[] {
   const attr = (id: string): string => (id === selected ? 'true' : 'false');
   mountHtml(`
-    <div id="menu-parent">
+    <div id="menu_parent">
       <div role="tablist">
         <button role="tab" id="t1" data-menu="one" aria-controls="p1" aria-selected="${attr('t1')}"></button>
         <button role="tab" id="t2" data-menu="two" aria-controls="p2" aria-selected="${attr('t2')}"></button>
@@ -45,7 +45,7 @@ describe('initMenuTabs', () => {
     expect(document.getElementById('p1')?.hidden).toBe(true);
   });
 
-  it('ignores tablists outside #menu-parent', () => {
+  it('ignores tablists outside #menu_parent', () => {
     mount();
     initMenuTabs();
     expect(document.getElementById('outside')?.hasAttribute('aria-selected')).toBe(false);
@@ -89,7 +89,7 @@ describe('initMenuTabs', () => {
   });
 
   it('does nothing for an empty tablist', () => {
-    mountHtml('<div id="menu-parent"><div role="tablist"></div></div>');
+    mountHtml('<div id="menu_parent"><div role="tablist"></div></div>');
     expect(() => initMenuTabs()).not.toThrow();
   });
 });

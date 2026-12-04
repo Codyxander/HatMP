@@ -63,7 +63,7 @@ hr {
   border: none;
 }
 
-.pop-up-history {
+.popUpHistory {
   margin-block-end: 3px;
   border-block-end: 1px solid $color-muted;
 }
@@ -148,7 +148,7 @@ hr {
 
 .room-img,
 .room-btn,
-.room-btn-no-hover,
+.room-btnNoHover,
 .room-btn-lips,
 .room-btn-tongue,
 .room-btn-hand,
@@ -160,7 +160,7 @@ hr {
 }
 
 .room-btn,
-.room-btn-no-hover {
+.room-btnNoHover {
   cursor: pointer;
 }
 
@@ -201,7 +201,7 @@ hr {
   }
 }
 
-.room-btn-flat:hover {
+.room-btnflat:hover {
   filter: brightness(1);
 }
 
@@ -217,7 +217,7 @@ hr {
   font-size: calc(2vh + 1rem);
 }
 
-.room-change-room-btn {
+.room-changeRoomBtn {
   display: inline-block;
   position: relative;
   cursor: pointer;
@@ -249,7 +249,7 @@ hr {
   }
 }
 
-.room-chat-overlay {
+.room-chatOverlay {
   display: none;
   position: fixed;
   z-index: 97;
@@ -261,7 +261,7 @@ hr {
   block-size: 100dvh;
 }
 
-.room-chat-box {
+.room-chatBox {
   position: fixed;
   z-index: 98;
   box-sizing: border-box;
@@ -279,12 +279,12 @@ hr {
   text-shadow: $shadow-dark;
 }
 
-.room-speak-group {
+.room-speachGroup {
   margin-block-start: 5px;
   inline-size: 100%;
 }
 
-.room-chat-speaker {
+.room-chatSpeaker {
   display: inline-block;
   margin-inline-start: 2%;
   inline-size: 6%;
@@ -295,7 +295,7 @@ hr {
   }
 }
 
-.room-chat-speak {
+.room-chatSpeach {
   display: inline-block;
   vertical-align: top;
   padding-inline-start: 10px;
@@ -303,7 +303,7 @@ hr {
   font-size: 1.2em;
 }
 
-.room-chat-btn {
+.room-chatBtn {
   display: inline-block;
   vertical-align: top;
   z-index: 99;
@@ -393,7 +393,7 @@ hr {
   }
 }
 
-#wardrobe-body {
+#wardrobe_body {
   position: absolute;
 }
 
@@ -547,7 +547,7 @@ hr {
   font-weight: 500;
 }
 
-.room-204-fail {
+.room-204fail {
   filter: brightness(0.5);
   border: solid 3px #600;
 }
@@ -645,7 +645,7 @@ hr {
   color: $color-page-bg;
 }
 
-.menu-line-b {
+.menu-lineB {
   margin-inline: 5px;
   border: none;
   background: $color-danger;
@@ -666,7 +666,7 @@ hr {
   }
 }
 
-#menu-display-icon {
+#menu_displayIcon {
   border: solid thin $color-black;
   background: rgb(160 130 130 / 80%);
 
@@ -801,7 +801,7 @@ hr {
   font-size: 1.1rem;
 }
 
-.button-red {
+.button_red {
   border: none;
   border-radius: 5px;
   background: #c33;
@@ -814,7 +814,7 @@ hr {
   position: absolute;
 }
 
-#room-menu-buttons {
+#room-menuButtons {
   display: none;
   position: absolute;
   inset-block-start: 0;
@@ -833,7 +833,7 @@ hr {
   }
 }
 
-.phone-text {
+.phone_text {
   position: absolute;
   color: $color-white;
   text-align: center;
@@ -844,27 +844,27 @@ hr {
     1px 1px 0 $color-black;
 }
 
-.eva-spin {
+.evaSpin {
   animation: eva-spin 3s forwards;
 }
 
-.lola-spin {
+.lolaSpin {
   animation: lola-spin 3s forwards;
 }
 
-.me-spin {
+.meSpin {
   animation: me-spin 3s forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .eva-spin,
-  .lola-spin,
-  .me-spin {
+  .evaSpin,
+  .lolaSpin,
+  .meSpin {
     animation: none;
   }
 }
 
-#room-export {
+#room_export {
   position: absolute;
   z-index: 999999;
   box-sizing: border-box;
@@ -882,7 +882,7 @@ hr {
   color: var(--text-color, #f5f5f5);
 }
 
-#room-export-data {
+#room_export_data {
   display: block;
   margin-inline: auto;
   margin-block-start: 12px;
@@ -923,19 +923,19 @@ hr {
     font-size: 12px;
 
     // More specific than the rule above, which it must win over: no !important needed.
-    &.rl-select-button-active {
+    &.rl-selectButton-active {
       color: $color-pink;
     }
   }
 }
 
-.rl-select-button-active {
+.rl-selectButton-active {
   color: $color-pink;
 }
 
-#room-export-load,
-#room-export-load-file,
-#room-export-file {
+#room_export_load,
+#room_export_load_file,
+#room_export_file {
   background: $color-primary;
 
   &:hover {
@@ -943,7 +943,7 @@ hr {
   }
 }
 
-#room-export-hide {
+#room_export_hide {
   background: $color-danger-strong;
 
   &:hover {
@@ -1093,7 +1093,7 @@ hr {
   color: $color-pink;
 }
 
-#room-left-walk-sub {
+#room_left_walk_sub {
   inset-block-start: 100px;
   background: rgb(0 0 0 / 70%);
   inline-size: 100%;

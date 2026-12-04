@@ -11,10 +11,6 @@
  */
 
 body.device-mobile {
-  .room-left {
-    inline-size: min(240px, 32vw);
-  }
-
   .room-menu-bar {
     gap: 8px;
     inset-block-start: max(8px, env(safe-area-inset-top));
@@ -47,17 +43,18 @@ body.device-mobile {
     min-block-size: 10px;
   }
 
-  .room-chat-box {
-    max-block-size: 45svh;
+  // No max-block-size here: the box scrolls (overflow-y: auto), so a cap pushes the buttons that
+  // advance the dialogue out of sight as soon as the text is longer than a few lines.
+  .room-chatBox {
     font-size: 16px;
   }
 
-  .room-chat-speak {
+  .room-chatSpeach {
     padding-inline-start: 8px;
     inline-size: 72%;
   }
 
-  .room-chat-btn {
+  .room-chatBtn {
     padding-block: 6px;
     min-block-size: 36px;
     font-size: 14px;
@@ -82,12 +79,12 @@ body.device-mobile {
     margin-block-start: 56px;
   }
 
-  #room-left-walk-sub {
+  #room_left_walk_sub {
     inset-block-start: 72px;
     block-size: calc(100svh - 96px);
   }
 
-  #room-export-data {
+  #room_export_data {
     block-size: 58svh;
   }
 
@@ -99,10 +96,6 @@ body.device-mobile {
 }
 
 body.device-laptop {
-  .room-left {
-    inline-size: min(300px, 30vw);
-  }
-
   .room-menu img {
     inline-size: 80px;
     block-size: 80px;
@@ -124,16 +117,12 @@ body.device-laptop {
     inline-size: 360px;
   }
 
-  #room-left-walk-sub {
+  #room_left_walk_sub {
     block-size: calc(100svh - 120px);
   }
 }
 
 body.device-desktop {
-  .room-left {
-    inline-size: min(340px, 28vw);
-  }
-
   .room-menu img {
     inline-size: 96px;
     block-size: 96px;
@@ -147,17 +136,13 @@ body.device-desktop {
     font-size: 30px;
   }
 
-  #room-left-walk-sub {
+  #room_left_walk_sub {
     block-size: calc(100svh - 130px);
   }
 }
 
 body.device-ultrawide,
 body.device-wide {
-  .room-left {
-    inline-size: min(400px, 24vw);
-  }
-
   .room-menu img {
     inline-size: 112px;
     block-size: 112px;
