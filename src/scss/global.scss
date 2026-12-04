@@ -240,10 +240,15 @@ hr {
   span {
     display: block;
     position: absolute;
-    inset-block-start: 0.5vw;
+    transform: translateY(-50%);
+
+    // Centred on where a single line has always sat (0.5vw + half a line), so a label on two
+    // lines grows upwards instead of downwards.
+    inset-block-start: calc(0.5vw + 0.43vw);
     color: $color-white;
     font-weight: 500;
     font-size: 0.75vw;
+    line-height: 1.15;
     font-family: $font-family-base;
     text-shadow: $shadow-dark;
   }
@@ -452,28 +457,26 @@ hr {
   position: absolute;
 }
 
+// Shown and hidden by the legacy engine with jQuery (fadeIn / fadeOut / show / hide in global.js),
+// which toggle `display`: the resting state must be `display: none`, not visibility or a class.
 .char-alert {
+  display: none;
   position: fixed;
-  visibility: hidden;
-  opacity: 0;
+  transform: translateX(-50%);
   z-index: 999;
-  transition-property: opacity, visibility;
-  margin-inline-start: 10px;
-  inset-block-start: 20vh;
-  inset-inline-start: 15%;
+  inset-block-start: 7vh;
+  inset-inline-start: 50%;
   border-radius: 5px;
   background: $color-accent;
   padding: 10px;
-  inline-size: 60%;
+  inline-size: auto;
+  min-inline-size: 220px;
+  max-inline-size: 70%;
+  pointer-events: none;
   color: $color-white;
   font-weight: bold;
   font-size: 1.2em;
   text-align: center;
-
-  &.is-visible {
-    visibility: visible;
-    opacity: 1;
-  }
 
   hr {
     background: $color-accent-dark;
@@ -482,26 +485,22 @@ hr {
 }
 
 .char-alert-bottom {
+  display: none;
   position: fixed;
-  visibility: hidden;
-  opacity: 0;
   z-index: 999;
-  transition-property: opacity, visibility;
   inset-block-start: 90vh;
-  inset-inline-end: 0;
+  inset-inline-end: 16px;
   border-radius: 5px;
   background: $color-accent;
   padding: 2px;
-  inline-size: 40%;
+  inline-size: auto;
+  min-inline-size: 220px;
+  max-inline-size: 40%;
+  pointer-events: none;
   color: $color-white;
   font-weight: bold;
   font-size: 1em;
   text-align: center;
-
-  &.is-visible {
-    visibility: visible;
-    opacity: 1;
-  }
 }
 
 .room-close {
@@ -821,7 +820,7 @@ hr {
   }
 }
 
-#intro-diff {
+#intro_diff {
   display: inline-block;
   inline-size: calc(90% - 5vh - 2rem);
   color: $color-white;
@@ -1149,12 +1148,15 @@ hr {
 }
 
 #room_left_walk_sub {
+  box-sizing: border-box;
   inset-block-start: 100px;
   background: rgb(0 0 0 / 70%);
+  padding: 5px 10px 10px;
   inline-size: 100%;
   block-size: 800px;
   overflow-y: scroll;
   color: $color-white;
+  text-align: start;
 }
 
 .mt-adjust {

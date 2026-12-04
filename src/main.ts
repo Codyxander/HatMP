@@ -16,6 +16,7 @@ import '@scss/room-ui.scss';
 import '@scss/game-image.scss';
 import '@scss/age-gate.scss';
 import '@scss/update-dialog.scss';
+import '@scss/saves.scss';
 import '@scss/settings.scss';
 import '@scss/device-overrides.scss';
 

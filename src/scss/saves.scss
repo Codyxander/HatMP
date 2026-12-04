@@ -1,0 +1,489 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Codyxander
+
+// Save screen and save editor, built by the legacy engine (saves.js).
+// Every size is a game pixel (1920 x 1080) multiplied by `--r`, which the engine sets inline from
+// `g.ratio`; the `1` below is only the fallback. Ported from the original stylesheet.
+
+$bg-card: #1d1426;
+$bg-button: #2a1d33;
+$bg-button-hover: #3e2a4b;
+$border-card: #4a3755;
+$border-section: #3a2a47;
+$pink: #ff7fd8;
+$pink-light: #ff9ee2;
+$pink-pale: #ffc7f6;
+$text-on-pink: #1a0f20;
+$text-soft: #d9c4e6;
+$text-dim: #a493ae;
+$text-faint: #7d6a88;
+$orange: #ffb347;
+$orange-light: #ffd27f;
+
+.sv-screen {
+  --r: 1;
+
+  display: flex;
+  position: absolute;
+  flex-direction: column;
+  gap: calc(var(--r) * 16px);
+  box-sizing: border-box;
+  inset-block-start: calc(var(--r) * 155px);
+  inset-inline-start: calc(var(--r) * 451px);
+  background: rgb(12 8 20 / 92%);
+  padding: calc(var(--r) * 18px) calc(var(--r) * 30px);
+  inline-size: calc(var(--r) * 1185px);
+  block-size: calc(var(--r) * 815px);
+  color: #fff;
+  font-size: calc(var(--r) * 20px);
+  font-family: inherit;
+  user-select: none;
+}
+
+.sv-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--r) * 12px);
+}
+
+.sv-tabs,
+.sv-actions {
+  display: flex;
+  gap: calc(var(--r) * 10px);
+}
+
+.sv-title {
+  flex: 1;
+  font-size: calc(var(--r) * 32px);
+  text-align: center;
+}
+
+.sv-tab {
+  cursor: pointer;
+  border: calc(var(--r) * 2px) solid #6b4d7a;
+  border-radius: calc(var(--r) * 10px);
+  background: $bg-button;
+  padding: calc(var(--r) * 8px) calc(var(--r) * 22px);
+  white-space: nowrap;
+
+  &:hover {
+    background: $bg-button-hover;
+  }
+}
+
+.sv-tab-current {
+  border-color: $pink-pale;
+  background: $pink;
+  color: $text-on-pink;
+
+  &:hover {
+    background: $pink-light;
+  }
+}
+
+.sv-folder {
+  max-inline-size: calc(var(--r) * 300px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sv-folder-warn {
+  border-color: $orange;
+  color: $orange-light;
+}
+
+.sv-grid {
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
+  flex: 1;
+  gap: calc(var(--r) * 18px) calc(var(--r) * 24px);
+  min-block-size: 0;
+}
+
+.sv-card {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  border: calc(var(--r) * 2px) solid $border-card;
+  border-radius: calc(var(--r) * 10px);
+  background: $bg-card;
+  padding: calc(var(--r) * 6px);
+  overflow: hidden;
+
+  &:hover .sv-tools {
+    display: flex;
+  }
+}
+
+.sv-card-blank {
+  visibility: hidden;
+}
+
+.sv-card-active {
+  cursor: pointer;
+
+  &:hover {
+    border-color: $pink;
+    background: #2b1d38;
+  }
+}
+
+.sv-card-newest {
+  border-color: $pink-pale;
+}
+
+.sv-card-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--r) * 8px);
+  margin-block-end: calc(var(--r) * 4px);
+  color: $text-soft;
+  font-size: calc(var(--r) * 18px);
+}
+
+.sv-badge {
+  border-radius: calc(var(--r) * 6px);
+  background: $pink-pale;
+  padding: 0 calc(var(--r) * 6px);
+  color: $text-on-pink;
+  font-size: calc(var(--r) * 14px);
+}
+
+.sv-badge-edited {
+  cursor: help;
+  background: $orange;
+}
+
+.sv-thumb {
+  position: relative;
+  flex: none;
+  border-radius: calc(var(--r) * 6px);
+  background: #000;
+  inline-size: calc(var(--r) * 336px);
+  block-size: calc(var(--r) * 189px);
+  overflow: hidden;
+}
+
+// The scene is laid out at the full game size, then scaled down into the thumbnail.
+.sv-scene {
+  position: absolute;
+  transform: scale(calc(var(--r) * 0.175));
+  transform-origin: 0 0;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 1920px;
+  block-size: 1080px;
+  pointer-events: none;
+
+  img {
+    position: absolute;
+  }
+}
+
+.sv-thumb-empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: repeating-linear-gradient(
+    45deg,
+    #17101e,
+    #17101e calc(var(--r) * 12px),
+    #1c1424 calc(var(--r) * 12px),
+    #1c1424 calc(var(--r) * 24px)
+  );
+  inline-size: 100%;
+  block-size: 100%;
+  color: $text-faint;
+  font-size: calc(var(--r) * 24px);
+}
+
+.sv-card-info {
+  padding-block-start: calc(var(--r) * 6px);
+  min-block-size: 0;
+  line-height: 1.25;
+}
+
+.sv-card-room {
+  overflow: hidden;
+  font-size: calc(var(--r) * 20px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sv-card-line {
+  overflow: hidden;
+  font-size: calc(var(--r) * 16px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sv-dim {
+  color: $text-dim;
+}
+
+.sv-story {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--r) * 8px);
+
+  span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  span:last-child {
+    flex: none;
+  }
+}
+
+.sv-tools {
+  display: none;
+  position: absolute;
+  gap: calc(var(--r) * 6px);
+  inset-block-start: calc(var(--r) * 34px);
+  inset-inline-end: calc(var(--r) * 12px);
+}
+
+.sv-tool {
+  cursor: pointer;
+  border: calc(var(--r) * 1px) solid #888;
+  border-radius: calc(var(--r) * 6px);
+  background: rgb(0 0 0 / 75%);
+  padding: calc(var(--r) * 3px) calc(var(--r) * 10px);
+  font-size: calc(var(--r) * 15px);
+
+  &:hover {
+    background: #444;
+  }
+}
+
+.sv-tool-del:hover {
+  border-color: #ff6b88;
+  background: #a3203a;
+}
+
+// Save editor (saves.editSave): full screen, like the export dialog.
+.sv-edit {
+  --r: 1;
+
+  display: flex;
+  position: fixed;
+  flex-direction: column;
+  gap: calc(var(--r) * 12px);
+  z-index: 999999;
+  box-sizing: border-box;
+  inset: 0;
+  background: #120c1a;
+  padding: calc(var(--r) * 20px) calc(var(--r) * 40px);
+  color: #fff;
+  font-size: calc(var(--r) * 20px);
+  user-select: text;
+}
+
+.sv-edit-intro {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--r) * 6px);
+  border-block-end: calc(var(--r) * 2px) solid $border-section;
+  padding-block-end: calc(var(--r) * 10px);
+}
+
+.sv-edit-header {
+  color: $pink;
+  font-size: calc(var(--r) * 36px);
+}
+
+.sv-edit-note {
+  max-inline-size: calc(var(--r) * 1400px);
+  color: $text-soft;
+  font-size: calc(var(--r) * 18px);
+  line-height: 1.35;
+}
+
+.sv-edit-top {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--r) * 20px);
+}
+
+.sv-edit-title {
+  flex: 1;
+  overflow: hidden;
+  color: $text-dim;
+  font-size: calc(var(--r) * 24px);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sv-edit-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--r) * 18px);
+  padding-inline-end: calc(var(--r) * 12px);
+  min-block-size: 0;
+  overflow-y: auto;
+}
+
+.sv-edit-section {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--r) * 18px);
+}
+
+.sv-edit-head {
+  margin-block-end: calc(var(--r) * 8px);
+  border-block-end: calc(var(--r) * 1px) solid $border-section;
+  color: $pink-light;
+  font-size: calc(var(--r) * 22px);
+}
+
+.sv-edit-risky .sv-edit-head {
+  color: $orange;
+}
+
+.sv-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(var(--r) * 8px) calc(var(--r) * 30px);
+}
+
+.sv-edit-field {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--r) * 10px);
+  font-size: calc(var(--r) * 18px);
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  input[type='checkbox'] {
+    inline-size: calc(var(--r) * 22px);
+    block-size: calc(var(--r) * 22px);
+    accent-color: $pink;
+  }
+
+  input:focus,
+  select:focus {
+    outline: none;
+    border-color: $pink;
+  }
+}
+
+.sv-edit-rows {
+  grid-template-columns: 1fr;
+  gap: calc(var(--r) * 6px);
+  max-inline-size: calc(var(--r) * 760px);
+
+  .sv-edit-field > span:first-child {
+    flex: 1;
+  }
+}
+
+.sv-edit-col {
+  flex: none;
+  inline-size: calc(var(--r) * 190px);
+  text-align: start;
+}
+
+.sv-edit-colhead {
+  color: $text-dim;
+  font-size: calc(var(--r) * 16px);
+}
+
+.sv-edit-field input[type='text'],
+.sv-edit-field select,
+.sv-edit-filter {
+  flex: none;
+  border: calc(var(--r) * 2px) solid $border-card;
+  border-radius: calc(var(--r) * 6px);
+  background: $bg-card;
+  padding: calc(var(--r) * 4px) calc(var(--r) * 8px);
+  inline-size: calc(var(--r) * 170px);
+  color: #fff;
+  font-size: calc(var(--r) * 18px);
+}
+
+// Declared after the shared rule above so it wins on width.
+.sv-edit-filter {
+  inline-size: calc(var(--r) * 320px);
+
+  &:focus {
+    outline: none;
+    border-color: $pink;
+  }
+}
+
+.sv-edit-warn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--r) * 20px);
+  border: calc(var(--r) * 2px) solid $orange;
+  border-radius: calc(var(--r) * 10px);
+  padding: calc(var(--r) * 12px) calc(var(--r) * 16px);
+  color: $orange-light;
+  font-size: calc(var(--r) * 18px);
+}
+
+.sv-edit-error {
+  flex: 1;
+  color: #ff8a9e;
+  font-size: calc(var(--r) * 16px);
+}
+
+.sv-edit-buttons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: calc(var(--r) * 12px);
+}
+
+.sv-pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: calc(var(--r) * 6px);
+}
+
+.sv-page {
+  cursor: pointer;
+  box-sizing: border-box;
+  border-radius: calc(var(--r) * 8px);
+  background: $bg-button;
+  padding: calc(var(--r) * 6px) calc(var(--r) * 8px);
+  min-inline-size: calc(var(--r) * 42px);
+  text-align: center;
+
+  &:hover {
+    background: $bg-button-hover;
+  }
+}
+
+.sv-page-current {
+  background: $pink;
+  color: $text-on-pink;
+
+  &:hover {
+    background: $pink-light;
+  }
+}
+
+.sv-page-disabled {
+  opacity: 0.3;
+  cursor: default;
+
+  &:hover {
+    background: $bg-button;
+  }
+}
+
+.sv-page-gap {
+  color: $text-faint;
+}
