@@ -21,6 +21,8 @@ async function loadModule(): Promise<ResourceLoader> {
 
 beforeEach(() => {
   vi.stubEnv('VITE_ASSETS_BASE_URL', BASE);
+  // Vitest runs with DEV=true: the CDN cases below describe a production build.
+  vi.stubEnv('DEV', false);
   vi.mocked(isTauri).mockReturnValue(false);
   vi.mocked(join).mockImplementation((...parts: string[]) => Promise.resolve(parts.join('/')));
   vi.mocked(appLocalDataDir).mockResolvedValue('/appdata');
@@ -69,6 +71,46 @@ describe('resourceBaseUrl', () => {
     vi.mocked(isTauri).mockReturnValue(true);
     const { resourceBaseUrl } = await loadModule();
     await expect(resourceBaseUrl()).resolves.toBe(`asset://localhost/${encodeURIComponent('/appdata/assets')}%2F`);
+  });
+});
+
+describe('web dev server', () => {
+  beforeEach(() => {
+    vi.stubEnv('DEV', true);
+  });
+
+  it('resolves resourceUrl from the dev server root, even without a CDN URL configured', async () => {
+    vi.stubEnv('VITE_ASSETS_BASE_URL', '');
+    const { resourceUrl } = await loadModule();
+    await expect(resourceUrl('images/general/b1.png')).resolves.toBe('/images/general/b1.png');
+    await expect(resourceUrl('fonts/a.woff2')).resolves.toBe('/fonts/a.woff2');
+  });
+
+  it('keeps resourceBaseUrl consistent with resourceUrl', async () => {
+    const { resourceBaseUrl, resourceUrl } = await loadModule();
+    const base = await resourceBaseUrl();
+    expect(base).toBe('/');
+    expect(`${base}images/room/x.png`).toBe(await resourceUrl('images/room/x.png'));
+  });
+
+  it('never points to the CDN', async () => {
+    const { resourceUrl } = await loadModule();
+    expect(await resourceUrl('images/x.jpg')).not.toContain(BASE);
+  });
+
+  it('still reads the local assets directory inside Tauri', async () => {
+    vi.mocked(isTauri).mockReturnValue(true);
+    const { resourceUrl } = await loadModule();
+    await expect(resourceUrl('fonts/a.woff2')).resolves.toBe(
+      `asset://localhost/${encodeURIComponent('/appdata/assets/fonts/a.woff2')}`,
+    );
+  });
+
+  it('hydrates data-resource images with dev server URLs', async () => {
+    const { hydrateResourceImages } = await loadModule();
+    mountHtml('<img id="a" data-resource="images/general/b1.png">');
+    await hydrateResourceImages();
+    expect(document.getElementById('a')?.getAttribute('src')).toBe('/images/general/b1.png');
   });
 });
 

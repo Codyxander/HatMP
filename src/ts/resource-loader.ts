@@ -20,11 +20,14 @@ function getAssetsBaseDir(): Promise<string> {
  * Resolves a path relative to the assets root (e.g. `images/general/x.png`)
  * to a URL usable as an `<img src>` or in a CSS `url()`. On native, this is a
  * local `asset://` URL under `$APPLOCALDATA/assets`; on web, a direct HTTPS
- * URL under the CDN's `/web-assets/` prefix (see `scripts/package-assets.js`).
+ * URL under the CDN's `/web-assets/` prefix (see `scripts/package-assets.js`). On the web dev server
+ * (`pnpm dev`), the path is served from `resources/` by `legacyEnginePlugin` instead, so the app
+ * works before the packs are published to the CDN.
  *
  */
 export async function resourceUrl(relativePath: string): Promise<string> {
   if (!isTauri()) {
+    if (import.meta.env.DEV) return `/${relativePath}`;
     const baseUrl = getAssetsBaseUrl();
     if (!baseUrl)
       throw new Error(
@@ -47,6 +50,7 @@ export async function resourceUrl(relativePath: string): Promise<string> {
  */
 export async function resourceBaseUrl(): Promise<string> {
   if (!isTauri()) {
+    if (import.meta.env.DEV) return '/';
     const baseUrl = getAssetsBaseUrl();
     if (!baseUrl)
       throw new Error(
