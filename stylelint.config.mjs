@@ -494,5 +494,9 @@ export default {
     'max-nesting-depth': 3,
     'time-min-milliseconds': 50,
     'order/properties-order': properties,
+    // The legacy engine looks elements up by their original names (`#room_footer`, `.room-changeRoomBtn`,
+    // `#menu_displayIcon`...), so the markup and the stylesheets must keep them: no kebab-case enforcement.
+    'selector-id-pattern': null,
+    'selector-class-pattern': null,
   },
 };
