@@ -142,6 +142,7 @@
     "package:assets": "node scripts/package-assets.js",
     "package:assets:dry": "node scripts/package-assets.js --dry-run",
     "updater:manifest": "node scripts/updater-manifest.js",
+    "release:rename": "node scripts/release-rename.js",
     "sync-agents:check": "node scripts/sync-agents.js --check",
     "sync-agents": "node scripts/sync-agents.js",
     "clean:images": "node scripts/clear-images.js",

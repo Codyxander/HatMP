@@ -115,3 +115,6 @@ src-tauri/gen/android/app/src/*
 
 # Updater manifest: generated per release by scripts/updater-manifest.js, uploaded as a release asset
 /latest.json
+
+# Installers copied under the download portal names by scripts/release-rename.js
+/release/
