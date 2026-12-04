@@ -37,6 +37,7 @@ import { showSyncScreen, hideSyncScreen, updateSyncProgress, showSyncError } fro
 
 import { loadLegacyEngine } from '@ts/legacy-engines.ts';
 import { installLegacyAssetRewrite } from '@ts/legacy-assets.ts';
+import { installLegacyInlineHandlers } from '@ts/legacy-inline-handlers.ts';
 
 setupSettings();
 initAgeGate();
@@ -97,6 +98,15 @@ async function completeBootstrap(): Promise<void> {
     });
   } catch (err) {
     await logQuietly(logError, `Legacy asset URLs not rewritten: ${formatErrorChain(err)}`);
+  }
+
+  // The app CSP forbids inline event handlers, which the engine still emits (room 3's Next button,
+  // background fallbacks): turn them into delegated listeners. After the URL rewrite above, so the
+  // fallback URL captured here is already absolute. Needed in dev too, to catch CSP regressions early.
+  try {
+    installLegacyInlineHandlers();
+  } catch (err) {
+    await logQuietly(logError, `Legacy inline handlers not installed: ${formatErrorChain(err)}`);
   }
 
   // Last: it waits for the age gate to be confirmed, and the game starts by itself
