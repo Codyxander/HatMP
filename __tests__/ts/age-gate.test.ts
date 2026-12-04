@@ -9,6 +9,8 @@ import { exit } from '@tauri-apps/plugin-process';
 import { byId, mountHtml, polyfillDialog } from '../helpers/dom.ts';
 import { initAgeGate } from '../../src/ts/age-gate.ts';
 
+/** Long enough for the queued `close` event of the first `close()` call to be dispatched. */
+const LATE_EVENT_DELAY_MS = 10;
 const FALLBACK_TEXT = 'You must be an adult to play this game. Please close this window.';
 
 function mount(): void {
@@ -51,6 +53,37 @@ describe('initAgeGate', () => {
     initAgeGate();
     const gate = byId<HTMLDialogElement>('age-gate');
     gate.close();
+    expect(gate.open).toBe(true);
+  });
+
+  // Real browsers queue the `close` event (it fires after the current task) and `showModal()` throws
+  // on a dialog that is already open; the shared polyfill does neither, which hid this regression.
+  it('does not reopen an already open modal when the initial close event arrives late', async () => {
+    mount();
+    const gate = byId<HTMLDialogElement>('age-gate');
+    gate.showModal = function showModal(this: HTMLDialogElement): void {
+      if (this.hasAttribute('open')) {
+        throw new DOMException('already open', 'InvalidStateError');
+      }
+      this.setAttribute('open', '');
+    };
+    gate.close = function close(this: HTMLDialogElement): void {
+      if (!this.hasAttribute('open')) return;
+      this.removeAttribute('open');
+      setTimeout(() => this.dispatchEvent(new Event('close')), 0);
+    };
+    const errors: unknown[] = [];
+    const onError = (event: ErrorEvent): void => {
+      errors.push(event.error);
+      event.preventDefault();
+    };
+    globalThis.addEventListener('error', onError);
+
+    initAgeGate();
+    await new Promise((resolve) => setTimeout(resolve, LATE_EVENT_DELAY_MS));
+
+    globalThis.removeEventListener('error', onError);
+    expect(errors).toEqual([]);
     expect(gate.open).toBe(true);
   });
 

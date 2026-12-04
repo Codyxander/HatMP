@@ -21,7 +21,10 @@ export function initAgeGate(): void {
 
   // index.html ships the dialog with `open` so the gate blocks the page even
   // before this script runs; reopen it as a modal (inert background, focus trap).
-  if (gate.open) gate.close();
+  // `showModal()` throws on a dialog that has `open`, so the attribute is dropped by hand rather than
+  // with `close()`: that one queues a `close` event, which the listener below would receive after the
+  // modal is back, and its `showModal()` would throw again (InvalidStateError).
+  gate.removeAttribute('open');
   gate.showModal();
 
   let confirmed = false;
