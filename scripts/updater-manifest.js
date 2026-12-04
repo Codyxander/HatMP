@@ -16,7 +16,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 export const USAGE =
-  'Usage : --platform <cible> --file <installateur> --out <latest.json> [--notes <texte>] [--merge <latest.json>]';
+  'Usage : --platform <target> --file <installer> --out <latest.json> [--notes <text>] [--merge <latest.json>]';
 
 /**
  * Canonical form of a path given on the command line, which must stay inside the working directory
@@ -37,7 +37,7 @@ export function safePath(path) {
     canonical = join(realpathSync(dirname(resolved)), basename(resolved));
   }
   if (canonical !== baseDir && !canonical.startsWith(baseDir + sep)) {
-    throw new Error(`Chemin hors du dossier de travail : ${path}`);
+    throw new Error(`Path outside the working directory : ${path}`);
   }
   return canonical;
 }
@@ -75,7 +75,7 @@ export function parseCliArgs(argv) {
  */
 export function releaseBaseUrl(endpoint, version) {
   const base = endpoint.replace(/\/releases\/latest\/download\/[^/]+$/, `/releases/download/v${version}`);
-  if (base === endpoint) throw new Error(`Endpoint de l'updater inattendu : ${endpoint}`);
+  if (base === endpoint) throw new Error(`Unexpected updater endpoint : ${endpoint}`);
   return base;
 }
 
