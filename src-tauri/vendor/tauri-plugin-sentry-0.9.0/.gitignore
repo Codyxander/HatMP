@@ -1,7 +1,0 @@
-target/
-node_modules/
-Cargo.lock
-WixTools/
-examples/basic-app/src-tauri/gen/
-test/e2e/app/src-tauri/gen/
-test/e2e/app/dist/main.js
