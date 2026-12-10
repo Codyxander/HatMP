@@ -1,0 +1,129 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(yarn run test*)",
+      "Bash(yarn run lint*)",
+      "Bash(yarn run typecheck)",
+      "Bash(yarn run build)",
+      "Bash(yarn run sync-agents:check)",
+      "Bash(yarn vitest *)",
+      "Bash(yarn cypress run*)",
+      "PowerShell(yarn run test*)",
+      "PowerShell(yarn run lint*)",
+      "PowerShell(yarn run typecheck)",
+      "PowerShell(yarn run build)",
+      "PowerShell(yarn run sync-agents:check)",
+      "PowerShell(yarn vitest *)",
+      "PowerShell(yarn cypress run*)"
+    ],
+    "ask": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean *)",
+      "Bash(git checkout .)",
+      "Bash(git checkout -- *)",
+      "Bash(git restore .)",
+      "Bash(git branch -D*)",
+      "Bash(git stash drop*)",
+      "Bash(git stash clear*)",
+      "Bash(rm -r*)",
+      "Bash(yarn npm publish*)",
+      "Bash(yarn run web:deploy*)",
+      "Bash(yarn dlx wrangler deploy*)",
+      "PowerShell(git push --force*)",
+      "PowerShell(git push -f*)",
+      "PowerShell(git push * --force*)",
+      "PowerShell(git push * -f*)",
+      "PowerShell(git reset --hard*)",
+      "PowerShell(git clean *)",
+      "PowerShell(git checkout .)",
+      "PowerShell(git checkout -- *)",
+      "PowerShell(git restore .)",
+      "PowerShell(git branch -D*)",
+      "PowerShell(git stash drop*)",
+      "PowerShell(git stash clear*)",
+      "PowerShell(Remove-Item * -Recurse*)",
+      "PowerShell(yarn npm publish*)",
+      "PowerShell(yarn run web:deploy*)",
+      "PowerShell(yarn dlx wrangler deploy*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./.env.*.local)",
+      "Read(./.env.development)",
+      "Read(./.env.production)",
+      "Read(./.env.test)",
+      "Read(./.env.sentry-build-plugin)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Bash(cat *.env)",
+      "Bash(cat *.env.local)",
+      "Bash(cat *.env.production)",
+      "Bash(cat *.env.sentry-build-plugin)",
+      "Bash(head *.env)",
+      "Bash(head *.env.local)",
+      "Bash(head *.env.production)",
+      "Bash(head *.env.sentry-build-plugin)",
+      "Bash(tail *.env)",
+      "Bash(tail *.env.local)",
+      "Bash(tail *.env.production)",
+      "Bash(tail *.env.sentry-build-plugin)",
+      "Bash(less *.env)",
+      "Bash(less *.env.local)",
+      "Bash(less *.env.production)",
+      "Bash(less *.env.sentry-build-plugin)",
+      "Bash(more *.env)",
+      "Bash(more *.env.local)",
+      "Bash(more *.env.production)",
+      "Bash(more *.env.sentry-build-plugin)",
+      "PowerShell(Get-Content *.env)",
+      "PowerShell(Get-Content *.env.local)",
+      "PowerShell(Get-Content *.env.production)",
+      "PowerShell(Get-Content *.env.sentry-build-plugin)",
+      "PowerShell(gc *.env)",
+      "PowerShell(gc *.env.local)",
+      "PowerShell(gc *.env.production)",
+      "PowerShell(gc *.env.sentry-build-plugin)",
+      "PowerShell(cat *.env)",
+      "PowerShell(cat *.env.local)",
+      "PowerShell(cat *.env.production)",
+      "PowerShell(cat *.env.sentry-build-plugin)",
+      "PowerShell(type *.env)",
+      "PowerShell(type *.env.local)",
+      "PowerShell(type *.env.production)",
+      "PowerShell(type *.env.sentry-build-plugin)",
+      "PowerShell(Select-String *.env)",
+      "PowerShell(Select-String *.env.local)",
+      "PowerShell(Select-String *.env.production)",
+      "PowerShell(Select-String *.env.sentry-build-plugin)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "yarn node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pre-edit-guard.js\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "yarn node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/post-lint.js\""
+          }
+        ]
+      }
+    ]
+  }
+}
