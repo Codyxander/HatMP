@@ -1,0 +1,72 @@
+{
+  "compilerOptions": {
+    "lib": [
+      "ESNext",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "target": "ESNext",
+    "module": "Preserve",
+    "moduleDetection": "force",
+    "allowJs": true,
+    "checkJs": true,
+    "types": [
+      "node",
+      "vite/client",
+      "vitest/globals",
+      "jqueryui"
+    ],
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noPropertyAccessFromIndexSignature": false,
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@tauri": [
+        "./src/tauri/index.ts"
+      ],
+      "@tauri/*": [
+        "./src/tauri/*"
+      ],
+      "@ts/*": [
+        "./src/ts/*"
+      ],
+      "@scss/*": [
+        "./src/scss/*"
+      ],
+      "@js/*": [
+        "./src/js/*"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*.js",
+    "src/**/*.ts",
+    "src/**/*.d.ts",
+    "__tests__/**/*.js",
+    "__tests__/**/*.ts",
+    "scripts/**/*.js",
+    "playwright/**/*.ts",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "*.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "src-tauri/target"
+  ]
+}
