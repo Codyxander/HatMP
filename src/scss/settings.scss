@@ -1,0 +1,103 @@
+// Home view and Settings view of index.html. The views are siblings in normal flow, so the
+// authorization message can no longer sit on top of the language selector.
+// The title and the authorization message belong to the home view: they are not shown behind the
+// age gate (it is the only screen until age is confirmed) nor in the Settings view.
+
+// `open` is already in the HTML, so the home screen is hidden before any script runs.
+main:has(> #age-gate[open]) > .settings-page {
+  display: none;
+}
+
+.settings-page {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: max(32px, env(safe-area-inset-top)) max(32px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(32px, env(safe-area-inset-left));
+  min-block-size: 100vh;
+  color: var(--text-color, #1a1a1a);
+  text-align: center;
+}
+
+.home-view,
+.settings-view {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 720px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.settings-open {
+  position: fixed;
+  cursor: pointer;
+  inset-block-start: max(16px, env(safe-area-inset-top));
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  border: 2px solid var(--accent-color, #c2185b);
+  border-radius: 8px;
+  background-color: var(--surface-color, #fff);
+  padding: 8px 12px;
+  font-size: 24px;
+}
+
+.play-game {
+  align-self: center;
+  cursor: pointer;
+  border: 2px solid var(--accent-color, #c2185b);
+  border-radius: 8px;
+  background-color: var(--accent-color, #c2185b);
+  padding: 12px 48px;
+  color: #fff;
+  font-size: 24px;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
+
+.settings-back {
+  align-self: flex-start;
+  cursor: pointer;
+  border: 2px solid var(--accent-color, #c2185b);
+  border-radius: 8px;
+  background-color: var(--surface-color, #fff);
+  padding: 8px 16px;
+  color: var(--text-color, #1a1a1a);
+  font-size: 18px;
+}
+
+.authorization {
+  border-radius: 12px;
+  background-color: var(--surface-color, #fff);
+  padding: 24px;
+  font-size: 20px;
+  line-height: 1.5;
+
+  p {
+    margin: 0;
+  }
+}
+
+.developer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  h3 {
+    margin: 0;
+  }
+
+  a {
+    color: var(--accent-color, #c2185b);
+    font-size: 18px;
+  }
+}

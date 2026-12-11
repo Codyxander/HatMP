@@ -1,0 +1,297 @@
+$color-white: #fff;
+$color-black: #000;
+$color-dark-border: #333;
+$color-phone-pink: #ffb6ca;
+$color-phone-purple: #ba25b7;
+$color-phone-blue: #1c4d68;
+$text-shadow-black: 2px 2px 5px $color-black;
+$stroke-white: -1px -1px 0 $color-white,
+  1px -1px 0 $color-white,
+  -1px 1px 0 $color-white,
+  1px 1px 0 $color-white;
+$stroke-black: -1px -1px 0 $color-black,
+  1px -1px 0 $color-black,
+  -1px 1px 0 $color-black,
+  1px 1px 0 $color-black;
+
+@mixin stroke-text($color) {
+  @if $color == white {
+    text-shadow: $stroke-white;
+  } @else {
+    text-shadow: $stroke-black;
+  }
+}
+
+.char-layer {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+
+  img {
+    inline-size: 100%;
+  }
+}
+
+.char-divider {
+  margin-block: 0.1vh;
+  background: rgb(0 0 0 / 30%);
+  inline-size: 100%;
+  block-size: 1px;
+}
+
+.char-mod-btn {
+  z-index: 30;
+  cursor: pointer;
+  margin: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+
+  img {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  &:hover {
+    filter: brightness(1.2);
+  }
+}
+
+.img-dark {
+  filter: brightness(0.6);
+}
+
+.char-bg {
+  z-index: 10;
+}
+
+.char-chest {
+  z-index: 12;
+}
+
+.char-legs,
+.char-buttplug {
+  z-index: 13;
+}
+
+.char-cock {
+  z-index: 14;
+}
+
+.char-head {
+  z-index: 15;
+}
+
+.char-acc-body,
+.char-body-hair,
+.char-cum {
+  z-index: 16;
+}
+
+.char-panties {
+  z-index: 17;
+}
+
+.char-bra,
+.char-necklace {
+  z-index: 18;
+}
+
+.char-socks {
+  z-index: 19;
+}
+
+.char-shoes {
+  z-index: 20;
+}
+
+.char-pants {
+  z-index: 21;
+}
+
+.char-shirt {
+  z-index: 22;
+}
+
+.char-lips {
+  z-index: 24;
+}
+
+.char-eyeliner {
+  z-index: 25;
+}
+
+.char-eyes {
+  z-index: 26;
+}
+
+.char-hair {
+  z-index: 27;
+}
+
+.char-acc-head {
+  z-index: 28;
+}
+
+.char-40 {
+  font-weight: 700;
+}
+
+.char-stats {
+  display: none;
+  inline-size: 100%;
+
+  label,
+  span {
+    display: block;
+    margin-inline-start: 20px;
+    margin-block-start: 10px;
+    inline-size: 100%;
+    color: $color-white;
+    text-shadow: $text-shadow-black;
+  }
+}
+
+.char-clock-container {
+  text-align: center;
+}
+
+.char-clock {
+  border: $color-dark-border solid 1px;
+  background: $color-black;
+  padding: 2px;
+  color: #2fce2e;
+  font-family: 'digital-7', monospace;
+}
+
+.char-clock-dow {
+  border: $color-dark-border solid 1px;
+  color: #ccc;
+  font-weight: 700;
+  text-shadow: $text-shadow-black;
+}
+
+.txt-stroke-white {
+  @include stroke-text(white);
+}
+
+.txt-stroke-black {
+  @include stroke-text(black);
+}
+
+.char-stat-display {
+  position: relative;
+  z-index: 1;
+  margin-block-start: 5px;
+  border-radius: 20px;
+
+  img {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: auto;
+  }
+}
+
+.asset-container-outer {
+  margin-inline-start: 5%;
+  box-shadow: 3px 3px 5px #333;
+  border: thin solid $color-dark-border;
+  border-radius: 10px;
+  inline-size: 90%;
+  block-size: 10px;
+}
+
+.asset-container-inner {
+  border-radius: 10px;
+  inline-size: 0;
+  block-size: 10px;
+}
+
+.asset-container-pink {
+  background: $color-phone-pink;
+  background: linear-gradient(to bottom,
+      #ffb6ca 0%,
+      #ffb6ca 14%,
+      #ffe6f0 24%,
+      #ffb6ca 37%,
+      #ff668e 100%);
+}
+
+.menu-parent {
+  display: none;
+  position: fixed;
+  z-index: 101;
+  margin: 0;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border: 0;
+  background: rgb(0 0 0 / 90%);
+  padding: 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100%;
+  max-block-size: none;
+  color: inherit;
+}
+
+.menu-menu {
+  position: relative;
+  background-image: var(--bg-phone-basic, none);
+  inline-size: 100%;
+}
+
+.menu-tab {
+  display: inline-block;
+  cursor: pointer;
+  margin-block-start: 15px;
+  border: 0;
+  border-radius: 5px 5px 0 0;
+  background: $color-phone-pink;
+  padding-block: 7px;
+  inline-size: 20%;
+  color: inherit;
+  font-weight: 700;
+  font-size: 1.2em;
+  font-family: inherit;
+  text-align: center;
+
+  &:hover {
+    background: #fcd5e0;
+  }
+}
+
+.menu-tab-active {
+  cursor: default;
+  background: $color-phone-purple;
+
+  &:hover {
+    background: $color-phone-purple;
+  }
+}
+
+.menu-close {
+  float: inline-end;
+  cursor: pointer;
+  margin-inline-end: 10px;
+  margin-block-start: 10px;
+  color: $color-phone-blue;
+}
+
+.menu-list {
+  margin-inline: auto;
+  margin-block-start: 50px;
+  border-radius: 15px;
+  background: $color-white;
+  padding: 20px;
+  inline-size: 80%;
+  min-block-size: 400px;
+}
+
+.phone-chat {
+  margin-block-start: 2%;
+  padding: 2% 5%;
+  inline-size: 80%;
+  text-align: start;
+}

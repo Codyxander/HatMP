@@ -1,0 +1,970 @@
+@use 'sass:color';
+
+$color-page-bg: #333;
+$color-black: #000;
+$color-white: #fff;
+$color-muted: #666;
+$color-light: #ccc;
+$color-primary: #3b5998;
+$color-primary-dark: #1c4d68;
+$color-primary-border: #1a3341;
+$color-danger: #8e0000;
+$color-danger-light: #f88;
+$color-danger-strong: #dc0000;
+$color-accent: #e75480;
+$color-accent-dark: #974960;
+$color-pink: #e3008d;
+$font-family-base: arial, sans-serif;
+$shadow-dark: 2px 2px 5px $color-black;
+$shadow-popup: -2px 2px 5px 0 rgb(120 120 120 / 50%);
+
+body {
+  margin: 0;
+
+  // Light or dark (see a11y.scss). Only the background: the game texts that inherit their
+  // colour are drawn on the dark game scene, so the text colour is set per screen.
+  background: var(--bg-color, #1a1a1a);
+  padding: 0;
+  overflow: hidden;
+  font-family: $font-family-base;
+}
+
+input[type='text'] {
+  margin: 3px 0;
+  border: none;
+  border-block-end: $color-primary 2px solid;
+  background: rgb(230 240 250 / 70%);
+  padding: 3px 5px;
+  inline-size: calc(100% - 6px);
+  color: $color-black;
+
+  &:focus,
+  &:active {
+    box-shadow: 0 2px 3px 0 rgb(126 151 205 / 30%);
+    border-block-end: #7e97cd 2px solid;
+    background: rgb(230 240 250 / 90%);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    border-block-end: #d9534f 2px solid;
+    background: rgb(200 210 220 / 70%);
+  }
+}
+
+hr {
+  border: none;
+}
+
+// Walk-text history entries (char.js addWalkText)
+.popUpHistory {
+  margin-block-end: 3px;
+  border-block-end: 1px solid $color-muted;
+}
+
+.pos-abs {
+  position: absolute;
+}
+
+.click-thru {
+  pointer-events: none;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.light-grey {
+  color: $color-light;
+}
+
+.char-12 {
+  font-size: 12px;
+}
+
+.char-20 {
+  font-size: 20px;
+}
+
+.char-30 {
+  font-size: 30px;
+}
+
+.hl {
+  color: #80ff80;
+}
+
+.hl-red {
+  color: #e18e8e;
+}
+
+.hl-pink {
+  color: #d43fb6;
+}
+
+.rl-change {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  cursor: pointer;
+  margin: 0;
+  border: none;
+  background: none;
+  padding: 0;
+
+  img {
+    inline-size: 100%;
+  }
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+}
+
+.room-background img {
+  inline-size: 100%;
+}
+
+.room-img,
+.room-btn,
+.room-btnNoHover,
+.room-btn-lips,
+.room-btn-tongue,
+.room-btn-hand,
+.room-btn-grab,
+.room-btn-vib,
+.room-btn-dick,
+.room-btn-brush {
+  position: absolute;
+}
+
+.room-btn,
+.room-btnNoHover {
+  cursor: pointer;
+}
+
+.room-btn-lips {
+  cursor: var(--cursor-lips, auto);
+}
+
+.room-btn-tongue {
+  cursor: var(--cursor-tongue, auto);
+}
+
+.room-btn-hand {
+  cursor: var(--cursor-hand, auto);
+}
+
+.room-btn-grab {
+  cursor: var(--cursor-grab, auto);
+}
+
+.room-btn-vib {
+  cursor: var(--cursor-vib, auto);
+}
+
+.room-btn-dick {
+  cursor: var(--cursor-dick, auto);
+}
+
+.room-btn-brush {
+  cursor: var(--cursor-brush, auto);
+}
+
+.room-btn,
+.room-btn-lips,
+.room-btn-tongue,
+.room-btn-brush {
+  &:hover {
+    filter: brightness(1.2);
+  }
+}
+
+// nav.js button type "btnflat": no brightening on hover
+.room-btnflat:hover {
+  filter: brightness(1);
+}
+
+.room-zindex {
+  z-index: 2;
+}
+
+.btn {
+  animation: border-draw 1s;
+  border-radius: 5px;
+  background: $color-danger;
+  color: $color-white;
+  font-size: calc(2vh + 1rem);
+}
+
+.room-changeRoomBtn {
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+  margin-inline-start: 5vw;
+  margin-block-start: 0.2vw;
+  background: none;
+  inline-size: 6vw;
+  block-size: 1.5vw;
+  text-align: center;
+
+  &:hover {
+    filter: brightness(1.25);
+  }
+
+  img,
+  span {
+    inline-size: 100%;
+  }
+
+  span {
+    display: block;
+    position: absolute;
+    transform: translateY(-50%);
+
+    // Centred on where a single line has always sat (0.5vw + half a line), so a label on two
+    // lines grows upwards instead of downwards.
+    inset-block-start: calc(0.5vw + 0.43vw);
+    color: $color-white;
+    font-weight: 500;
+    font-size: 0.75vw;
+    line-height: 1.15;
+    font-family: $font-family-base;
+    text-shadow: $shadow-dark;
+  }
+}
+
+.room-chat-overlay {
+  display: none;
+  position: fixed;
+  z-index: 97;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  background: rgb(0 0 0 / 10%);
+  inline-size: 100vw;
+  block-size: 100vh;
+  block-size: 100dvh;
+}
+
+.room-chat-box {
+  position: fixed;
+  z-index: 98;
+  box-sizing: border-box;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  background: rgb(0 0 0 / 20%);
+
+  // viewport-fit=cover: keep the dialogue clear of the notch (left or right in landscape)
+  // and of the home indicator.
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  inline-size: 100%;
+  overflow-y: auto;
+  color: $color-white;
+  font-size: calc(1em + 1vh);
+  text-shadow: $shadow-dark;
+}
+
+.room-speach-group {
+  margin-block-start: 5px;
+  inline-size: 100%;
+}
+
+.room-chat-speaker {
+  display: inline-block;
+  margin-inline-start: 2%;
+  inline-size: 6%;
+  text-align: center;
+
+  img {
+    inline-size: 100%;
+  }
+}
+
+// The main character's portrait is a stack of cropped layers (body, makeup, hair...) built by the
+// engine (chat.js, class room-chatSpeaker-layers). The first image sizes the box, the others are
+// laid over it at the same corner; without this each <img> falls under the previous one and the
+// face comes apart.
+.room-chatSpeaker-layers {
+  position: relative;
+
+  img {
+    display: block;
+
+    + img {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+    }
+  }
+}
+
+#room-chat-speaker {
+  text-align: center;
+}
+
+// ##name## in the chat text (sc.replaceChat); its colour is set inline from the character's hex.
+.chat-name {
+  cursor: help;
+}
+
+.room-chat-btn .chat-name {
+  cursor: inherit;
+}
+
+// Hover (desktop) / tap (mobile) card shown by chat.js for a ##name## span: face and name.
+.chat-nameCard {
+  display: none;
+  position: fixed;
+  z-index: 200;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 60%);
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 8px;
+  background: rgb(20 16 24 / 92%);
+  padding: 6px 8px;
+  pointer-events: none;
+  text-align: center;
+
+  img {
+    display: block;
+    inline-size: calc(70px + 5vh);
+  }
+}
+
+.chat-nameCard-name {
+  margin-block-start: 4px;
+  font-size: calc(0.8em + 0.6vh);
+  text-shadow: 1px 1px 3px #000;
+}
+
+.room-chat-speach {
+  display: inline-block;
+  vertical-align: top;
+  padding-inline-start: 10px;
+  inline-size: 75%;
+  font-size: 1.2em;
+}
+
+.room-chat-btn {
+  display: inline-block;
+  vertical-align: top;
+  z-index: 99;
+  cursor: pointer;
+  margin-block: 5px 3px;
+  border-inline-start: thin solid $color-light;
+  border-inline-end: thin solid $color-light;
+  border-block-start: none;
+  border-block-end: none;
+  background: rgb(0 0 0 / 30%);
+  padding-block: 3px;
+  inline-size: 31%;
+  color: $color-white;
+  font-size: calc(0.8em + 1vh);
+  text-align: center;
+
+  &:hover {
+    background: $color-black;
+  }
+}
+
+.wardrobe-line {
+  margin-inline-start: 20%;
+  margin-block-start: 20px;
+}
+
+#wardrobe_body {
+  position: absolute;
+}
+
+// Shown and hidden by the legacy engine with jQuery (fadeIn / fadeOut / show / hide in global.js),
+// which toggle `display`: the resting state must be `display: none`, not visibility or a class.
+.char-alert {
+  display: none;
+  position: fixed;
+  transform: translateX(-50%);
+  z-index: 999;
+  inset-block-start: 7vh;
+  inset-inline-start: 50%;
+  border-radius: 5px;
+  background: $color-accent;
+  padding: 10px;
+  inline-size: auto;
+  min-inline-size: 220px;
+  max-inline-size: 70%;
+  pointer-events: none;
+  color: $color-white;
+  font-weight: bold;
+  font-size: 1.2em;
+  text-align: center;
+
+  hr {
+    background: $color-accent-dark;
+    color: $color-accent-dark;
+  }
+}
+
+.char-alert-bottom {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  inset-block-start: 90vh;
+  inset-inline-end: 16px;
+  border-radius: 5px;
+  background: $color-accent;
+  padding: 2px;
+  inline-size: auto;
+  min-inline-size: 220px;
+  max-inline-size: 40%;
+  pointer-events: none;
+  color: $color-white;
+  font-weight: bold;
+  font-size: 1em;
+  text-align: center;
+}
+
+.room-close {
+  position: absolute;
+  cursor: pointer;
+  inset-block-start: 80px;
+  inset-inline-end: 80px;
+  border: $color-danger thick solid;
+  border-radius: 40px;
+  inline-size: 40px;
+  block-size: 40px;
+  color: $color-danger;
+  font-weight: bold;
+  font-size: 2em;
+  font-family: helvetica, arial, sans-serif;
+  text-align: center;
+  text-shadow: 2px 2px 5px $color-danger;
+
+  &:hover {
+    border: #f00 thick solid;
+    color: #f00;
+  }
+}
+
+#room-inv,
+#room-menu,
+#room-change,
+#room-time {
+  z-index: 96;
+}
+
+#room-inv img,
+.room-menu {
+  position: absolute;
+}
+
+.room-menu {
+  cursor: pointer;
+
+  img {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  &:hover {
+    filter: brightness(1.2);
+  }
+}
+
+.room-numbers {
+  z-index: 10;
+  border-block-end: solid 1px $color-black;
+  background: rgb(255 255 255 / 50%);
+}
+
+.room-204fail {
+  filter: brightness(0.5);
+  border: solid 3px #600;
+}
+
+.menu-popup {
+  position: absolute;
+  z-index: 3;
+  box-shadow: $shadow-popup;
+  border: $color-black solid 2px;
+  background: rgb(160 130 130 / 70%);
+
+  img,
+  div {
+    position: absolute;
+    cursor: pointer;
+    inline-size: 100%;
+    block-size: auto;
+    font-weight: bold;
+  }
+
+  div {
+    text-shadow:
+      -1px -1px 0 $color-white,
+      1px -1px 0 $color-white,
+      -1px 1px 0 $color-white,
+      1px 1px 0 $color-white;
+  }
+
+  &:hover {
+    background: rgb(190 100 100 / 80%);
+  }
+}
+
+.menu-display {
+  position: absolute;
+  box-shadow: $shadow-popup;
+  border: $color-black solid 2px;
+  background: rgb(255 255 255 / 95%);
+}
+
+.menu-line,
+.menu-line-desc {
+  inline-size: 100%;
+  text-align: center;
+}
+
+.menu-line {
+  color: $color-black;
+  font-weight: bold;
+}
+
+.menu-line-desc {
+  color: $color-page-bg;
+}
+
+.menu-lineB {
+  margin-inline: 5px;
+  border: none;
+  background: $color-danger;
+  color: $color-white;
+  font-weight: bold;
+}
+
+.menu-action {
+  cursor: pointer;
+  border: solid thin $color-black;
+  border-radius: 5px;
+  background: $color-danger;
+  inline-size: 100%;
+  color: $color-white;
+
+  &:hover {
+    background: $color-accent-dark;
+  }
+}
+
+#menu_displayIcon {
+  border: solid thin $color-black;
+  background: rgb(160 130 130 / 80%);
+
+  img {
+    inline-size: 100%;
+  }
+}
+
+.menu-button,
+.hover-noevent {
+  &:hover {
+    filter: brightness(1.1);
+    cursor: pointer;
+  }
+}
+
+.intro-wrapper {
+  position: fixed;
+  margin-inline-start: 10%;
+  inset-block-start: 10vh;
+  inline-size: 80%;
+
+  img {
+    inline-size: 100%;
+  }
+
+  input {
+    font-size: calc(1vh + 1rem);
+  }
+}
+
+.intro-wrapper-sub {
+  display: inline-block;
+  position: static;
+  vertical-align: top;
+  margin-inline-start: 2%;
+  inline-size: 45%;
+
+  &:nth-child(1) {
+    padding: 0 1%;
+    overflow: hidden auto;
+  }
+}
+
+.intro-wrapper-full {
+  margin-block-start: 10px;
+  border-block-end: $color-light solid 1px;
+  padding-block-end: 5px;
+  inline-size: 100%;
+}
+
+.intro-wrapper-left,
+.intro-wrapper-right {
+  display: inline-block;
+  vertical-align: middle;
+  color: $color-white;
+  font-size: calc(1vh + 1rem);
+}
+
+.intro-wrapper-left {
+  inline-size: 15%;
+}
+
+.intro-wrapper-right {
+  margin-inline-start: 5px;
+  inline-size: 70%;
+}
+
+.intro-wrapper button,
+.intro-button {
+  cursor: pointer;
+  margin-block-start: 15px;
+  border: solid $color-black 2px;
+  border-radius: 5px;
+  background: $color-primary;
+  padding: 5px;
+  inline-size: 100%;
+  color: $color-white;
+  font-size: calc(2vh + 1rem);
+}
+
+.intro-difficulty {
+  display: inline-block;
+  inline-size: 100%;
+
+  button {
+    inline-size: calc(2vh + 2rem);
+  }
+}
+
+#intro_diff {
+  display: inline-block;
+  inline-size: calc(90% - 5vh - 2rem);
+  color: $color-white;
+  font-size: calc(2vh + 1rem);
+  text-align: center;
+}
+
+.intro-hide {
+  display: none;
+}
+
+.intro-body {
+  margin-inline: auto;
+  margin-block-start: 100px;
+  inline-size: 60%;
+  color: $color-white;
+  font-size: 1.1rem;
+}
+
+.intro-top,
+.intro-bottom {
+  font-weight: bold;
+  text-align: center;
+}
+
+.intro-top {
+  font-size: 1.3rem;
+}
+
+.intro-bottom {
+  margin-block-end: 30px;
+  font-size: 1.1rem;
+}
+
+#room-menu-buttons {
+  display: none;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100vw;
+  block-size: 100vh;
+  block-size: 100dvh;
+}
+
+.evaSpin {
+  animation: eva-spin 3s forwards;
+}
+
+.lolaSpin {
+  animation: lola-spin 3s forwards;
+}
+
+.meSpin {
+  animation: me-spin 3s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evaSpin,
+  .lolaSpin,
+  .meSpin {
+    animation: none;
+  }
+}
+
+#room-export {
+  position: absolute;
+  z-index: 999999;
+  box-sizing: border-box;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  background: var(--bg-color, #1a1a1a);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  inline-size: 100%;
+  block-size: 100vh;
+
+  // interactive-widget=resizes-content: shrinks with the on-screen keyboard, so the
+  // buttons under the save text stay reachable while typing.
+  block-size: 100dvh;
+  overflow-y: auto;
+  color: var(--text-color, #f5f5f5);
+}
+
+#room-export-data {
+  display: block;
+  margin-inline: auto;
+  margin-block-start: 12px;
+  inline-size: 80%;
+  block-size: 75vh;
+}
+
+.room-export-buttons {
+  margin-inline: auto;
+  margin-block-start: 12px;
+  inline-size: 80%;
+  text-align: center;
+
+  button {
+    display: inline-block;
+    cursor: pointer;
+    margin-inline: auto;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 0;
+    inline-size: 49%;
+    color: $color-white;
+    font-weight: bold;
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+}
+
+.rl-selectButton {
+  button {
+    display: inline-block;
+    position: relative;
+    z-index: 999;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: $color-white;
+    font-size: 12px;
+  }
+}
+
+.rl-selectButton-active {
+  color: $color-pink;
+}
+
+#room-export-load,
+#room-export-load-file,
+#room-export-file {
+  background: $color-primary;
+
+  &:hover {
+    background: $color-primary-dark;
+  }
+}
+
+#room-export-hide {
+  background: $color-danger-strong;
+
+  &:hover {
+    background: $color-danger;
+  }
+}
+
+.map-box {
+  display: inline-block;
+  margin: 0;
+  background: #404040;
+  padding: 0;
+}
+
+.map-tile-m {
+  background: #efac70;
+}
+
+.map-tile-s {
+  background: #d11;
+}
+
+.map-tile-b {
+  background: #f00;
+}
+
+.map-tile-e {
+  background: #600;
+}
+
+.map-tile-q {
+  animation-duration: 1s;
+  animation-iteration-count: infinite;
+  animation-direction: normal;
+  animation-name: tile-q;
+}
+
+.map-tile-g {
+  background: #ff0;
+}
+
+.map-tile-x {
+  background: $color-black;
+}
+
+.map-tile-i,
+.map-tile-j,
+.map-tile-k,
+.map-tile-c,
+.map-tile-h,
+.map-tile-s,
+.map-tile-r {
+  background: #ce2281;
+}
+
+#room-left-walk-sub {
+  box-sizing: border-box;
+  inset-block-start: 100px;
+  background: rgb(0 0 0 / 70%);
+  padding: 5px 10px 10px;
+  inline-size: 100%;
+  block-size: 800px;
+  overflow-y: scroll;
+  color: $color-white;
+  text-align: start;
+}
+
+@keyframes border-draw {
+  from {
+    background: $color-danger-light;
+  }
+
+  to {
+    background: $color-danger;
+  }
+}
+
+@keyframes lola-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(2160deg);
+  }
+}
+
+@keyframes tile-q {
+  0% {
+    background: #6f6;
+  }
+
+  50% {
+    background: #030;
+  }
+
+  100% {
+    background: #6f6;
+  }
+}
+
+@keyframes eva-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(2050deg);
+  }
+}
+
+@keyframes me-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(2300deg);
+  }
+}
+
+@media only screen and (width <=1000px) {
+  .intro-wrapper {
+    margin-inline-start: 0;
+    inline-size: 100%;
+  }
+
+  .intro-body {
+    inline-size: 90%;
+    font-size: 0.7rem;
+  }
+
+  .intro-bottom,
+  .intro-top {
+    margin-block-end: 5px;
+    font-size: 1rem;
+  }
+}
+
+.asset-sync-screen {
+  display: none;
+  position: fixed;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  z-index: 1000;
+  inset: 0;
+  background: var(--bg-color, #1a1a1a);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  color: var(--text-color, #f5f5f5);
+  text-align: center;
+}
+
+.asset-sync-progress-track {
+  border-radius: 0.375rem;
+  background: var(--track-color, #333);
+  inline-size: 20rem;
+  max-inline-size: 80vw;
+  block-size: 0.75rem;
+  overflow: hidden;
+}
+
+.asset-sync-progress-bar {
+  display: block;
+  appearance: none;
+  border: none;
+  background: none;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.asset-sync-progress-bar::-webkit-progress-bar {
+  background: transparent;
+}
+
+.asset-sync-progress-bar::-webkit-progress-value {
+  transition: width 0.2s ease-out;
+
+  // contrast against the track: see --progress-color in a11y.scss
+  background: var(--progress-color, #f00);
+}
+
+.asset-sync-progress-bar::-moz-progress-bar {
+  background: var(--progress-color, #f00);
+}
