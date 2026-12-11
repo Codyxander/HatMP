@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 7
+    ignore:
+      # typescript-eslint (<= 8.74) only supports typescript < 6.1 and the type-checked
+      # lint config needs the JS compiler API that TypeScript 7 (native) does not provide.
+      # Remove once typescript-eslint declares support for TypeScript 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: cargo
+    directory: /src-tauri
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 7
+  # Keeps actions pinned to a full commit SHA up to date: Dependabot reads the
+  # trailing `# vX.Y.Z` comment and rewrites both the SHA and the comment.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 7
