@@ -14,7 +14,8 @@ describe('HatMP game entry point', () => {
   });
 
   it('requires age confirmation before showing the game home and settings', () => {
-    ageGate.dialog.should('be.visible').and('have.attr', 'open').and('have.attr', 'role', 'alertdialog');
+    // `have.attr` with a name only yields the attribute value as the new subject: keep it last.
+    ageGate.dialog.should('be.visible').and('have.attr', 'role', 'alertdialog').and('have.attr', 'open');
     ageGate.heading.should('contain.text', 'Age Verification');
 
     cy.get('body').type('{esc}');

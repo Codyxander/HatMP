@@ -4807,6 +4807,9 @@ __metadata:
     vite: "npm:^8.4.2"
     vitest: "npm:^5.1.2"
     wrangler: "npm:^4.172.1"
+  dependenciesMeta:
+    axe-core:
+      unplugged: true
   languageName: unknown
   linkType: soft
 
