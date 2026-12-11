@@ -147,6 +147,13 @@ Cloudflare R2.
 
 Issues and pull requests are welcome.
 
+# Legacy folder
+
+All files present in this folder, including the rooms folder, are not modified and come from the original code.
+When editing, the modified files will be in the `js` folder.
+
+This folder will not be connected to the html, it is used for modernizing it and it is the `js` folder which will contain the modernized and connected code.
+
 ## Credits and license
 
 The original game was developed by **FF5**
