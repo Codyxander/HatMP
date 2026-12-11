@@ -21,10 +21,12 @@ jobs:
           node-version-file: package.json
       # Installs corepack from npm (not bundled with recent Node) and enables the Yarn shims;
       # the Yarn version itself comes from the `packageManager` field of package.json.
-      - name: Enable Yarn (corepack)
-        run: |
-          npm install -g corepack@latest
-          corepack enable
+      - name: Install corepack
+        run: npm install -g corepack@latest
+      - name: Activate corepack
+        run: corepack enable
+      - name: Prepare Yarn
+        run: corepack prepare yarn@4.19.0 --activate
       - name: Install dependencies
         run: yarn install --immutable
       - name: Typecheck
