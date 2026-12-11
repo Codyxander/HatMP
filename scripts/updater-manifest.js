@@ -42,6 +42,9 @@ export function safePath(path) {
 /** @param {string} path @returns {any} */
 const readJson = (path) => JSON.parse(readFileSync(safePath(path), 'utf8'));
 
+/** Assignment to these keys mutates the prototype (or shadowing property) instead of adding data. */
+const UNSAFE_PROTO_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
 /**
  * @param {string[]} argv
  * @returns {{ platform: string, file: string, out: string, notes: string, merge: string[] }}
@@ -116,7 +119,15 @@ export function generateManifest({ platform, file, out, notes, merge, confPath =
   /** @param {string} path */
   const keepPlatforms = (path) => {
     const manifest = readJson(path);
-    if (manifest.version === version) Object.assign(platforms, manifest.platforms);
+    if (manifest.version !== version || typeof manifest.platforms !== 'object' || manifest.platforms === null) {
+      return;
+    }
+    // The merged manifest comes from JSON.parse of an untrusted file: copy key by key, skipping the
+    // prototype-polluting keys that `Object.assign` would happily apply.
+    for (const key of Object.keys(manifest.platforms)) {
+      if (UNSAFE_PROTO_KEYS.has(key)) continue;
+      platforms[key] = manifest.platforms[key];
+    }
   };
 
   try {
