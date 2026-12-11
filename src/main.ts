@@ -1,5 +1,9 @@
 import './instrument.js';
 
+// jquery-ui and the legacy engine (src/legacy) read jQuery from the global scope, and nothing
+// else puts it there: expose it before jquery-ui is evaluated.
+const { default: jquery } = await import('jquery');
+Object.assign(globalThis, { jQuery: jquery, $: jquery });
 await import('jquery-ui');
 import 'jquery-ui/themes/base/all.css';
 

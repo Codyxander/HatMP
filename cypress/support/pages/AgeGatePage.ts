@@ -4,6 +4,11 @@
 export class AgeGatePage {
   visit(): void {
     cy.visit('/');
+    // index.html ships the dialog with `open`, so it is visible before main.ts has wired it:
+    // wait for initAgeGate() to reopen it as a modal, or an early click would do nothing.
+    cy.get<HTMLDialogElement>('#age-gate').should(($dialog) => {
+      expect($dialog[0]?.matches(':modal')).to.eq(true);
+    });
   }
 
   get dialog(): Cypress.Chainable<JQuery<HTMLDialogElement>> {
