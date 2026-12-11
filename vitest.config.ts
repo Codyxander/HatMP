@@ -47,7 +47,7 @@ export default defineConfig({
     environment: 'node',
     setupFiles: ['./__tests__/setup.js'],
     include: ['__tests__/**/*.{test,spec}.{js,ts}', 'src/**/*.{test,spec}.{js,ts}'],
-    exclude: ['node_modules', 'dist', 'src-tauri/target', 'src/js/legacy/**', 'cypress/**'],
+    exclude: ['node_modules', 'dist', 'src-tauri/target', 'src/legacy/**', 'cypress/**'],
     clearMocks: true,
     restoreMocks: true,
     // Undo vi.stubGlobal() / vi.stubEnv() after every test, so one test cannot leak into the next.
@@ -74,7 +74,6 @@ export default defineConfig({
       },
       include: ['src/**/*.{js,ts}', 'scripts/**/*.js', 'website/**/*.js'],
       exclude: [
-        'src/js/legacy/**',
         // Original FF5 engine, not modernized or unit-tested.
         'src/legacy/**',
         'src/**/*.d.ts',

@@ -130,7 +130,7 @@
     "lint:css": "stylelint \"src/**/*.{css,scss}\"",
     "lint:html": "htmlhint index.html",
     "lint:ts": "eslint \"src/**/*.ts\"",
-    "lint:fix": "eslint src __tests__ scripts website --ignore-pattern \"src/js/legacy/**\" --fix && eslint \"**/*.ts\" --fix && stylelint \"src/**/*.{css,scss}\" \"website/**/*.css\" --fix",
+    "lint:fix": "eslint src __tests__ scripts website --ignore-pattern \"src/legacy/**\" --fix && eslint \"**/*.ts\" --fix && stylelint \"src/**/*.{css,scss}\" \"website/**/*.css\" --fix",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

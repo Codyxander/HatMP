@@ -39,8 +39,8 @@ const LINTERS = {
 /** Project paths passed to a linter: letters, digits and common file-name symbols, never a leading "-". */
 const SAFE_RELATIVE_PATH = /^[\p{L}\p{N}_.@~][\p{L}\p{N}_.@~/ +(),[\]-]*$/u;
 
-/** Paths never linted by the hook: build output and the legacy scripts (linted by `yarn run lint:legacy`). */
-const EXCLUDED_FROM_LINT = ['dist/**', 'src-tauri/target/**', 'src/js/legacy/**'];
+/** Paths never linted by the hook: build output and the legacy engine (`src/legacy/`, which the ESLint config ignores too). */
+const EXCLUDED_FROM_LINT = ['dist/**', 'src-tauri/target/**', 'src/legacy/**'];
 
 /**
  * Lint errors of `filePath` (absolute), or null when it is clean or not lintable.
