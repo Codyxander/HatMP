@@ -75,6 +75,8 @@ export default defineConfig({
       include: ['src/**/*.{js,ts}', 'scripts/**/*.js', 'website/**/*.js'],
       exclude: [
         'src/js/legacy/**',
+        // Original FF5 engine, not modernized or unit-tested.
+        'src/legacy/**',
         'src/**/*.d.ts',
         'src/**/*.{test,spec}.{js,ts}',
         // One-off maintenance scripts, not worth unit-testing (kept in step with sonar.coverage.exclusions in build.yml).
