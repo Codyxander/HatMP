@@ -33,6 +33,9 @@ export default defineConfig([
       // site/ by the create-download-portal skill; `.agents/` holds their generated copy.
       '.claude/skills/create-download-portal/templates/**',
       '.agents/**',
+      // Original FF5 engine, kept as-is while it drives the game (see src/legacy/README.md):
+      // it is linted neither by `lint:js` nor here, and must not be modernized.
+      'src/legacy/**',
     ],
   },
   { files: ['**/*.js'], languageOptions: { globals: globals.browser } },
