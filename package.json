@@ -39,6 +39,10 @@
     "yarn": "4.19.0"
   },
   "packageManager": "yarn@4.19.0",
+  "resolutions": {
+    "glob": "npm:^14.0.6",
+    "minimatch": "npm:^11.0.8"
+  },
   "trustedDependencies": [
     "@parcel/watcher",
     "cypress",
