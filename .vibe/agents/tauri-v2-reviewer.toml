@@ -126,7 +126,7 @@ note it briefly and add: _"Defer to `rust-reviewer` for deeper analysis."_
 ## Warnings (should fix)
 1. `src-tauri/src/lib.rs:15` — Command `get_config` is defined but not registered in `invoke_handler!`; frontend will get "command not found".
 2. `src-tauri/src/commands.rs:88` — Command `save_state` returns `Box<dyn Error>` which is not serializable; use `Result<T, String>` or a serde-serializable error enum.
-3. `src/main.js:88` — `invoke('runShell', ...)` lacks error handling.
+3. `src/main.ts:88` — `invoke('runShell', ...)` lacks error handling.
 
 ## Rust quality issues — deferred to `rust-reviewer`
 1. `src-tauri/src/commands.rs:42` — `.unwrap()` on user-provided path

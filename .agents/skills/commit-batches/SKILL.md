@@ -35,24 +35,23 @@ would make the repository unusable after a `git clone`.
    4. Stage **only** the batch files: `git add -- <batch files>`. Check with
       `git diff --cached --name-only` that the index holds exactly the batch (otherwise `git restore --staged`
       on the extra files, which deletes nothing from disk).
-   5. Commit with a Conventional Commits message (see "Message"). The `pre-commit-reuse` hook
-      runs `reuse lint`: if it refuses, the commit did not happen; treat it as a batch failure.
+   5. Commit with a Conventional Commits message (see "Message"). If a git hook refuses the
+      commit, it did not happen: treat it as a batch failure.
    6. Check: `git status --porcelain -- <batch files>` must be empty.
 4. **Final report**: table batch → files → result (committed, failed, not processed) with the errors.
 
 ## Use from a terminal (without an agent)
 
-`check-batch.mjs --staged` (or no argument) checks the git index, and `pre-commit-reuse.js --cli` runs the
-REUSE check: `yarn run check:staged` and `yarn run check:reuse`. The git hook `.githooks/pre-commit`
-(`core.hooksPath`) chains both (without typecheck) on every `git commit`; `git commit --no-verify`
-bypasses it. It is skipped under Claude Code (`CLAUDECODE` variable), where the tool hook already runs the check.
+`yarn node .agents/skills/commit-batches/scripts/check-batch.mjs --staged` (or no argument) checks the git
+index. This repository has no `check:staged` script, no `.githooks/` folder and no REUSE setup, so nothing runs
+it automatically on `git commit`: run it by hand before committing.
 
 ## What `check-batch.mjs` checks
 
 | Check | Detail |
 | --- | --- |
 | Integrity | files present, < 90 MB, no `.env` / private key / token |
-| `eslint` | `.js .mjs .cjs .ts .mts .cts` (legacy included, through `eslint.config.js`) |
+| `eslint` | `.js .mjs .cjs .ts .mts .cts` (`src/legacy/**` is excluded by `eslint.config.js`, so it is not linted) |
 | `stylelint` | `.css .scss` |
 | `htmlhint` | `.html` |
 | JSON | `.json` parsable |
@@ -72,7 +71,7 @@ by hand (`vite.config.ts`, `tsconfig.json`) when the batch uses them.
 ## Building the batches
 
 - **Consistency first**: one batch = one functional unit (an HTML page and its scripts/styles, a
-  `roomNNN.js` room and its neighbours, a config file and what it drives).
+  `src/legacy/char.js` and the scripts it drives, a config file and what it drives).
 - **Dependencies first**: commit first the files the others depend on (root config, `package.json`,
   `tsconfig.json`, shared libraries), then the consumers. This order is what lets the reference check pass.
 - **Circular dependency** (A imports B and B imports A): put them in the same batch.

@@ -54,5 +54,5 @@ The example prompts stay in French on purpose: see `.claude/TRIGGER-PHRASES.md`.
 | Situation | Example |
 | --- | --- |
 | First versioning of the project | « Commite tout ce qui est en attente par lots vérifiés » |
-| Resume after a fix | « Relance le lot qui avait échoué sur `src/js/legacy` » |
+| Resume after a fix | « Relance le lot qui avait échoué sur `src/legacy` » |
 | With tests | « Commit par lots, avec les tests liés (`--tests`) » |

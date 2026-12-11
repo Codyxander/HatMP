@@ -25,7 +25,7 @@ Ask which layer to analyze: `unit`, `e2e`, or `all` (default: `all`).
 
 Look at a few existing tests to find the convention (do not assume one):
 
-- mirrored tree: `src/a/b.js` → `__tests__/a/b.test.js`
+- mirrored tree, `src/` prefix kept (this project): `src/ts/x.ts` → `__tests__/src/ts/x.test.ts`, `scripts/x.js` → `__tests__/scripts/x.test.js`
 - co-located: `src/a/b.ts` → `src/a/b.test.ts` or `src/a/__tests__/b.test.ts`
 - `.test.*` vs `.spec.*`, JS vs TS
 
@@ -89,9 +89,9 @@ grep -rn "#\[tauri::command\]" src-tauri/src/ --include="*.rs"
 ```text
 [HIGH/MEDIUM/LOW] Gap title
   Type      : unit / e2e / tauri-command
-  File      : src/services/sync.js
+  File      : src/ts/save-export.ts
   Missing   : downloadPack(), availableDiskSpace() — no unit tests
-  Generate  : gen-test skill — target: src/services/sync.js
+  Generate  : gen-test skill — target: src/ts/save-export.ts
 ```
 
 ## Scope and Handoffs

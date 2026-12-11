@@ -77,8 +77,8 @@ For each issue found:
 
 | Situation                       | Example prompt                                                      |
 | ------------------------------- | ------------------------------------------------------------------- |
-| Module added or refactored      | "Review `src/utils/format.js` for convention and typing issues"     |
-| Stylesheet modified             | "Review `layout.scss` against our stylelint config"                 |
+| Module added or refactored      | "Review `src/ts/err-message.ts` for convention and typing issues"     |
+| Stylesheet modified             | "Review `src/scss/room-layout.scss` against our stylelint config"                 |
 | HTML page updated               | "Check `index.html` for inline scripts, missing labels, CSP issues" |
 | Before committing frontend code | "Do a quick review of the files I just edited in `src`"             |
 

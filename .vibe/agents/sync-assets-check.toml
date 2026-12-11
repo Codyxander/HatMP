@@ -23,7 +23,7 @@ Broken references inside the code (missing files, orphans, formats, sizes) are t
   the zips are deterministic (fixed entry date and mode), so an unchanged directory keeps its sha256.
 - The apps fetch the manifest from `VITE_ASSETS_BASE_URL` (`https://assets.hatmp.com`, see `.env.local`),
   download the packs whose version differs from `$APPLOCALDATA/assets/state.json`, and extract them there
-  (`src/js/syncAssets.js`, `src/js/manifestIO.js`, Rust `download_and_extract_pack`).
+  (`src/ts/sync-assets.ts`, `src/ts/manifestIO.ts`, the `@tauri/asset-sync` wrapper over the Rust `download_and_extract_pack`).
 
 ## Workflow
 
@@ -45,7 +45,7 @@ curl -fsS https://assets.hatmp.com/manifest.json -o "$TMPDIR/manifest.json"
 
 Use the session scratchpad directory rather than `/tmp` when one is available. Summarize: number of packs,
 total `size`, highest `version`. Flag any pack whose `android` descriptor is missing, and any id outside
-`[a-z0-9-]` (`manifestIO.js` drops `__proto__`, `constructor`, `prototype`).
+`[a-z0-9-]` (`manifestIO.ts` drops `__proto__`, `constructor`, `prototype`).
 
 Check that every pack's top-level `path` exists in `resources/`, and that every top-level directory of
 `resources/` (`fonts`, `images`, `video`) is covered by at least one pack:

@@ -7,7 +7,7 @@
 *
 * Terminal mode (`--staged`, or no file given): the batch is the git index, i.e. the
 * added/modified/renamed files that `git commit` will save (`git diff --cached`). This is the
-* mode of the `.githooks/pre-commit` hook and `yarn run check:staged`. The targets of relative imports
+* mode to run by hand before `git commit` (no git hook or package script calls it in this repository). The targets of relative imports
 * are then searched in the index (in addition to HEAD) and an empty batch is not an error.
 * Checks read files from the working folder: a partial add (`git add -p`)
 * is not taken into account.

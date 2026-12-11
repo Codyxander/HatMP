@@ -80,7 +80,7 @@ Scan `src-tauri/src/` (or the crate's `src/`) for:
 
 ```text
 [CRITICAL/HIGH/MEDIUM/LOW] Issue title
-  File    : src/player.js:42
+  File    : src/ts/responsive-screen.ts:42
   Pattern : invoke inside forEach loop
   Impact  : N invoke calls per action instead of 1
   Fix via : perf-analyzer skill — "invoke batching" section

@@ -22,7 +22,7 @@ Then read:
 1. Ask which source file to test (or use the provided argument)
 2. Read the source file and identify exported functions / classes
 3. Create the test file following the project's layout:
-   - mirrored tree: `src/a/b.js` → `__tests__/a/b.test.js`
+   - mirrored tree, `src/` prefix kept (this project): `src/ts/x.ts` → `__tests__/src/ts/x.test.ts`, `scripts/x.js` → `__tests__/scripts/x.test.js`
    - or co-located: `src/a/b.test.js`
    - same language as the source (TS source → `.test.ts`)
 4. Use the project conventions:

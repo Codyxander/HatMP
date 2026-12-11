@@ -10,7 +10,7 @@ Verifies the integrity and completeness of game assets in `resources/` before a 
 
 ## Workflow
 
-1. Read the remote asset manifest (`manifest.json`, fetched via `src/js/manifestIO.js` — lists R2 packs, not
+1. Read the remote asset manifest (`manifest.json`, fetched via `src/ts/manifestIO.ts` — lists R2 packs, not
    individual files)
 2. Scan `resources/` for current local assets (gitignored — only present if synced locally; a fresh checkout
    has none, which is expected, not a discrepancy)
@@ -35,14 +35,16 @@ find resources/ -type f | sed 's/.*\.//' | sort | uniq -c | sort -rn
 ## 2. Referenced Assets
 
 `resources/` (~15k files) is gitignored and never copied into `dist/` (`public/` only holds the favicon).
-Assets resolve at runtime: `src/js/resourceLoader.js`'s `resourceUrl()` (an `asset://` URL of the local
-copy the apps extract from the R2 packs; there is no web build of the game), and, for the original engine's relative URLs
-(`./images/room/x.png`), `src/js/legacyAssets.js`, which rewrites them the same way (on the dev server,
-`scripts/legacyEnginePlugin.js` serves `/images`, `/video` and `/fonts` straight from `resources/`).
+Assets resolve at runtime through `resourceUrl()` in `src/ts/resource-loader.ts` (an `asset://` URL of the
+local copy the apps extract from the R2 packs; on the web it is a `/web-assets/` URL on the CDN). The original
+engine's markup builds its URLs synchronously (`./images/room/x.png`), so it relies on `resourceBaseUrl()` from the
+same file plus the `hydrateResource*()` helpers. In dev, `resourceUrl()` returns `/<path>`, but `vite.config.ts` no
+longer has a plugin serving `/images`, `/video` and `/fonts` from `resources/` (the old `legacyEnginePlugin` is gone),
+so those URLs only resolve if something else serves them.
 
 ### Limits of a static search
 
-Most asset paths are **built at runtime** by the original engine (`src/js/legacy/`, e.g. a room's
+Most asset paths are **built at runtime** by the original engine (`src/legacy/`, e.g. a room's
 `image: "203_entrance/203_enter.jpg"` prefixed with `images/room/`), so a text search finds only a small
 fraction of them, and nothing records what the running game really loads. Report the results of this check
 as **partial**: never conclude from a static search alone that a file is missing or unused.
@@ -55,11 +57,11 @@ Useful to check the start screen and the modern code, not the game itself:
 # HTML references
 grep -oh 'data-resource="[^"]*"' index.html | sed 's/data-resource="//;s/"$//' | sort -u
 
-# JS references (resourceUrl / hydrateResourceCssVars path arguments, e.g. CURSOR_RESOURCES in src/main.js)
-grep -rn 'resourceUrl(\|hydrateResourceCssVars(' src/main.js src/js/ --include="*.js"
+# JS references (resourceUrl / hydrateResourceCssVars path arguments, e.g. CURSOR_RESOURCES in src/main.ts)
+grep -rn 'resourceUrl(\|hydrateResourceCssVars(' src/main.ts src/ts/ --include="*.ts"
 
 # Literal paths in the original engine (a few only: most are assembled at runtime)
-grep -rhoE "(images|video|fonts)/[A-Za-z0-9_./-]+" src/js/legacy | sort -u
+grep -rhoE "(images|video|fonts)/[A-Za-z0-9_./-]+" src/legacy | sort -u
 ```
 
 ## 3. Discrepancy Check
@@ -72,7 +74,7 @@ Flag each missing file:
 ```text
 [MISSING] path/to/asset.png
   Referenced in: index.html:129
-  Fix: Verify the filename (and its case) — if legit, it is downloaded automatically by `syncAssets()` (src/js/syncAssets.js) from R2 the next time the native app launches
+  Fix: Verify the filename (and its case) — if legit, it is downloaded automatically by `syncAssets()` (src/ts/sync-assets.ts) from R2 the next time the native app launches
 ```
 
 ### Unreferenced assets (present but not used)
@@ -102,6 +104,6 @@ Missing       : N files (need sync or fix)
 [MISSING] details...
 
 Recommendation:
-  - Relaunch the app to let `syncAssets()` (src/js/syncAssets.js) fetch missing packs from R2 automatically — or run `yarn run package:assets` first if the packs were never published to R2 (`yarn run package:assets:dry` to preview)
+  - Relaunch the app to let `syncAssets()` (src/ts/sync-assets.ts) fetch missing packs from R2 automatically — or run `yarn run package:assets` first if the packs were never published to R2 (`yarn run package:assets:dry` to preview)
   - Non-image files or videos left in resources/images: `yarn run clean:images` (dry run; `-- --apply` to act)
 ```

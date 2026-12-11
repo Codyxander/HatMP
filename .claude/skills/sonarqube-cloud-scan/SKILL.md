@@ -40,7 +40,12 @@ value.
 
 ## Configuration
 
-The scanner reads `sonar-project.properties` at the repo root. Check with `ls sonar-project.properties`
+In this repository there is no `sonar-project.properties`: the settings are passed as `-D` arguments by the
+`SonarQube` workflow (`.github/workflows/build.yml`: project key, organization, exclusions, lcov path, and
+`sonar.scm.disabled` because the repository uses the SHA-256 git object format, which the scanner cannot read).
+For a local scan reuse those arguments instead of creating a file, unless the user asks for one.
+
+Otherwise, the scanner reads `sonar-project.properties` at the repo root. Check with `ls sonar-project.properties`
 first. If it is missing, propose a file and create it only once the user confirms
 it — **ask for the project key and organization** (SonarQube Cloud → project → Information), never invent them:
 
@@ -74,7 +79,7 @@ clippy-to-Sonar bridge — don't add `src-tauri/src` to `sonar.sources` without 
 (`rust-reviewer` and `cargo clippy` cover the Rust code).
 
 Rules the project deliberately ignores (legacy code, gameplay `Math.random()`...) go in
-`sonar.issue.ignore.multicriteria` with a comment explaining why; legacy areas (for example `src/js/legacy/`) are
+`sonar.issue.ignore.multicriteria` with a comment explaining why; legacy areas (for example `src/legacy/`) are
 reported separately from the modern code.
 
 ## Run the scan

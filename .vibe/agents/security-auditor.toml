@@ -66,7 +66,7 @@ You do not modify code and you write no file. You only read, scan, and report.
 
 ## Files with the most findings
 1. src-tauri/src/commands.rs — 4 issues
-2. src/main.js — 2 issues
+2. src/main.ts — 2 issues
 
 ## Recommended next steps
 - Fix critical items first in this order: ...
@@ -90,7 +90,7 @@ You do not modify code and you write no file. You only read, scan, and report.
 
 - If Semgrep is missing: report "Semgrep not installed, skipped. Install with `pip install semgrep`."
 - If `SONAR_TOKEN` is missing: report "SonarQube Cloud token not configured, skipped. Set `SONAR_TOKEN` env var."
-- If `sonar-project.properties` is missing: report "SonarQube project config missing, skipped."
+- If `sonar-project.properties` is missing: report "SonarQube project config missing, skipped." (this repository has none: its Sonar settings live in the `-D` arguments of `.github/workflows/build.yml`, so a local scan needs them passed by hand)
 
 Continue with whatever tools are available rather than refusing the whole task.
 

@@ -18,14 +18,16 @@ Ask which check to run: `references`, `orphans`, `sizes`, or `all` (default: `al
 
 `resources/` (~15k files) is gitignored and never copied into `dist/` (`public/` only holds the favicon). It
 is published to R2 as zipped packs only; the apps download them into `$APPLOCALDATA/assets`, and there is no
-web build of the game. Assets resolve at runtime through `src/js/resourceLoader.js`'s `resourceUrl()` (an
-`asset://` URL of that local copy) and, for the original engine's relative URLs (`./images/room/x.png`),
-`src/js/legacyAssets.js`, which rewrites them the same way. On the dev server, `scripts/legacyEnginePlugin.js`
-serves `/images`, `/video` and `/fonts` straight from `resources/`.
+web build of the game. Assets resolve at runtime through `resourceUrl()` in `src/ts/resource-loader.ts` (an `asset://` URL of the
+local copy the apps extract from the R2 packs; on the web it is a `/web-assets/` URL on the CDN). The original
+engine's markup builds its URLs synchronously (`./images/room/x.png`), so it relies on `resourceBaseUrl()` from the
+same file plus the `hydrateResource*()` helpers. In dev, `resourceUrl()` returns `/<path>`, but `vite.config.ts` no
+longer has a plugin serving `/images`, `/video` and `/fonts` from `resources/` (the old `legacyEnginePlugin` is gone),
+so those URLs only resolve if something else serves them.
 
 ### Limits of a static search
 
-Most asset paths are **built at runtime** by the original engine (`src/js/legacy/`, e.g. a room's
+Most asset paths are **built at runtime** by the original engine (`src/legacy/`, e.g. a room's
 `image: "203_entrance/203_enter.jpg"` prefixed with `images/room/`), so a text search finds only a small
 fraction of them, and nothing records what the running game really loads. Report the results of this check
 as **partial**: never conclude from a static search alone that a file is missing or unused.
@@ -38,18 +40,18 @@ Useful for the start screen and the modern code, not the game itself:
 # HTML references (hydrated by hydrateResourceImages())
 grep -oh 'data-resource="[^"]*"' index.html | sed 's/data-resource="//;s/"$//' | sort -u
 
-# JS references (resourceUrl / hydrateResourceCssVars path arguments, e.g. CURSOR_RESOURCES in src/main.js)
-grep -rn 'resourceUrl(\|hydrateResourceCssVars(' src/main.js src/js/ --include="*.js"
+# JS references (resourceUrl / hydrateResourceCssVars path arguments, e.g. CURSOR_RESOURCES in src/main.ts)
+grep -rn 'resourceUrl(\|hydrateResourceCssVars(' src/main.ts src/ts/ --include="*.ts"
 
 # Literal paths in the original engine (a few only: most are assembled at runtime)
-grep -rhoE "(images|video|fonts)/[A-Za-z0-9_./-]+" src/js/legacy | sort -u
+grep -rhoE "(images|video|fonts)/[A-Za-z0-9_./-]+" src/legacy | sort -u
 ```
 
 For each reference found:
 
 1. Resolve the path relative to `resources/` if a local sync exists (it's gitignored — a fresh checkout has no
    `resources/` at all; that's expected, not a bug). Otherwise cross-check against the remote `manifest.json`
-   fetched by `src/js/manifestIO.js`, keeping in mind it lists R2 packs (zip bundles), not individual files, so
+   fetched by `src/ts/manifestIO.ts`, keeping in mind it lists R2 packs (zip bundles), not individual files, so
    confirming a single missing file may require inspecting a pack's contents rather than the manifest alone
 2. Flag a path with no corresponding local file (when `resources/` is present) as **HIGH** priority
 3. If `resources/` isn't synced locally, report reference paths found instead of hard pass/fail, and say so
@@ -102,10 +104,10 @@ Check that assets use web-optimized formats:
 ```text
 [HIGH/MEDIUM/LOW] Issue title
   Type     : broken-ref / orphan / oversize / bad-format
-  File     : src/js/gameLoader.js:42
+  File     : src/legacy/char.js:727
   Asset    : resources/images/character.png
   Detail   : Referenced but file does not exist in resources/
-  Suggest  : Check the asset name — if legit and missing locally, it will be fetched from R2 by syncAssets() (src/js/syncAssets.js) on the app's next launch
+  Suggest  : Check the asset name — if legit and missing locally, it will be fetched from R2 by syncAssets() (src/ts/sync-assets.ts) on the app's next launch
 ```
 
 Summary at the end:
@@ -120,7 +122,7 @@ Format issues     : count
 
 ## Scope and Handoffs
 
-- Missing assets that should come from R2 → downloaded automatically by `syncAssets()` (src/js/syncAssets.js) at the
+- Missing assets that should come from R2 → downloaded automatically by `syncAssets()` (src/ts/sync-assets.ts) at the
   app's next launch, not a command to run manually — or run
   `yarn run package:assets` first if the packs were never published to R2 (`package:assets:dry` to preview)
 - Case mismatches and the full runtime picture → `sync-assets-check` skill

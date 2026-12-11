@@ -67,7 +67,7 @@ publishing steps are project-specific** — follow them when they exist, otherwi
 
 ## Build commands
 
-Prefer the project's own scripts when they exist (`yarn run tauri:build`, `yarn run build:web`...). Otherwise:
+Prefer the project's own scripts when they exist (`yarn run tauri:build`, `yarn run build`...). Otherwise:
 
 | Target | Command | Artifacts |
 | --- | --- | --- |
