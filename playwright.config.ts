@@ -13,7 +13,7 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'bun run dev',
+    command: 'yarn run dev',
     url: `http://127.0.0.1:${DEV_SERVER_PORT}`,
     reuseExistingServer: !process.env.CI,
   },

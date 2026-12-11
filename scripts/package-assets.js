@@ -167,12 +167,16 @@ export async function findPackDirs(dir, capBytes = SIZE_CAP_BYTES) {
   return results;
 }
 
+/** @param {string} p */
+const toPosix = (p) => p.replaceAll('\\', '/');
+
 /**
+ * Backslashes are normalized first: on POSIX `relative()` treats them as part of a file name.
  * @param {string} packDir
  * @param {string} resourcesRoot
  */
 export function packIdFor(packDir, resourcesRoot = 'resources') {
-  return relative(resourcesRoot, packDir).replaceAll(/[\\/]/g, '-');
+  return relative(toPosix(resourcesRoot), toPosix(packDir)).replaceAll(/[\\/]/g, '-');
 }
 
 /**

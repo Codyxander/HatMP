@@ -1860,28 +1860,28 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sentry/browser-utils@npm:11.24.0":
-  version: 11.24.0
-  resolution: "@sentry/browser-utils@npm:11.24.0"
+"@sentry/browser-utils@npm:11.26.0":
+  version: 11.26.0
+  resolution: "@sentry/browser-utils@npm:11.26.0"
   dependencies:
-    "@sentry/conventions": "npm:^0.37.0"
-    "@sentry/core": "npm:11.24.0"
+    "@sentry/conventions": "npm:^0.38.0"
+    "@sentry/core": "npm:11.26.0"
     web-vitals: "npm:^6.2.3"
-  checksum: 10c0/500112d2607ff11b7bec5b6f0e4236f593ed3027405eb8ea38d5fd929f8a1cc366845331c2edf7f0aa892660e4bc3a1b88a5a3c76afb7532fb546997f140d728
+  checksum: 10c0/af42ad87ab296ac92700b738dd0ab8cfb1cd20545366959ff80d44ab08b29dc57d546f622d6353f17bf91b007481149a5051584d03d3540c550b28d7f3ddbbac
   languageName: node
   linkType: hard
 
-"@sentry/browser@npm:^11.24.0":
-  version: 11.24.0
-  resolution: "@sentry/browser@npm:11.24.0"
+"@sentry/browser@npm:^11.26.0":
+  version: 11.26.0
+  resolution: "@sentry/browser@npm:11.26.0"
   dependencies:
-    "@sentry/browser-utils": "npm:11.24.0"
-    "@sentry/conventions": "npm:^0.37.0"
-    "@sentry/core": "npm:11.24.0"
-    "@sentry/feedback": "npm:11.24.0"
-    "@sentry/replay": "npm:11.24.0"
-    "@sentry/replay-canvas": "npm:11.24.0"
-  checksum: 10c0/36bd74d09980e709269f772484aaa155ab6030e832b72900abaf44b69d054d8b7d30fe0e494f18b8a949b9cf1d656a94953ddc2b5f3488207eb2d9c375933866
+    "@sentry/browser-utils": "npm:11.26.0"
+    "@sentry/conventions": "npm:^0.38.0"
+    "@sentry/core": "npm:11.26.0"
+    "@sentry/feedback": "npm:11.26.0"
+    "@sentry/replay": "npm:11.26.0"
+    "@sentry/replay-canvas": "npm:11.26.0"
+  checksum: 10c0/659c668f0adc478958f40e44ee009f36ae129aef24d783bb24d7c3f358ef05e225b496607c6ccc8baaa9f244ab8f41fc036ba34e14a7bd6f6819d38aca58b224
   languageName: node
   linkType: hard
 
@@ -1937,6 +1937,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@sentry/conventions@npm:^0.38.0":
+  version: 0.38.0
+  resolution: "@sentry/conventions@npm:0.38.0"
+  checksum: 10c0/d7349954670f597926d5aca069cd1a21dce6eddced4e25f75b1fdb03a8e319c0ada21176bb1d9fc7908c533e36ca0871afd0369d06ff9a5ccdbbaa7b7e8919ea
+  languageName: node
+  linkType: hard
+
 "@sentry/core@npm:11.24.0":
   version: 11.24.0
   resolution: "@sentry/core@npm:11.24.0"
@@ -1946,33 +1953,42 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sentry/feedback@npm:11.24.0":
-  version: 11.24.0
-  resolution: "@sentry/feedback@npm:11.24.0"
+"@sentry/core@npm:11.26.0, @sentry/core@npm:^11.26.0":
+  version: 11.26.0
+  resolution: "@sentry/core@npm:11.26.0"
   dependencies:
-    "@sentry/core": "npm:11.24.0"
-  checksum: 10c0/0f6c9f05171677cbdc22c9717ce1c770f3a538d5461f3bef06f10ca3f59526d82b53cc1bc4d3f214215c71361a0e1059efef9a35aaa0d0337a6f7cfaac450c69
+    "@sentry/conventions": "npm:^0.38.0"
+  checksum: 10c0/ae63c80907456593a9f843ce8432f470cc533a58651d54ec0940f60c6ac774a069e4bbea111198890e52c1138ec46222d5b60612110aacceccfe6c9d34aa9610
   languageName: node
   linkType: hard
 
-"@sentry/replay-canvas@npm:11.24.0":
-  version: 11.24.0
-  resolution: "@sentry/replay-canvas@npm:11.24.0"
+"@sentry/feedback@npm:11.26.0":
+  version: 11.26.0
+  resolution: "@sentry/feedback@npm:11.26.0"
   dependencies:
-    "@sentry/browser-utils": "npm:11.24.0"
-    "@sentry/core": "npm:11.24.0"
-    "@sentry/replay": "npm:11.24.0"
-  checksum: 10c0/b2ede3fac8e6b5f227fbdf95df7864047c45cf436ed9f5a91ceecba476f1576c07883eaf62cfceda49bb33cf0f379fab3a92a3de096bfc78cdab06e27236b240
+    "@sentry/core": "npm:11.26.0"
+  checksum: 10c0/0ad1ef92344c13bf7631637291b536ecc0790f16f47a93b4fc0c72cf16a0094b2c08f45c52d879a3c7f79087bb20ec7576d3910d0cddddf5a10efcea929c6bc6
   languageName: node
   linkType: hard
 
-"@sentry/replay@npm:11.24.0":
-  version: 11.24.0
-  resolution: "@sentry/replay@npm:11.24.0"
+"@sentry/replay-canvas@npm:11.26.0":
+  version: 11.26.0
+  resolution: "@sentry/replay-canvas@npm:11.26.0"
   dependencies:
-    "@sentry/browser-utils": "npm:11.24.0"
-    "@sentry/core": "npm:11.24.0"
-  checksum: 10c0/86cbadc76d1b7dd413142391a89eb750ec937861da6618a9ef826e8e7c717ff091ee093215b6ba682174023e3ca48dfc17b221edf0f5358d4568874670f0e3c5
+    "@sentry/browser-utils": "npm:11.26.0"
+    "@sentry/core": "npm:11.26.0"
+    "@sentry/replay": "npm:11.26.0"
+  checksum: 10c0/176cee596f2196f699f202689c98f0d6ec921a60d244ae48fa836b2cd610b0a5f96e847fe7f3c6685a6eb13cb198c961a2d23896360384dbcb286300aa654e1e
+  languageName: node
+  linkType: hard
+
+"@sentry/replay@npm:11.26.0":
+  version: 11.26.0
+  resolution: "@sentry/replay@npm:11.26.0"
+  dependencies:
+    "@sentry/browser-utils": "npm:11.26.0"
+    "@sentry/core": "npm:11.26.0"
+  checksum: 10c0/441854e00dcc35d318b7123a9f2fa64a3553b6fa7afb5c21c50f2a42eef62efddc68e7e2dac679d4bee62a3e010c067138d12e57c95855409fbe1f79595f799d
   languageName: node
   linkType: hard
 
@@ -4733,8 +4749,9 @@ __metadata:
     "@aws-sdk/client-s3": "npm:^3.1187.0"
     "@eslint/js": "npm:^10.0.1"
     "@playwright/test": "npm:^1.65.2"
-    "@sentry/browser": "npm:^11.24.0"
+    "@sentry/browser": "npm:^11.26.0"
     "@sentry/cli": "npm:^4.7.0"
+    "@sentry/core": "npm:^11.26.0"
     "@sentry/vite-plugin": "npm:^11.24.0"
     "@tauri-apps/api": "npm:^2.13.0"
     "@tauri-apps/cli": "npm:^2.13.0"
