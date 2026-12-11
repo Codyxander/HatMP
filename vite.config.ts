@@ -113,12 +113,12 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
-            // Accepts any module path containing "@tauri-apps". Matches "/node_modules/@tauri-apps/api/core.js", rejects "/src/main.js".
-            // Tester: https://regex101.com/?regex=%40tauri-apps&flavor=javascript&testString=%2Fnode_modules%2F%40tauri-apps%2Fapi%2Fcore.js%0A%2Fsrc%2Fmain.js
+            // Accepts any module path containing "@tauri-apps". Matches "/node_modules/@tauri-apps/api/core.js", rejects "/src/main.ts".
+            // Tester: https://regex101.com/?regex=%40tauri-apps&flavor=javascript&testString=%2Fnode_modules%2F%40tauri-apps%2Fapi%2Fcore.js%0A%2Fsrc%2Fmain.ts
             { test: /@tauri-apps/, name: 'tauri' },
             // Scoped to jquery-ui/ui/ (its JS) only — NOT the whole jquery-ui/
-            // package. main.js has both a dynamic `import('jquery-ui')` (must
-            // run after `window.jQuery` is set, see main.js) and a *static*
+            // package. main.ts has both a dynamic `import('jquery-ui')` (must
+            // run after `window.jQuery` is set, see main.ts) and a *static*
             // `import 'jquery-ui/themes/base/all.css'`. A regex matching the
             // whole package would put both in this one named chunk, and the
             // static CSS import's reachability into it forces Rolldown to link
@@ -129,8 +129,8 @@ export default defineConfig({
             // Accepts the JS folder of jquery-ui only. Matches "/node_modules/jquery-ui/ui/widget.js", rejects "/node_modules/jquery-ui/themes/base/all.css".
             // Tester: https://regex101.com/?regex=node_modules%5C%2Fjquery-ui%5C%2Fui%5C%2F&flavor=javascript&testString=%2Fnode_modules%2Fjquery-ui%2Fui%2Fwidget.js%0A%2Fnode_modules%2Fjquery-ui%2Fthemes%2Fbase%2Fall.css
             { test: /node_modules\/jquery-ui\/ui\//, name: 'jquery-ui' },
-            // Accepts any third-party module. Matches "/node_modules/jquery/dist/jquery.js", rejects "/src/main.js".
-            // Tester: https://regex101.com/?regex=node_modules&flavor=javascript&testString=%2Fnode_modules%2Fjquery%2Fdist%2Fjquery.js%0A%2Fsrc%2Fmain.js
+            // Accepts any third-party module. Matches "/node_modules/jquery/dist/jquery.js", rejects "/src/main.ts".
+            // Tester: https://regex101.com/?regex=node_modules&flavor=javascript&testString=%2Fnode_modules%2Fjquery%2Fdist%2Fjquery.js%0A%2Fsrc%2Fmain.ts
             { test: /node_modules/, name: 'vendor' },
           ],
         },
@@ -207,8 +207,8 @@ export default defineConfig({
       ]
       : []),
     // Opt-in bundle composition report (see the bundle-optimizer skill) —
-    // off by default so a plain `pnpm build` never pays for the
-    // analysis pass or writes stats.html. Run via `pnpm build:analyze`.
+    // off by default so a plain `yarn build` never pays for the
+    // analysis pass or writes stats.html. Run via `yarn build:analyze`.
     ...(process.env.ANALYZE === 'true'
       ? [
         visualizer({

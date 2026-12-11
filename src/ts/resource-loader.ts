@@ -18,9 +18,9 @@ function getAssetsBaseDir(): Promise<string> {
  * to a URL usable as an `<img src>` or in a CSS `url()`. On native, this is a
  * local `asset://` URL under `$APPLOCALDATA/assets`; on web, a direct HTTPS
  * URL under the CDN's `/web-assets/` prefix (see `scripts/package-assets.js`). On the web dev server
- * (`pnpm dev`), the path is served from `resources/` by `legacyEnginePlugin` instead, so the app
- * works before the packs are published to the CDN.
- *
+ * (`yarn dev`), the path is returned as-is (`/<path>`, root-relative) instead of pointing at the CDN.
+ * vite.config.ts has no plugin serving those URLs from `resources/` yet (the former
+ * `legacyEnginePlugin` is gone), so they only resolve if something else serves them.
  */
 export async function resourceUrl(relativePath: string): Promise<string> {
   if (!isTauri()) {
