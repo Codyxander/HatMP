@@ -334,8 +334,11 @@ vi.mock('@tauri-apps/plugin-window-state', () => ({
   StateFlags,
 }));
 
-// tauri-plugin-sentry-api
+// tauri-plugin-sentry-api (real API surface used by src/instrument.js)
 vi.mock('tauri-plugin-sentry-api', () => ({
+  defaultOptions: {},
+  makeRendererTransport: vi.fn(),
+  sendBreadcrumbToRust: vi.fn(),
   init: vi.fn(),
   captureError: vi.fn(),
   captureMessage: vi.fn(),

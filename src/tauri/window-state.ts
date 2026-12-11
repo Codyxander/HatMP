@@ -19,13 +19,12 @@ import {
   StateFlags,
 } from '@tauri-apps/plugin-window-state';
 
-const MOBILE_PLATFORMS = new Set(['android', 'ios']);
-
 /**
- * Whether the window-state plugin exists here: a desktop Tauri build.
+ * Whether the window-state plugin exists here: a desktop Tauri build
+ * (every Tauri target except Android).
  */
 export function hasWindowState(): boolean {
-  return isTauri() && !MOBILE_PLATFORMS.has(platform());
+  return isTauri() && platform() !== 'android';
 }
 
 /** @see {@link https://docs.rs/tauri-plugin-window-state/latest/tauri_plugin_window_state/struct.StateFlags.html} */
@@ -44,7 +43,7 @@ export class WindowStateError extends Error {
   }
 }
 /**
- * Restores the previously saved window state for the current window.
+ * Restores the saved window state for the current window.
  * Call this on application startup before the window is shown. Does nothing
  * outside a desktop Tauri build.
  *

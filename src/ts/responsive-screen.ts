@@ -97,10 +97,6 @@ export class ResponsiveManager {
       (Object.keys(this.#breakpoints) as DeviceType[]).map((k): [DeviceType, DeviceCallback[]] => [k, []]),
     );
 
-    if (this.#isAppleDevice()) {
-      document.body.classList.add('device-apple');
-    }
-
     this.#resizeHandler = debounce(() => {
       this.detectDevice();
     }, RESIZE_DEBOUNCE_MS);
@@ -125,19 +121,6 @@ export class ResponsiveManager {
 
   #isMobileDevice(): boolean {
     return Math.min(screen.width, screen.height) < this.#breakpoints.mobile;
-  }
-
-  #isAppleDevice(): boolean {
-    const ua = navigator.userAgent;
-    // Accepts a user agent that names an iPhone or an iPad.
-    // Matches: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)"; rejects: "Mozilla/5.0 (Windows NT 10.0)".
-    // Tester: https://regex101.com/?regex=iPhone%7CiPad&testString=Mozilla%2F5.0%20(iPhone%3B%20CPU%20iPhone%20OS%2017_0)
-    if (/iPhone|iPad/.test(ua)) return true;
-    // Accepts the desktop-class user agent that iPadOS sends (it says "Macintosh"; touch points tell it from a Mac).
-    // Matches: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"; rejects: "Mozilla/5.0 (X11; Linux x86_64)".
-    // Tester: https://regex101.com/?regex=Macintosh&testString=Mozilla%2F5.0%20(Macintosh%3B%20Intel%20Mac%20OS%20X%2010_15_7)
-    if (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) return true;
-    return false;
   }
 
   #calcDimensions(vw: number, vh: number, targetRatio: number, mode: CalcMode): { width: number; height: number } {
@@ -345,8 +328,6 @@ export class ResponsiveManager {
 
     this.#landscapeOverlay?.remove();
     this.#landscapeOverlay = null;
-
-    document.body.classList.remove('device-apple');
 
     [...this.#callbacks.keys()].forEach((key) => this.#callbacks.set(key, []));
   }
