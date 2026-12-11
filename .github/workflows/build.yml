@@ -8,7 +8,7 @@ on:
 jobs:
   build:
     name: Build and analyze
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
@@ -16,18 +16,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: package.json
       # Installs corepack from npm (not bundled with recent Node) and enables the Yarn shims;
       # the Yarn version itself comes from the `packageManager` field of package.json.
-      # The Windows runners ship a Yarn 1 shim in the npm prefix; remove it first or the
-      # corepack install fails with EEXIST.
       - name: Install corepack
-        run: |
-          $prefix = npm config get prefix
-          Remove-Item "$prefix\yarn*", "$prefix\yarnpkg*" -ErrorAction SilentlyContinue
-          npm install -g corepack@latest
+        run: npm install -g corepack@latest
       - name: Activate corepack
         run: corepack enable
       - name: Prepare Yarn
