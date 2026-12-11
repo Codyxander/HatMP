@@ -46,10 +46,15 @@ jobs:
       - name: SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         with:
+          # The repository uses the SHA-256 git object format, which the scanner's embedded JGit
+          # cannot read ("Unrecognized extended flags" while indexing ignored files): the SCM
+          # integration is turned off and the git-ignored paths are excluded by hand.
           args: >
             -Dsonar.organization=codyxander
             -Dsonar.projectKey=Codyxander_HatMP
-            -Dsonar.exclusions=coverage/**
+            -Dsonar.scm.disabled=true
+            -Dsonar.scm.exclusions.disabled=true
+            -Dsonar.exclusions=coverage/**,reports/**,dist/**,node_modules/**,.yarn/**,.pnp.*,resources/**
             -Dsonar.coverage.exclusions=__tests__/**,cypress/**,.claude/**,.agents/**,.codex/**,.vibe/**,**/*.config.*,**/*.ps1,**/*.kt,scripts/clear-images.js,scripts/apply-patches.js,scripts/move-migrator.js,scripts/package-assets.js,scripts/sync-agents.js
             -Dsonar.cpd.exclusions=.agents/**,.codex/**,.vibe/**
             -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
