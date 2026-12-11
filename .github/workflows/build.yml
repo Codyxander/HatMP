@@ -21,8 +21,13 @@ jobs:
           node-version-file: package.json
       # Installs corepack from npm (not bundled with recent Node) and enables the Yarn shims;
       # the Yarn version itself comes from the `packageManager` field of package.json.
+      # The Windows runners ship a Yarn 1 shim in the npm prefix; remove it first or the
+      # corepack install fails with EEXIST.
       - name: Install corepack
-        run: npm install -g corepack@latest
+        run: |
+          $prefix = npm config get prefix
+          Remove-Item "$prefix\yarn*", "$prefix\yarnpkg*" -ErrorAction SilentlyContinue
+          npm install -g corepack@latest
       - name: Activate corepack
         run: corepack enable
       - name: Prepare Yarn
