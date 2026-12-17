@@ -53,7 +53,8 @@ export default defineConfig({
     // Undo vi.stubGlobal() / vi.stubEnv() after every test, so one test cannot leak into the next.
     unstubGlobals: true,
     unstubEnvs: true,
-    maxWorkers: 1,
+    // Parallel forks: ~4x faster than 1 worker; the CI runners are smaller, so cap them at 2.
+    maxWorkers: process.env.CI ? 2 : 4,
     pool: 'forks',
 
     // In CI, add a JUnit XML report (read by GitHub Actions / test dashboards)
