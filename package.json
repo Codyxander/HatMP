@@ -41,6 +41,10 @@
   "patchedDependencies": {
     "postcss-px-to-viewport-8-plugin@1.2.5": "patches/postcss-px-to-viewport-8-plugin-npm-1.2.5.patch"
   },
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.8"
+  },
   "trustedDependencies": [
     "@parcel/watcher",
     "cypress",
