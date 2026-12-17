@@ -1,0 +1,17 @@
+diff --git a/lib/index.js b/lib/index.js
+index a0f8c76ceaab4f398233f294a3571c0ed1a984f0..d3b3ca1ba3d5dd7d2d5e94cdafdd6a07f6d7ebde 100644
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -168,7 +168,12 @@ const postcssPxToViewport = options => {
+         landscapeRules.forEach(function (rule) {
+           landscapeRoot.append(rule);
+         });
+         css.append(landscapeRoot);
++        // landscapeRules is shared across every file the plugin instance processes
++        // in a build (it's captured in the outer factory closure, not per-Root) —
++        // without clearing it here, each subsequent file's landscape media query
++        // accumulates every prior file's rules on top of its own.
++        landscapeRules.length = 0;
+       }
+     }
+   };

@@ -1,0 +1,5 @@
+# WebView engines used by Tauri.
+# Windows and Android use Chromium; Linux uses WebKitGTK.
+chrome >= 105
+edge >= 105
+safari >= 13
