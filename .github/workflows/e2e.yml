@@ -33,9 +33,9 @@ jobs:
           key: ${{ runner.os }}-cypress-${{ hashFiles('bun.lock') }}
           restore-keys: ${{ runner.os }}-cypress-
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: bun install --frozen-lockfile --ignore-scripts
       - name: Install Cypress binary
-        run: bunx cypress install
+        run: bun run cypress install
       - name: Start the dev server
         run: |
           bun run dev > vite.log 2>&1 &
@@ -73,9 +73,9 @@ jobs:
         with:
           bun-version-file: package.json
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: bun install --frozen-lockfile --ignore-scripts
       - name: Install Playwright browsers
-        run: bunx playwright install --with-deps chromium
+        run: bun run playwright install --with-deps chromium
       - name: Run Playwright specs
         run: bun run test:e2e:playwright
         env:
@@ -109,9 +109,9 @@ jobs:
           key: ${{ runner.os }}-cypress-${{ hashFiles('bun.lock') }}
           restore-keys: ${{ runner.os }}-cypress-
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: bun install --frozen-lockfile --ignore-scripts
       - name: Install Cypress binary
-        run: bunx cypress install
+        run: bun run cypress install
       # The portal is static and served by Wrangler locally (no Cloudflare account needed);
       # website.cy.ts targets http://127.0.0.1:8787 and mocks the GitHub API itself.
       - name: Start the website

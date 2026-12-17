@@ -21,7 +21,7 @@ jobs:
         with:
           bun-version-file: package.json
       - name: Install dependencies
-        run: bun install --frozen-lockfile
+        run: bun install --frozen-lockfile --ignore-scripts
       - name: Typecheck
         run: bun run typecheck
       # Writes coverage/lcov.info (read by sonar.javascript.lcov.reportPaths below)
