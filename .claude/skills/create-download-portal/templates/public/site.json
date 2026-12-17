@@ -1,0 +1,7 @@
+{
+  "title": "__PROJECT_TITLE__",
+  "description": "__DESCRIPTION__",
+  "adultOnly": __ADULT_ONLY__,
+  "logo": "__LOGO_FILE__",
+  "repo": "__OWNER__/__REPO__"
+}

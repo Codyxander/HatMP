@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__PROJECT_TITLE__</title>
+  <link rel="icon" href="/__LOGO_FILE__">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <img id="logo" class="logo" src="/__LOGO_FILE__" alt="">
+    <h1 id="title">__PROJECT_TITLE__</h1>
+    <span id="adult-badge" class="badge" hidden>18+</span>
+  </header>
+
+  <main>
+    <p id="description" class="lead"></p>
+    <p id="adult-notice" class="notice" hidden>This software is for adults only.</p>
+
+    <section id="download-main" class="download-main" aria-live="polite">
+      <p>Loading…</p>
+    </section>
+
+    <section>
+      <h2>All platforms</h2>
+      <ul id="platform-list" class="platform-list"></ul>
+    </section>
+
+    <section>
+      <h2>What's new</h2>
+      <pre id="notes" class="notes"></pre>
+    </section>
+
+    <section id="install">
+      <h2>Installation</h2>
+      <h3>Windows</h3>
+      <p>Run the downloaded file. If Windows shows "Windows protected your PC" (SmartScreen), choose "More info" then "Run anyway". This warning appears for any application that is not distributed through a store.</p>
+      <h3>Android</h3>
+      <p>Open the downloaded .apk file. Android will ask you to allow installing apps from this source: allow it for this browser only, then install.</p>
+      <h3>Linux</h3>
+      <p>Make the file executable (for example <code>chmod +x file.AppImage</code>) then run it, or install the .deb package with your package manager.</p>
+    </section>
+
+    <section id="verify">
+      <h2>Verify the file</h2>
+      <p>Compare the SHA-256 checksum of your downloaded file with the one below.</p>
+      <ul id="checksums" class="checksums"></ul>
+    </section>
+
+    <section>
+      <h2>Older versions</h2>
+      <div id="history"></div>
+    </section>
+
+    <p id="fallback" class="notice" hidden></p>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
