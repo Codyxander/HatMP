@@ -1,0 +1,56 @@
+name: SonarQube
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened]
+jobs:
+  build:
+    name: Build and analyze
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
+      # The Bun version comes from the `packageManager` field of package.json.
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Typecheck
+        run: bun run typecheck
+      # Writes coverage/lcov.info (read by sonar.javascript.lcov.reportPaths below)
+      # and reports/junit.xml (CI is set by GitHub Actions).
+      - name: Test with coverage
+        run: bun run test:coverage
+      - name: Cache SonarQube packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+      - uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2
+        id: auth
+      - name: SonarQube Scan
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        with:
+          # The repository uses the SHA-256 git object format, which the scanner's embedded JGit
+          # cannot read ("Unrecognized extended flags" while indexing ignored files): the SCM
+          # integration is turned off and the git-ignored paths are excluded by hand.
+          args: >
+            -Dsonar.organization=codyxander
+            -Dsonar.projectKey=Codyxander_HatMP
+            -Dsonar.scm.disabled=true
+            -Dsonar.scm.exclusions.disabled=true
+            -Dsonar.exclusions=coverage/**,reports/**,dist/**,node_modules/**,resources/**
+            -Dsonar.coverage.exclusions=__tests__/**,cypress/**,.claude/**,.agents/**,.codex/**,.vibe/**,**/*.config.*,**/*.ps1,**/*.kt,scripts/clear-images.js,scripts/apply-patches.js,scripts/move-migrator.js,scripts/package-assets.js,scripts/sync-agents.js
+            -Dsonar.cpd.exclusions=.agents/**,.codex/**,.vibe/**
+            -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
+            -Dsonar.issue.ignore.multicriteria=cypressAssertions
+            -Dsonar.issue.ignore.multicriteria.cypressAssertions.ruleKey=typescript:S2699
+            -Dsonar.issue.ignore.multicriteria.cypressAssertions.resourceKey=**/cypress/e2e/**
