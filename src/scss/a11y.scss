@@ -1,0 +1,97 @@
+/* Global accessibility styles */
+
+// Theme of the screens shown outside the game scene (page, age gate, asset download, save
+// export), following the system's light or dark preference, like the theme-color and
+// color-scheme <meta> tags of index.html. The game scene itself stays dark: its art and
+// texts are drawn for a dark background.
+// @media rather than light-dark(): the Browserslist targets (Chrome 100, Safari 15) lack it.
+:root {
+  color-scheme: light dark;
+
+  // light: --bg-color matches <meta name="theme-color" media="(prefers-color-scheme: light)">
+  --bg-color: #f5f5f5;
+  --surface-color: #fff;
+  --text-color: #1a1a1a;
+  --overlay-color: rgb(245 245 245 / 97%);
+  --accent-color: #c2185b; // 3.5:1 on the black game scene, 5.4:1 on --bg-color (WCAG 1.4.11)
+  --track-color: #d0d0d0;
+  --progress-color: #c00000; // 4:1 against --track-color (WCAG 1.4.11)
+
+  @media (prefers-color-scheme: dark) {
+    // --bg-color matches <meta name="theme-color" media="(prefers-color-scheme: dark)">
+    --bg-color: #1a1a1a;
+    --surface-color: #262626;
+    --text-color: #f5f5f5;
+    --overlay-color: rgb(10 10 10 / 97%);
+    --accent-color: #ff4081;
+    --track-color: #333;
+    --progress-color: #f00; // ~3.16:1 against --track-color (WCAG 1.4.11)
+  }
+}
+
+/* Normalize native dialog elements */
+dialog {
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+  padding: 0;
+  max-inline-size: none;
+  max-block-size: none;
+  color: inherit;
+
+  &:not([open]) {
+    display: none;
+  }
+}
+
+/* Game menu buttons accessibility */
+.room-menu {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.2s ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0;
+  min-inline-size: 2.75em;
+  min-block-size: 2.75em;
+  touch-action: manipulation;
+
+  &:hover,
+  &:focus-visible {
+    transform: scale(1.1);
+  }
+
+  img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+}
+
+
+/* Ensure focus indicators are visible */
+:focus-visible {
+  outline: 0.18em solid var(--accent-color);
+  outline-offset: 0.12em;
+}
+
+/* Admin menu rows: a <fieldset> grouping a label (legend) with its buttons */
+.admin-row {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+
+  legend {
+    float: inline-start;
+    margin-inline-end: 0.5em;
+    padding: 0;
+  }
+}

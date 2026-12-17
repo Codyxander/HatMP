@@ -1,0 +1,337 @@
+// Layout styles extracted from index.html.
+$stat-panel-color: #fff;
+$video-backdrop-color: #000;
+$energy-color: #20c000;
+$purple-stat-color: #a976e9;
+$pink-stat-color: #ef5eea; // brightened from #cf25c9 for 3:1 contrast (WCAG 1.4.11) against the #333 bar track
+$hormone-track-color: #17415a; // darkened from #4e99e0 for 3:1 contrast (WCAG 1.4.11) against $hormone-value-color
+$hormone-value-color: #ff5ed1;
+
+.is-hidden {
+  display: none;
+}
+
+.is-positioned-absolute {
+  position: absolute;
+}
+
+.float-left {
+  float: inline-start;
+}
+
+.float-right {
+  float: inline-end;
+}
+
+.text-left {
+  text-align: start;
+}
+
+.text-sm {
+  font-size: 0.75em;
+}
+
+.room-full {
+  position: relative;
+  background: #000;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  overflow: hidden;
+}
+
+.room-topper {
+  position: absolute;
+  z-index: 100;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+}
+
+.room-footer {
+  position: absolute;
+
+  // Same value as `.room-left`, as in the original game: the footer comes later in the DOM, so it
+  // is drawn above the panel, which the engine sizes to the full height of the window. A lower
+  // value leaves the room buttons (Church, ...) under it, visible but unclickable.
+  z-index: 3;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  background: rgb(0 0 0 / 10%);
+  inline-size: 100%;
+  block-size: 3vw;
+}
+
+.room-video-box {
+  display: none;
+  position: absolute;
+  z-index: 200;
+  inset: 0;
+  background: $video-backdrop-color;
+}
+
+.room-video-frame {
+  display: flex;
+  justify-content: center;
+  margin-inline: auto;
+  margin-block-start: min(12svh, 6.25em);
+
+  video {
+    max-inline-size: 100vw;
+    max-block-size: 80svh;
+    max-block-size: 80dvh;
+  }
+}
+
+.room-animation-layer {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  pointer-events: none;
+}
+
+.room-left {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border-inline-end: solid #000 2px;
+  background: rgb(0 0 0 / 70%);
+
+  // No safe-area padding here (the notch side in landscape): the panel must stay within the 350
+  // game px the engine leaves for it, and a notch inset (about 104px on a phone) pushed it to
+  // 436px, over the first column of the wardrobe. The panel is left-aligned and its content
+  // starts at the edge, which the cutout leaves free except for a corner.
+
+  // As in the original game the width is automatic (the content decides: the engine sizes the
+  // four buttons under the character to 300 game px, 280.3px at ratio 0.934). Only a floor is set:
+  // 300 game px, scaled like the engine does (g.setRatio in global.js: the smaller of height / 1080
+  // and width / 1920). A fixed width, even this one, wraps the buttons by a fraction of a pixel,
+  // and a larger one overlaps the screens the engine places from 350 game px (the wardrobe's first
+  // field is at left: 350).
+  min-inline-size: calc(300 * min(100svh / 1080, 100vw / 1920));
+  block-size: 100vh;
+  block-size: 100svh;
+  overflow: hidden;
+}
+
+// On a window wider than the game, the panel goes in the free strip to the right of it instead of
+// over the scene. The game is 1920 x 1080 game px and, past 16:9, scaled by height (g.setRatio), so
+// it is `100svh * 16 / 9` wide and the strip starts there. The panel is about 317 game px wide:
+// (1920 + 317) / 1080 = 2.07, hence 2.08. Narrower windows keep it on the left, over the scene.
+// The engine's own "Alignment: right" setting writes `left` inline on the panel, which wins over
+// this rule, so that setting keeps its original behaviour.
+@media (aspect-ratio >= 208 / 100) {
+  .room-left {
+    inset-inline-start: calc(100svh * 16 / 9);
+    border-inline-start: solid #000 2px;
+    border-inline-end: 0;
+  }
+}
+
+.left-menu {
+  display: none;
+}
+
+.char-container {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  inline-size: 100%;
+}
+
+.char-layer {
+  position: absolute;
+  inset: 0;
+  background-position: center bottom;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.room-left-graph {
+  block-size: 100%;
+}
+
+.room-chat-skip {
+  position: absolute;
+  cursor: pointer;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+  inline-size: 4.5em;
+  block-size: 3.25em;
+  touch-action: manipulation;
+
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+}
+
+.glob-bg {
+  background: rgb(0 0 0 / 40%);
+  padding: 0.3125em;
+  overflow: hidden scroll;
+  color: $stat-panel-color;
+  text-align: center;
+
+  @supports (scrollbar-width: thin) {
+    scrollbar-width: thin;
+  }
+
+  @supports (scrollbar-color: #e75480 #000) {
+    scrollbar-color: #e75480 #000;
+  }
+
+  &::-webkit-scrollbar {
+    inline-size: 8px;
+    block-size: 8px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #000;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #e75480;
+  }
+
+  hr {
+    background: rgb(0 0 0 / 0%);
+    block-size: 5vh;
+    color: rgb(0 0 0 / 0%);
+  }
+}
+
+.menu-box {
+  position: relative;
+  border-radius: 5px;
+  background: #4f004a;
+  padding: 10px 0;
+  min-block-size: 4.5em;
+
+  &.menu-box-spacer {
+    margin-block-end: 9.375em;
+  }
+}
+
+.menu-box-img {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+#char-money {
+  margin-block-start: 5%;
+}
+
+.rl-level {
+  font-size: 0.75em;
+  text-align: start;
+}
+
+.left-graph-char-bar {
+  position: absolute;
+  inset-block-end: 1%;
+  inset-inline-start: 0;
+  border: solid 1px #000;
+  border-radius: 20px;
+  border-block-start: none;
+  background: #333;
+  inline-size: 90%;
+}
+
+.energy-bar {
+  background-color: $energy-color;
+}
+
+.purple-bar {
+  background-color: $purple-stat-color;
+}
+
+.pink-bar {
+  background-color: $pink-stat-color;
+}
+
+.hormone-bar-bg {
+  background: $hormone-track-color;
+}
+
+.hormone-bar {
+  background-color: $hormone-value-color;
+}
+
+.stat-content {
+  position: absolute;
+  margin-inline-start: 26%;
+  margin-block-start: 7%;
+}
+
+.stat-content-money {
+  margin-block-start: 10%;
+}
+
+.stat-money {
+  margin-block-start: 5%;
+}
+
+// The legacy engine sets the fill with an inline `width: N%`, so these bars are plain divs, not <progress>.
+.rl-bar {
+  border-radius: 20px;
+  inline-size: 0;
+  block-size: 100%;
+}
+
+#help-back-button {
+  display: none;
+  position: absolute;
+  z-index: 100;
+  cursor: pointer;
+  inset-block-start: 4.6875em;
+  inset-inline-start: 1.875em;
+  border: 0;
+  background: none;
+  padding: 0;
+  inline-size: 12.5em;
+  block-size: 4.1625em;
+
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+}
+
+#room-export-heading {
+  margin: 0;
+  color: var(--text-color, #f5f5f5);
+  font-size: 1.2rem;
+}
+
+body.device-mobile {
+  // Copy/paste of long save strings is impractical on mobile — keep only file buttons.
+  #room-export-text,
+  #room-import-text,
+  #room-export-data {
+    display: none;
+  }
+
+  .room-video-frame {
+    margin-block-start: max(1em, env(safe-area-inset-top));
+  }
+
+  .room-chat-skip {
+    inline-size: 4em;
+    block-size: 3em;
+  }
+
+  #help-back-button {
+    inset-block-start: calc(env(safe-area-inset-top) + 1em);
+    inset-inline-start: calc(env(safe-area-inset-left) + 1em);
+    inline-size: 10em;
+    block-size: 3.33em;
+  }
+}

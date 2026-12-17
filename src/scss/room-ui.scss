@@ -1,0 +1,26 @@
+.room-main {
+    position: relative;
+    inline-size: 100%;
+    block-size: 100vh;
+    block-size: 100svh;
+    overflow: hidden;
+}
+
+.room-menu {
+    cursor: pointer;
+    margin: 0;
+    border: 0;
+    background: none;
+    padding: 0;
+}
+
+/* Responsive icon sizing — overrides a11y.scss's block-size: auto */
+.room-menu img {
+    inline-size: clamp(5rem, 7vw, 7rem);
+    block-size: clamp(5rem, 7vw, 7rem);
+    object-fit: contain;
+}
+
+.hide-start {
+    display: none;
+}
