@@ -11,7 +11,7 @@ import { mockIsTauri } from '../../setup.js';
 import { installDialogPolyfill } from '../../helpers/dialog.ts';
 
 /**
- * initSaveExport wires #room-export (a <dialog>) to native file dialogs on
+ * initSaveExport wires #room_export (a <dialog>) to native file dialogs on
  * Tauri, or a hidden <input type="file"> / Blob download on web. The decoded
  * save always lands in the global loadExportData() hook.
  */
@@ -37,18 +37,18 @@ let loadExportData: ReturnType<typeof vi.fn>;
 
 function buildDom(): void {
 	panel = document.createElement('dialog');
-	panel.id = 'room-export';
+	panel.id = 'room_export';
 
 	dataField = document.createElement('textarea');
-	dataField.id = 'room-export-data';
+	dataField.id = 'room_export_data';
 	btnLoad = document.createElement('button');
-	btnLoad.id = 'room-export-load';
+	btnLoad.id = 'room_export_load';
 	btnLoadFile = document.createElement('button');
-	btnLoadFile.id = 'room-export-load-file';
+	btnLoadFile.id = 'room_export_load_file';
 	btnExport = document.createElement('button');
-	btnExport.id = 'room-export-file';
+	btnExport.id = 'room_export_file';
 	btnHide = document.createElement('button');
-	btnHide.id = 'room-export-hide';
+	btnHide.id = 'room_export_hide';
 
 	panel.append(dataField, btnLoad, btnLoadFile, btnExport, btnHide);
 	document.body.appendChild(panel);
@@ -81,7 +81,7 @@ describe('initSaveExport — wiring', () => {
 
 	it('is a no-op when the panel is not a <dialog>', () => {
 		const div = document.createElement('div');
-		div.id = 'room-export';
+		div.id = 'room_export';
 		panel.replaceWith(div);
 		expect(() => initSaveExport()).not.toThrow();
 	});
