@@ -21,6 +21,12 @@ const PROTECTED_PATHS = [
   'package-lock.json', 'npm-shrinkwrap.json', 'pnpm-lock.yaml', 'yarn.lock', 'bun.lock', 'bun.lockb',
   'dist/**', 'src-tauri/target/**', 'src-tauri/gen/**',
 ];
+/**
+ * Exceptions to PROTECTED_PATHS, checked first. The Gradle build scripts under src-tauri/gen are
+ * tracked and hand-maintained (the signing config, the patched dependency versions...), unlike the
+ * rest of that folder, which Tauri regenerates.
+ */
+const ALLOWED_PATHS = ['src-tauri/gen/**/build.gradle.kts'];
 // Plain string matching instead of a regex: any regex form of this check still
 // trips security/detect-unsafe-regex.
 const ENV_NAME = '.env';
@@ -73,6 +79,8 @@ export function protectedPath(absolute, projectRoot) {
     return outsideProject ? absolute.replaceAll('\\', '/') : relative;
   }
   if (outsideProject) return null;
+
+  if (matchAny(ALLOWED_PATHS, relative)) return null;
 
   const isProtected =
     matchAny(PROTECTED_PATHS, relative) ||

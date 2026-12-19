@@ -35,6 +35,20 @@ describe('protectedPath', () => {
     expect(protectedPath(path.join(ROOT, '..', 'other', 'pnpm-lock.yaml'), ROOT)).toBeNull();
   });
 
+  it('allows the hand-maintained Gradle build scripts inside the generated src-tauri/gen folder', () => {
+    const android = path.join(ROOT, 'src-tauri', 'gen', 'android');
+    expect(protectedPath(path.join(android, 'build.gradle.kts'), ROOT)).toBeNull();
+    expect(protectedPath(path.join(android, 'app', 'build.gradle.kts'), ROOT)).toBeNull();
+    expect(protectedPath(path.join(android, 'buildSrc', 'build.gradle.kts'), ROOT)).toBeNull();
+  });
+
+  it('keeps the rest of src-tauri/gen protected', () => {
+    const android = path.join(ROOT, 'src-tauri', 'gen', 'android');
+    expect(protectedPath(path.join(android, 'gradle.properties'), ROOT)).toBe('src-tauri/gen/android/gradle.properties');
+    expect(protectedPath(path.join(android, 'app', 'gradle.lockfile'), ROOT)).toBe('src-tauri/gen/android/app/gradle.lockfile');
+    expect(protectedPath(path.join(android, 'app', 'build.gradle.kts.bak'), ROOT)).toBe('src-tauri/gen/android/app/build.gradle.kts.bak');
+  });
+
   it('protects node_modules wherever it sits', () => {
     expect(protectedPath(path.join(ROOT, 'node_modules', 'x', 'i.js'), ROOT)).toBe('node_modules/x/i.js');
   });
