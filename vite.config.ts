@@ -1,7 +1,9 @@
 import { sentryVitePlugin } from '@sentry/vite-plugin';
 import { visualizer } from 'rollup-plugin-visualizer';
-import { defineConfig, normalizePath } from 'vite';
+import { defineConfig, normalizePath, type Connect, type Plugin } from 'vite';
 import packageJson from './package.json' with { type: 'json' };
+import { createReadStream, statSync } from 'node:fs';
+import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 
 // Set by the Tauri CLI for mobile development (`tauri android dev --host`): the dev server then
@@ -34,6 +36,69 @@ const tauriDir = normalizePath(fileURLToPath(new URL('./src/tauri', import.meta.
 const scssDir = normalizePath(fileURLToPath(new URL('./src/scss', import.meta.url)));
 const tsDir = normalizePath(fileURLToPath(new URL('./src/ts', import.meta.url)));
 const jsDir = normalizePath(fileURLToPath(new URL('./src/js', import.meta.url)));
+
+const resourcesDir = fileURLToPath(new URL('./resources', import.meta.url));
+// Accepts URL paths under the media folders. Matches "/images/inv/time.png", rejects "/src/main.ts".
+// Tester: https://regex101.com/?regex=%5E%5C%2F%28%3F%3Aimages%7Cfonts%7Cvideo%29%5C%2F&flavor=javascript&testString=%2Fimages%2Finv%2Ftime.png%0A%2Fsrc%2Fmain.ts
+const RESOURCE_URL = /^\/(?:images|fonts|video)\//;
+const MIME_TYPES: Record<string, string> = {
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.ttf': 'font/ttf',
+  '.otf': 'font/otf',
+};
+
+/** True when `file` exists and is a regular file. A single stat avoids the exists-then-stat race. */
+function isFile(file: string): boolean {
+  try {
+    // Callers only pass paths already confined to resources/ (see serveResources).
+    // eslint-disable-next-line security/detect-non-literal-fs-filename
+    return statSync(file).isFile();
+  } catch {
+    return false;
+  }
+}
+
+/** Answers "/images/...", "/fonts/..." and "/video/..." with the matching file of resources/. */
+const serveResources: Connect.NextHandleFunction = (req, res, next) => {
+  const pathname = decodeURIComponent((req.url ?? '').split('?')[0] ?? '');
+  if (!RESOURCE_URL.test(pathname)) return next();
+
+  const file = resolve(resourcesDir, `.${pathname}`);
+  // The resolved path must stay inside resources/ ("/images/../../package.json" is refused).
+  const isInside = file.startsWith(resourcesDir + sep);
+  if (!isInside || !isFile(file)) return next();
+
+  res.setHeader('Content-Type', MIME_TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream');
+  // `file` was confined to resources/ above, so the non-literal path is safe.
+  // eslint-disable-next-line security/detect-non-literal-fs-filename
+  createReadStream(file).pipe(res);
+};
+
+/**
+ * Dev and preview servers only: serve the game media of resources/ at the root of the site. The
+ * legacy engine (src/legacy) builds paths like "./images/inv/time.png" that nothing else resolves in
+ * a browser. Builds are untouched: Tauri ships resources/ as an external resource (see publicDir).
+ */
+function serveLocalResources(): Plugin {
+  return {
+    name: 'hatmp:serve-local-resources',
+    configureServer(server) {
+      server.middlewares.use(serveResources);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(serveResources);
+    },
+  };
+}
 
 export default defineConfig({
   clearScreen: false,
@@ -182,6 +247,8 @@ export default defineConfig({
       // Accepts "@ts/" followed by a sub-path. Matches "@ts/utils", rejects "@ts".
       // Tester: https://regex101.com/?regex=%5E%40ts%5C%2F%28.%2B%29%24&flavor=javascript&testString=%40ts%2Futils%0A%40ts
       { find: /^@ts\/(.+)$/, replacement: `${tsDir}/$1` },
+      // Accepts "@js/" followed by a sub-path. Matches "@js/legacy/app", rejects "@js".
+      // Tester: https://regex101.com/?regex=%5E%40js%5C%2F%28.%2B%29%24&flavor=javascript&testString=%40js%2Flegacy%2Fapp%0A%40js
       { find: /^@js\/(.+)$/, replacement: `${jsDir}/$1` },
       // Accepts "@/" followed by a path under src/. Matches "@/js/app", rejects "@" and "@ts/utils".
       // Tester: https://regex101.com/?regex=%5E%40%5C%2F%28.%2B%29%24&flavor=javascript&testString=%40%2Fjs%2Fapp%0A%40%0A%40ts%2Futils
@@ -194,6 +261,7 @@ export default defineConfig({
   },
 
   plugins: [
+    serveLocalResources(),
     // Uploads the source maps to Sentry on production builds. Needs SENTRY_AUTH_TOKEN
     // (.env.sentry-build-plugin, git-ignored); without it the plugin only warns.
     ...(isProductionBuild

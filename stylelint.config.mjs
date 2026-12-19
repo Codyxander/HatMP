@@ -491,5 +491,11 @@ export default {
     'max-nesting-depth': 3,
     'time-min-milliseconds': 50,
     'order/properties-order': properties,
+    // The legacy engine (src/legacy) looks elements up by name and is the source of truth, so ids and
+    // classes keep its spelling: kebab-case, snake_case and camelCase words, even mixed.
+    // Accepts "room_chatBtn0", "room-chatBtnClick" and "char-alert"; rejects "Room-Footer" and "_footer".
+    // Tester: https://regex101.com/?regex=%5E%5Ba-z%5D%5Ba-zA-Z0-9%5D*%28%3F%3A%5B-_%5D%5Ba-zA-Z0-9%5D%2B%29*%24&flavor=javascript&testString=room_chatBtn0%0Aroom-chatBtnClick%0Achar-alert%0ARoom-Footer%0A_footer
+    'selector-id-pattern': '^[a-z][a-zA-Z0-9]*(?:[-_][a-zA-Z0-9]+)*$',
+    'selector-class-pattern': '^[a-z][a-zA-Z0-9]*(?:[-_][a-zA-Z0-9]+)*$',
   },
 };
