@@ -140,6 +140,14 @@ function holdReadyHandlers(): () => void {
  * while letting the browser download them in parallel.
  */
 export async function loadLegacyScripts(): Promise<void> {
+  // src/legacy/ is git-ignored, so a fresh clone (CI, E2E specs) has no engine at all. The dev server
+  // still serves the shell then, which is all those specs need. Only an entirely empty folder is
+  // tolerated, and only in dev: a partial engine, or a production build without it, stays an error.
+  if (Object.keys(files).length === 0 && import.meta.env.DEV) {
+    console.warn('No legacy script found in src/legacy: starting the shell without the game engine.');
+    return;
+  }
+
   const releaseReadyHandlers = holdReadyHandlers();
   try {
     await Promise.all(orderedUrls().map(loadScript));
