@@ -1,0 +1,6 @@
+{
+  "default": "icon_source.png",
+  "android_bg": "icon_bg_source.png",
+  "android_fg": "icon_fg_source.png",
+  "android_fg_scale": 68
+}
