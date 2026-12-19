@@ -18,6 +18,10 @@ import '@scss/save-screen.scss';
 import '@scss/settings.scss';
 import '@scss/device-overrides.scss';
 
+// The `g` game object (modernized src/legacy/global.js). It puts `g` on the global scope, where the
+// other legacy scripts read it, and it is evaluated before any of them is loaded.
+import '@js/global.js';
+
 import { isTauri } from '@tauri-apps/api/core';
 import { logError, logInfo } from '@tauri/log.ts';
 import { StateFlags, windowStateRestore, windowStateSave } from '@tauri/window-state.ts';
@@ -32,11 +36,17 @@ import { initSaveExport } from '@ts/save-export.ts';
 import { checkForUpdate } from '@ts/update-dialog.ts';
 import { initMenuTabs } from '@ts/menu-tabs.ts';
 import { loadFonts } from '@ts/font-loader.ts';
+import { loadLegacyScripts } from '@ts/legacy-loader.ts';
+import { installLegacyResourceUrls } from '@ts/legacy-resource-urls.ts';
 import { hydrateResourceImages, hydrateResourceCssVars } from '@ts/resource-loader.ts';
 import { showSyncScreen, hideSyncScreen, updateSyncProgress, showSyncError } from '@ts/sync-screen.ts';
 
 setupSettings();
 initAgeGate();
+
+// jQuery is already global at this point, which is all the legacy engine needs at load time.
+// Awaited so that the game entry never runs before `g`, `gv`, `room1`, ... exist.
+await loadLegacyScripts();
 
 const CURSOR_RESOURCES: Record<string, { path: string; suffix?: string }> = {
   '--cursor-lips': { path: 'images/general/manLips.png', suffix: ', auto' },
@@ -78,6 +88,7 @@ async function ignoreFailure(step: () => Promise<unknown>): Promise<void> {
 }
 
 async function completeBootstrap(): Promise<void> {
+  await ignoreFailure(installLegacyResourceUrls);
   await ignoreFailure(loadFonts);
   await ignoreFailure(() => hydrateResourceImages());
   await ignoreFailure(() => hydrateResourceCssVars(CURSOR_RESOURCES));

@@ -1,4 +1,4 @@
-<!-- htmlhint href-abs-or-rel:false -->
+<!-- htmlhint href-abs-or-rel:false, id-class-value:false -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -79,7 +79,7 @@
 		</div>
 
 		<div id="game" hidden>
-			<section id="room-export" class="is-hidden" aria-labelledby="room-export-heading">
+			<section id="room_export" class="is-hidden" aria-labelledby="room-export-heading">
 				<h2 id="room-export-heading">Game export / import</h2>
 				<p id="room-export-text">
 					Below is the save game text. To export your game to use on another computer or browser or share your save game
@@ -91,13 +91,13 @@
 				<p id="room-import-text">
 					To import a saved game paste the save game text into the box below then click the load button.
 				</p>
-				<textarea id="room-export-data" rows="10" aria-labelledby="room-export-heading"
+				<textarea id="room_export_data" rows="10" aria-labelledby="room-export-heading"
 					aria-describedby="room-export-text room-import-text"></textarea>
 				<div class="room-export-buttons">
-					<button type="button" id="room-export-load">Load</button>
-					<button type="button" id="room-export-load-file">Load From File</button>
-					<button type="button" id="room-export-file">Export To File</button>
-					<button type="button" id="room-export-hide">Cancel / Close</button>
+					<button type="button" id="room_export_load">Load</button>
+					<button type="button" id="room_export_load_file">Load From File</button>
+					<button type="button" id="room_export_file">Export To File</button>
+					<button type="button" id="room_export_hide">Cancel / Close</button>
 				</div>
 			</section>
 
@@ -106,8 +106,8 @@
 				<div class="room-main">
 					<div id="room-numbers" class="room-numbers hide-start is-positioned-absolute">
 						<div class="char-clock-container">
-							<span id="char-clock-time" class="char-clock resize-text float-left">00:00</span>
-							<span id="char-clock-dow" class="char-clock-dow resize-text float-right">0000/00/00</span>
+							<span id="char_clock_time" class="char-clock resize-text float-left">00:00</span>
+							<span id="char_clock_dow" class="char-clock-dow resize-text float-right">0000/00/00</span>
 						</div>
 					</div>
 					<button type="button" id="room-time" class="room-menu hide-start">
@@ -124,18 +124,18 @@
 					</button>
 					<div id="room-background"></div>
 					<div id="room-buttons"></div>
-					<div id="room-menu-buttons"></div>
-					<div id="room-video-box" class="room-video-box">
-						<button type="button" id="room-close-video" class="room-close rom-event" aria-label="Close video">X</button>
+					<div id="room-menuButtons"></div>
+					<div id="room-videoBox" class="room-video-box">
+						<button type="button" id="room_closeVideo" class="room-close rom-event" aria-label="Close video">X</button>
 						<div class="room-video-frame">
 							<video id="room-video" controls></video>
 						</div>
 					</div>
-					<div id="room-animation-standby" class="room-animation-layer"></div>
-					<div id="room-animation-front" class="room-animation-layer"></div>
+					<div id="room-animationStandby" class="room-animation-layer"></div>
+					<div id="room-animationFront" class="room-animation-layer"></div>
 				</div>
 				<aside class="room-left">
-					<div id="room-left-char">
+					<div id="room_left_char">
 						<div class="char-container">
 							<div id="char-bg" class="char-layer char-bg"></div>
 							<div id="char-bg-1" class="char-layer char-bg-1"></div>
@@ -144,8 +144,8 @@
 							<div id="char-chest" class="char-layer char-chest"></div>
 							<div id="char-head" class="char-layer char-head"></div>
 							<div id="char-cock" class="char-layer char-cock"></div>
-							<div id="char-acc-body" class="char-layer char-acc-body"></div>
-							<div id="char-body-hair" class="char-layer char-body-hair"></div>
+							<div id="char-accBody" class="char-layer char-accBody"></div>
+							<div id="char-bodyHair" class="char-layer char-bodyHair"></div>
 							<div id="char-cum" class="char-layer char-cum"></div>
 							<div id="char-necklace" class="char-layer char-necklace"></div>
 							<div id="char-panties" class="char-layer char-panties"></div>
@@ -158,17 +158,17 @@
 							<div id="char-eyeliner" class="char-layer char-eyeliner"></div>
 							<div id="char-eyes" class="char-layer char-eyes"></div>
 							<div id="char-hair" class="char-layer char-hair"></div>
-							<div id="char-acc-head" class="char-layer char-acc-head"></div>
+							<div id="char-accHead" class="char-layer char-accHead"></div>
 						</div>
 						<div class="char-divider"></div>
-						<button type="button" class="char-mod-btn" data-t="f"><img src="./images/general/b1.png" alt="Front"
-								title="Front"></button><button type="button" class="char-mod-btn" data-t="b"><img
+						<button type="button" class="char-modBtn" data-t="f"><img src="./images/general/b1.png" alt="Front"
+								title="Front"></button><button type="button" class="char-modBtn" data-t="b"><img
 								src="./images/general/b2.png" alt="Back" title="Back"></button><button type="button"
-							class="char-mod-btn" data-t="p"><img src="./images/general/b3.png" alt="Bladder"
-								title="Bladder"></button><button type="button" class="char-mod-btn" data-t="a"><img
+							class="char-modBtn" data-t="p"><img src="./images/general/b3.png" alt="Bladder"
+								title="Bladder"></button><button type="button" class="char-modBtn" data-t="a"><img
 								src="./images/general/b4.png" alt="Sissy Pussy" title="Sissy Pussy"></button>
 						<div class="char-divider"></div>
-						<div id="char-cock-display" class="char-stat-display"></div>
+						<div id="char_cockDisplay" class="char-statDisplay"></div>
 						<div class="char-divider"></div>
 						<div class="char-stats">
 							<div id="char-arousal-label">Horny</div>
@@ -177,19 +177,19 @@
 							</div>
 						</div>
 					</div>
-					<div id="room-left-map" class="left-menu"></div>
-					<div id="room-left-walk" class="left-menu">
-						<div id="room-left-walk-sub" class="glob-bg"></div>
+					<div id="room_left_map" class="left-menu"></div>
+					<div id="room_left_walk" class="left-menu">
+						<div id="room_left_walk_sub" class="glob-bg"></div>
 					</div>
-					<div id="room-left-graph" class="left-menu room-left-graph">
+					<div id="room_left_graph" class="left-menu room-left-graph">
 						<div class="glob-bg">
-							<div id="char-char-display" class="char-char-display mt-50x"></div>
-							<div id="rl-appearance" class="char-20 mb-10 text-sm">Boy</div>
+							<div id="char_charDisplay" class="char-charDisplay mt-50x"></div>
+							<div id="rl_appearance" class="char-20 mb-10 text-sm">Boy</div>
 
 							<div class="menu-box">
 								<img src="./images/general/stat_cash.png" alt="" class="menu-box-img">
 								<div class="stat-content stat-content-money text-left">
-									<div class="char-20 bold stat-money" id="char-money">$0</div>
+									<div class="char-20 bold stat-money" id="char_money">$0</div>
 								</div>
 							</div>
 
@@ -425,38 +425,38 @@
 					</div>
 				</aside>
 			</div>
-			<div id="room-footer" class="room-footer"></div>
+			<div id="room_footer" class="room-footer"></div>
 
-			<div id="room-chat-overlay" class="room-chat-overlay is-hidden">
-				<div class="room-chat-box">
-					<div class="room-speach-group">
-						<div id="room-chat-speaker" class="room-chat-speaker"></div>
-						<div id="room-footer-speach" class="room-chat-speach"></div>
+			<div id="room_chatOverlay" class="room-chatOverlay is-hidden">
+				<div class="room-chatBox">
+					<div class="room-speachGroup">
+						<div id="room_chatSpeaker" class="room-chatSpeaker"></div>
+						<div id="room_footerSpeach" class="room-chatSpeach"></div>
 					</div>
-					<button type="button" id="room-chat-btn-0" class="room-chat-btn room-chat-btn-click" data-chatid=""
-						data-roomid=""></button><button type="button" id="room-chat-btn-1" class="room-chat-btn room-chat-btn-click"
-						data-chatid="" data-roomid=""></button><button type="button" id="room-chat-btn-2"
-						class="room-chat-btn room-chat-btn-click" data-chatid="" data-roomid=""></button><button type="button"
-						id="room-chat-btn-3" class="room-chat-btn room-chat-btn-click" data-chatid=""
-						data-roomid=""></button><button type="button" id="room-chat-btn-4" class="room-chat-btn room-chat-btn-click"
-						data-chatid="" data-roomid=""></button><button type="button" id="room-chat-btn-5"
-						class="room-chat-btn room-chat-btn-click" data-chatid="" data-roomid=""></button>
-					<button type="button" id="room-chat-skip" class="room-chat-skip menu-button" aria-label="Skip text">
+					<button type="button" id="room_chatBtn0" class="room-chatBtn room-chatBtnClick" data-chatid=""
+						data-roomid=""></button><button type="button" id="room_chatBtn1" class="room-chatBtn room-chatBtnClick"
+						data-chatid="" data-roomid=""></button><button type="button" id="room_chatBtn2"
+						class="room-chatBtn room-chatBtnClick" data-chatid="" data-roomid=""></button><button type="button"
+						id="room_chatBtn3" class="room-chatBtn room-chatBtnClick" data-chatid=""
+						data-roomid=""></button><button type="button" id="room_chatBtn4" class="room-chatBtn room-chatBtnClick"
+						data-chatid="" data-roomid=""></button><button type="button" id="room_chatBtn5"
+						class="room-chatBtn room-chatBtnClick" data-chatid="" data-roomid=""></button>
+					<button type="button" id="room_chatskip" class="room-chat-skip menu-button" aria-label="Skip text">
 						<img src="./images/general/skiptext.png" alt="">
 					</button>
 				</div>
 			</div>
 
-			<div id="menu-parent" class="menu-parent">
+			<div id="menu_parent" class="menu-parent">
 				<div class="menu-menu">
 					<div class="menu-tab" data-menu="save" data-child="menu-tab-save">Saves</div>
 					<div class="menu-tab" data-menu="pref">Help and Support</div>
 					<div class="menu-tab" data-menu="admin">Admin Menu</div>
 					<div class="menu-close"><img src="./images/general/close.png" alt="Close" title="Close"></div>
-					<div id="menu-tab-todo" class="menu-block-display">
-						<div id="menu-list" class="menu-list"></div>
+					<div id="menu-tab-todo" class="menu-blockDisplay">
+						<div id="menu_list" class="menu-list"></div>
 					</div>
-					<div id="menu-tab-admin" class="menu-block-display">
+					<div id="menu-tab-admin" class="menu-blockDisplay">
 						<div class="menu-list">
 							<fieldset class="admin-row">
 								<legend>Add Money</legend>
@@ -476,8 +476,8 @@
 					</div>
 				</div>
 			</div>
-			<div id="char-alert" class="char-alert"></div>
-			<div id="char-alert-bottom" class="char-alert-bottom"></div>
+			<div id="char_alert" class="char-alert"></div>
+			<div id="char_alert_bottom" class="char-alert-bottom"></div>
 			<button type="button" class="rl-change" data-type="body">
 				<img src="./images/general/btnTits.jpg" alt="Body" title="Body">
 			</button>
@@ -490,7 +490,7 @@
 			<button type="button" class="resize rl-change" data-type="walk">
 				<img src="./images/general/btnHide.jpg" alt="History" title="History">
 			</button>
-			<button type="button" id="help-back-button" class="help-history hover-noevent">
+			<button type="button" id="help_backButton" class="help-history hover-noevent">
 				<img src="./images/room/1001_rand/back_1.png" alt="Back" title="Back">
 			</button>
 

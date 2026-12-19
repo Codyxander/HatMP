@@ -16,6 +16,9 @@ const mockedImports = [
   '@ts/update-dialog.ts',
   '@ts/menu-tabs.ts',
   '@ts/font-loader.ts',
+  '@ts/legacy-loader.ts',
+  '@ts/legacy-resource-urls.ts',
+  '@js/global.js',
   '@ts/resource-loader.ts',
   '@ts/sync-screen.ts',
   '@ts/sync-assets.ts',
@@ -38,6 +41,8 @@ function createStartupMocks(tauri = false) {
     checkForUpdate: vi.fn().mockResolvedValue(undefined),
     initMenuTabs: vi.fn(),
     loadFonts: vi.fn().mockResolvedValue(undefined),
+    loadLegacyScripts: vi.fn().mockResolvedValue(undefined),
+    installLegacyResourceUrls: vi.fn().mockResolvedValue(undefined),
     hydrateResourceImages: vi.fn().mockResolvedValue(undefined),
     hydrateResourceCssVars: vi.fn().mockResolvedValue(undefined),
     showSyncScreen: vi.fn(),
@@ -67,6 +72,9 @@ function createStartupMocks(tauri = false) {
   vi.doMock('@ts/update-dialog.ts', () => ({ checkForUpdate: mocks.checkForUpdate }));
   vi.doMock('@ts/menu-tabs.ts', () => ({ initMenuTabs: mocks.initMenuTabs }));
   vi.doMock('@ts/font-loader.ts', () => ({ loadFonts: mocks.loadFonts }));
+  vi.doMock('@js/global.js', () => ({}));
+  vi.doMock('@ts/legacy-loader.ts', () => ({ loadLegacyScripts: mocks.loadLegacyScripts }));
+  vi.doMock('@ts/legacy-resource-urls.ts', () => ({ installLegacyResourceUrls: mocks.installLegacyResourceUrls }));
   vi.doMock('@ts/resource-loader.ts', () => ({
     hydrateResourceImages: mocks.hydrateResourceImages,
     hydrateResourceCssVars: mocks.hydrateResourceCssVars,
