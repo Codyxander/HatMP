@@ -1,0 +1,34 @@
+# OSV-Scanner configuration for src-tauri/Cargo.lock.
+#
+# osv-scanner only reads this file for the lockfile in the same directory, so it
+# must stay next to Cargo.lock.
+#
+# All four advisories below are "unmaintained crate" notices (no CVE, no exploitable
+# flaw, no fixed version). None of the crates is a direct dependency of Cargo.toml:
+# they come from the Tauri ecosystem, so the fix is to wait for upstream.
+# Review them on or before 2027-03-12: remove an entry once the upstream crates
+# have migrated, and re-run the OSV-Scanner workflow.
+
+# chrono is pulled by serde_with <- tauri-utils. Alternatives: jiff, time.
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+effectiveUntil = 2027-03-12
+reason = "chrono is unmaintained (informational). Transitive dependency of tauri-utils through serde_with; waiting for upstream Tauri to move away from it."
+
+# zbus_names, zvariant and zvariant_derive were merged into zbus >= 6.0.0.
+# zbus 5.19.0 is pulled by tauri-plugin-notification, tauri-plugin-opener and
+# tauri-plugin-single-instance; zbus 6.6.0 is already in the lockfile (notify-rust).
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0371"
+effectiveUntil = 2027-03-12
+reason = "zbus_names is unmaintained (informational), merged into zbus 6. Transitive dependency of zbus 5.19.0 used by Tauri plugins; waiting for the plugins to move to zbus 6."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0370"
+effectiveUntil = 2027-03-12
+reason = "zvariant is unmaintained (informational), merged into zbus 6. Transitive dependency of zbus 5.19.0 used by Tauri plugins; waiting for the plugins to move to zbus 6."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0372"
+effectiveUntil = 2027-03-12
+reason = "zvariant_derive is unmaintained (informational), provided by zbus 6. Transitive dependency of zvariant 5.15.1 used by Tauri plugins; waiting for the plugins to move to zbus 6."

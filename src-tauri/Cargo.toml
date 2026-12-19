@@ -1,0 +1,58 @@
+[package]
+name = "HatMP"
+version = "0.1.0"
+description = "HatMP is a video game where we follow the story of the protagonist who changes sex."
+authors = ["Codyxander"]
+license = ""
+repository = "https://github.com/Codyxander/HatMP.git"
+edition = "2024"
+rust-version = "1.102.0"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", features = [] }
+# build.rs reads SENTRY_DSN and R2_PUBLIC_BASE_URL from ../.env.local
+dotenvy = "0.15.7"
+
+[dependencies]
+serde_json = "1.0.157"
+serde = { version = "1.0.230", features = ["derive"] }
+log = "0.4.35"
+tauri = { version = "2.13.1", features = ["protocol-asset"] }
+tauri-plugin-log = "2.10.2"
+tauri-plugin-dialog = "2.9.0"
+tauri-plugin-fs = "2.8.0"
+tauri-plugin-http = "2.10.0"
+tauri-plugin-keep-screen-on = { path = "plugins/tauri-plugin-keep-screen-on" }
+tauri-plugin-notification = "2.8.1"
+tauri-plugin-opener = "2.7.3"
+tauri-plugin-os = "2.4.0"
+tauri-plugin-process = "2.4.0"
+tauri-plugin-store = "2.5.1"
+# `webview-crashes` (default feature) pulls webkit2gtk 2.x on Linux, which conflicts with the
+# webkit2gtk 3.x of tauri 2.13 (both declare links = "web_kit2"). Keep the other default features.
+tauri-plugin-sentry = { version = "0.9.0", default-features = false, features = ["minidump", "wry"] }
+# No `zip` feature: every zip 4.x release it requires is yanked, and the v2 updater
+# artifacts (createUpdaterArtifacts: true) are raw installers, never archives.
+tauri-plugin-updater = { version = "2.14.1", default-features = false, features = ["rustls-tls", "system-proxy"] }
+sentry = { version = "0.49.6", default-features = false, features = ["backtrace", "contexts", "debug-images", "panic", "release-health", "reqwest", "rustls" ] }
+fs4 = "1.1.1"
+reqwest = { version = "0.13.5", default-features = false, features = ["stream", "rustls"] }
+# Root certificates for the clients of tls.rs (Android cannot use the platform verifier).
+webpki-root-certs = "1.0.12"
+futures-util = "0.3.34"
+zip = "9.10.0"
+sha2 = "0.11.3"
+# Used by download_and_extract_pack (not just tests) to create the temp download
+# file atomically and with an unpredictable name, so it must live here rather
+# than under [dev-dependencies].
+tempfile = "3.27.0"
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+tauri-plugin-window-state = "2.5.1"
+tauri-plugin-single-instance = "2.5.5"
