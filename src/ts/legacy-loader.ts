@@ -10,7 +10,7 @@
 
 // Bundled as plain asset URLs (not transformed, not wrapped in a module). `no-inline` matters: Vite
 // turns assets under `assetsInlineLimit` into `data:` URLs, which `script-src 'self'` refuses.
-const files = import.meta.glob<string>('../legacy/**/*.js', {
+const globbedFiles = import.meta.glob<string>('../legacy/**/*.js', {
   query: '?url&no-inline',
   import: 'default',
   eager: true,
@@ -21,7 +21,7 @@ const files = import.meta.glob<string>('../legacy/**/*.js', {
  * `global.js` comes first there, but it is now the module src/js/global.js, imported by main.ts
  * before this runs. Loading the old src/legacy/global.js too would replace that `g` with a fresh one.
  */
-const CORE_ORDER = [
+export const CORE_ORDER = [
   'invoker.js',
   'gamevariables.js',
   'clothes.js',
@@ -68,8 +68,11 @@ function relativePath(globKey: string): string {
   return globKey.replace('../legacy/', '');
 }
 
-/** Core scripts in their original order, then the rooms by number. */
-function orderedUrls(): string[] {
+/**
+ * Core scripts in their original order, then the rooms by number.
+ * @param files glob result (path -> URL); a parameter so that tests do not depend on the git-ignored src/legacy
+ */
+export function orderedUrls(files: Record<string, string> = globbedFiles): string[] {
   const byPath = new Map(Object.entries(files).map(([key, url]) => [relativePath(key), url]));
 
   const core = CORE_ORDER.map((path) => {
@@ -139,7 +142,7 @@ function holdReadyHandlers(): () => void {
  * added dynamically with `async = false` are executed in insertion order, which keeps the order
  * while letting the browser download them in parallel.
  */
-export async function loadLegacyScripts(): Promise<void> {
+export async function loadLegacyScripts(files: Record<string, string> = globbedFiles): Promise<void> {
   // src/legacy/ is git-ignored, so a fresh clone (CI, E2E specs) has no engine at all. The dev server
   // still serves the shell then, which is all those specs need. Only an entirely empty folder is
   // tolerated, and only in dev: a partial engine, or a production build without it, stays an error.
@@ -150,7 +153,7 @@ export async function loadLegacyScripts(): Promise<void> {
 
   const releaseReadyHandlers = holdReadyHandlers();
   try {
-    await Promise.all(orderedUrls().map(loadScript));
+    await Promise.all(orderedUrls(files).map(loadScript));
   } finally {
     releaseReadyHandlers();
   }
