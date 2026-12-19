@@ -244,7 +244,7 @@ GitHub Actions workflows in `.github/workflows/`:
 - Bun version is read from `package.json` `packageManager` field
 - Dependencies installed with `bun install --frozen-lockfile --ignore-scripts`
 - Cypress binary cached between runs
-- SonarQube uses SHA-256 git format (SCM integration disabled)
+- SonarQube reads the git history through its SCM integration (the repository uses the SHA-1 object format)
 
 ## Common Tasks
 
