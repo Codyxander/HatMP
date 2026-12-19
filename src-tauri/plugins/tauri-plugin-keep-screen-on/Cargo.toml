@@ -1,0 +1,17 @@
+[package]
+name = "tauri-plugin-keep-screen-on"
+version = "1.0.0"
+description = "Keeps the screen on (Android FLAG_KEEP_SCREEN_ON); no-op on desktop."
+authors = ["Codyxander"]
+edition = "2024"
+rust-version = "1.102.0"
+links = "tauri-plugin-keep-screen-on"
+publish = false
+
+[dependencies]
+tauri = { version = "2.13.1" }
+serde = { version = "1.0.230", features = ["derive"] }
+thiserror = "2.0.21"
+
+[build-dependencies]
+tauri-plugin = { version = "2.8.1", features = ["build"] }
