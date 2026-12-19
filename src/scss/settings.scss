@@ -21,6 +21,12 @@ main:has(> #age-gate[open]) > .settings-page {
   text-align: center;
 }
 
+// The `display` above would otherwise beat the browser's own `[hidden]` rule: game-entry.ts relies
+// on the attribute to leave the home screen when Play is pressed.
+.settings-page[hidden] {
+  display: none;
+}
+
 .home-view,
 .settings-view {
   display: flex;

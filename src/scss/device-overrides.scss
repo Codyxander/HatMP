@@ -36,16 +36,16 @@ body.device-mobile {
 
   // No max-block-size here: the box scrolls (overflow-y: auto), so a cap pushes the buttons that
   // advance the dialogue out of sight as soon as the text is longer than a few lines.
-  .room-chat-box {
+  .room-chatBox {
     font-size: 16px;
   }
 
-  .room-chat-speach {
+  .room-chatSpeach {
     padding-inline-start: 8px;
     inline-size: 72%;
   }
 
-  .room-chat-btn {
+  .room-chatBtn {
     padding-block: 6px;
     min-block-size: 36px;
     font-size: 14px;
@@ -61,12 +61,12 @@ body.device-mobile {
     line-height: 34px;
   }
 
-  #room-left-walk-sub {
+  #room_left_walk_sub {
     inset-block-start: 72px;
     block-size: calc(100svh - 96px);
   }
 
-  #room-export-data {
+  #room_export_data {
     block-size: 58svh;
   }
 
@@ -95,7 +95,7 @@ body.device-laptop {
     font-size: 26px;
   }
 
-  #room-left-walk-sub {
+  #room_left_walk_sub {
     block-size: calc(100svh - 120px);
   }
 }
@@ -114,7 +114,7 @@ body.device-desktop {
     font-size: 30px;
   }
 
-  #room-left-walk-sub {
+  #room_left_walk_sub {
     block-size: calc(100svh - 130px);
   }
 }

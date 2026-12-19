@@ -39,7 +39,7 @@ $stroke-black: -1px -1px 0 $color-black,
   block-size: 1px;
 }
 
-.char-mod-btn {
+.char-modBtn {
   z-index: 30;
   cursor: pointer;
   margin: 0;
@@ -82,8 +82,8 @@ $stroke-black: -1px -1px 0 $color-black,
   z-index: 15;
 }
 
-.char-acc-body,
-.char-body-hair,
+.char-accBody,
+.char-bodyHair,
 .char-cum {
   z-index: 16;
 }
@@ -129,7 +129,7 @@ $stroke-black: -1px -1px 0 $color-black,
   z-index: 27;
 }
 
-.char-acc-head {
+.char-accHead {
   z-index: 28;
 }
 
@@ -179,7 +179,7 @@ $stroke-black: -1px -1px 0 $color-black,
   @include stroke-text(black);
 }
 
-.char-stat-display {
+.char-statDisplay {
   position: relative;
   z-index: 1;
   margin-block-start: 5px;
@@ -294,4 +294,29 @@ $stroke-black: -1px -1px 0 $color-black,
   padding: 2% 5%;
   inline-size: 80%;
   text-align: start;
+}
+
+// supportingChar.js adds "<sender>-phone" to each bubble of a phone chat (`v.s + '-phone'`), where the
+// sender is "me", "eva", "lola", "zoey" or "missy".
+.eva-phone,
+.lola-phone {
+  background: #eb9b54;
+  color: #000;
+}
+
+.missy-phone {
+  background: #000;
+  color: #fff;
+}
+
+.zoey-phone {
+  background: #38494d;
+  color: #fff;
+}
+
+.me-phone {
+  margin-inline-start: 10%;
+  background: #333;
+  color: #fff;
+  text-align: end;
 }

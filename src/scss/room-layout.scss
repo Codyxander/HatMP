@@ -223,7 +223,7 @@ $hormone-value-color: #ff5ed1;
   inset-inline-start: 0;
 }
 
-#char-money {
+#char_money {
   margin-block-start: 5%;
 }
 
@@ -284,7 +284,7 @@ $hormone-value-color: #ff5ed1;
   block-size: 100%;
 }
 
-#help-back-button {
+#help_backButton {
   display: none;
   position: absolute;
   z-index: 100;
@@ -315,7 +315,7 @@ body.device-mobile {
   // Copy/paste of long save strings is impractical on mobile — keep only file buttons.
   #room-export-text,
   #room-import-text,
-  #room-export-data {
+  #room_export_data {
     display: none;
   }
 
@@ -328,7 +328,7 @@ body.device-mobile {
     block-size: 3em;
   }
 
-  #help-back-button {
+  #help_backButton {
     inset-block-start: calc(env(safe-area-inset-top) + 1em);
     inset-inline-start: calc(env(safe-area-inset-left) + 1em);
     inline-size: 10em;

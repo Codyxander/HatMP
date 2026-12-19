@@ -234,7 +234,7 @@ hr {
   }
 }
 
-.room-chat-overlay {
+.room-chatOverlay {
   display: none;
   position: fixed;
   z-index: 97;
@@ -246,7 +246,7 @@ hr {
   block-size: 100dvh;
 }
 
-.room-chat-box {
+.room-chatBox {
   position: fixed;
   z-index: 98;
   box-sizing: border-box;
@@ -264,12 +264,12 @@ hr {
   text-shadow: $shadow-dark;
 }
 
-.room-speach-group {
+.room-speachGroup {
   margin-block-start: 5px;
   inline-size: 100%;
 }
 
-.room-chat-speaker {
+.room-chatSpeaker {
   display: inline-block;
   margin-inline-start: 2%;
   inline-size: 6%;
@@ -298,7 +298,7 @@ hr {
   }
 }
 
-#room-chat-speaker {
+#room_chatSpeaker {
   text-align: center;
 }
 
@@ -307,7 +307,7 @@ hr {
   cursor: help;
 }
 
-.room-chat-btn .chat-name {
+.room-chatBtn .chat-name {
   cursor: inherit;
 }
 
@@ -336,7 +336,7 @@ hr {
   text-shadow: 1px 1px 3px #000;
 }
 
-.room-chat-speach {
+.room-chatSpeach {
   display: inline-block;
   vertical-align: top;
   padding-inline-start: 10px;
@@ -344,7 +344,7 @@ hr {
   font-size: 1.2em;
 }
 
-.room-chat-btn {
+.room-chatBtn {
   display: inline-block;
   vertical-align: top;
   z-index: 99;
@@ -677,7 +677,7 @@ hr {
   font-size: 1.1rem;
 }
 
-#room-menu-buttons {
+#room-menuButtons {
   display: none;
   position: absolute;
   inset-block-start: 0;
@@ -707,7 +707,7 @@ hr {
   }
 }
 
-#room-export {
+#room_export {
   position: absolute;
   z-index: 999999;
   box-sizing: border-box;
@@ -725,7 +725,7 @@ hr {
   color: var(--text-color, #f5f5f5);
 }
 
-#room-export-data {
+#room_export_data {
   display: block;
   margin-inline: auto;
   margin-block-start: 12px;
@@ -771,9 +771,9 @@ hr {
   color: $color-pink;
 }
 
-#room-export-load,
-#room-export-load-file,
-#room-export-file {
+#room_export_load,
+#room_export_load_file,
+#room_export_file {
   background: $color-primary;
 
   &:hover {
@@ -781,7 +781,7 @@ hr {
   }
 }
 
-#room-export-hide {
+#room_export_hide {
   background: $color-danger-strong;
 
   &:hover {
@@ -837,7 +837,7 @@ hr {
   background: #ce2281;
 }
 
-#room-left-walk-sub {
+#room_left_walk_sub {
   box-sizing: border-box;
   inset-block-start: 100px;
   background: rgb(0 0 0 / 70%);
