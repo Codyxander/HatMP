@@ -49,6 +49,25 @@ if (!GIT_BIN) {
   throw new Error('Git not found. Set GIT_BIN to the absolute path of the Git executable.');
 }
 
+// Runtime for the Node tools (eslint, stylelint, tsc, vitest). When this script is started with `bun`,
+// `process.execPath` is Bun, and the tools would run under Bun too: vitest's jsdom workers then crash
+// (`undiciInterceptors.decompress is not a function`). Prefer a real Node, resolved from explicit
+// locations like Git above (S4036); fall back on the current runtime (right when started with `node`).
+const nodeCandidates = process.versions.bun
+  ? [
+    process.env.NODE_BIN,
+    process.platform === 'win32' && process.env.PROGRAMFILES && path.join(process.env.PROGRAMFILES, 'nodejs', 'node.exe'),
+    process.platform === 'win32' && process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Programs', 'nodejs', 'node.exe'),
+    '/usr/bin/node',
+    '/usr/local/bin/node',
+    '/opt/homebrew/bin/node',
+    '/bin/node',
+  ]
+  // eslint-disable-next-line security/detect-non-literal-fs-filename -- candidates are built from explicit absolute paths
+    .filter((candidate) => typeof candidate === 'string' && existsSync(candidate))
+  : [];
+const NODE_BIN = nodeCandidates[0] ?? process.execPath;
+
 //Root of the git repository (a git hook is already running from there, a terminal can be in a subfolder).
 const toplevel = spawnSync(GIT_BIN, ['rev-parse', '--show-toplevel'], { encoding: 'utf8' });
 const ROOT = toplevel.status === 0 ? toplevel.stdout.trim() : process.cwd();
@@ -103,7 +122,7 @@ function runNodeBin(bin, binArgs) {
   const full = resolveBin(bin);
   if (!full) return null; // tool not installed: see SKIP report on the calling side
   // eslint-disable-next-line security/detect-non-literal-fs-filename -- resolved above from explicit, known binaries
-  const r = spawnSync(process.execPath, [full, ...binArgs], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const r = spawnSync(NODE_BIN, [full, ...binArgs], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   return { status: r.status ?? 1, out: `${r.stdout || ''}${r.stderr || ''}` };
 }
 
