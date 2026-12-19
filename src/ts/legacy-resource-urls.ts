@@ -46,7 +46,9 @@ function patchSrcAttribute(base: string): void {
     setAttribute.call(this, name, isMedia ? rewrite(value, base) : value);
   };
 
-  [HTMLImageElement, HTMLSourceElement, HTMLVideoElement, HTMLAudioElement].forEach((ctor) => {
+  // `src` of <video> and <audio> is inherited: the accessor lives on HTMLMediaElement, so listing
+  // HTMLVideoElement / HTMLAudioElement here would find no own descriptor and patch nothing.
+  [HTMLImageElement, HTMLSourceElement, HTMLMediaElement].forEach((ctor) => {
     const descriptor = Object.getOwnPropertyDescriptor(ctor.prototype, 'src');
     if (!descriptor?.set) return;
     const { set } = descriptor;
