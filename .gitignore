@@ -109,3 +109,8 @@ src-tauri/gen/android/app/src/*
 
 # Legacy files
 LEGACY/
+
+# OpenClaw
+USER.md
+SOUL.md
+IDENTITY.md
