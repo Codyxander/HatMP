@@ -1,0 +1,41 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|apply_patch)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const r=require('node:child_process').execSync('git rev-parse --show-toplevel').toString().trim();import(require('node:url').pathToFileURL(r+'/.codex/hooks/pre-edit-guard.js').href)\"",
+            "timeout": 15,
+            "statusMessage": "Checking protected paths"
+          }
+        ]
+      },
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const r=require('node:child_process').execSync('git rev-parse --show-toplevel').toString().trim();import(require('node:url').pathToFileURL(r+'/.codex/hooks/pre-commit-reuse.js').href)\"",
+            "timeout": 130,
+            "statusMessage": "Checking licences before commit"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^apply_patch$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const r=require('node:child_process').execSync('git rev-parse --show-toplevel').toString().trim();import(require('node:url').pathToFileURL(r+'/.codex/hooks/post-lint.js').href)\"",
+            "timeout": 60,
+            "statusMessage": "Linting the edited files"
+          }
+        ]
+      }
+    ]
+  }
+}

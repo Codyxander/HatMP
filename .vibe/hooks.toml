@@ -1,0 +1,29 @@
+# Copyright 2026 Codyxander.
+# SPDX-License-Identifier: Apache-2.0
+
+# Mistral Vibe counterpart of the hooks of .claude/settings.json.
+# "$(git rev-parse --show-toplevel)" works in sh, Git Bash and PowerShell, from any sub-folder.
+
+[[hooks]]
+name = "pre-edit-guard"
+type = "pre_tool"
+match = "re:read_file|grep|edit|write_file|search_replace|bash|git_bash|powershell|process_start"
+command = 'node "$(git rev-parse --show-toplevel)/.vibe/hooks/pre-edit-guard.js"'
+timeout = 15.0
+description = "Block writes to protected paths, access to secret files and the deny rules of .claude/settings.json"
+
+[[hooks]]
+name = "pre-commit-reuse"
+type = "pre_tool"
+match = "re:bash|git_bash|powershell|process_start"
+command = 'node "$(git rev-parse --show-toplevel)/.vibe/hooks/pre-commit-reuse.js"'
+timeout = 130.0
+description = "Run reuse lint before git commit"
+
+[[hooks]]
+name = "post-lint"
+type = "post_tool"
+match = "re:edit|write_file|search_replace"
+command = 'node "$(git rev-parse --show-toplevel)/.vibe/hooks/post-lint.js"'
+timeout = 60.0
+description = "Lint the edited file"
