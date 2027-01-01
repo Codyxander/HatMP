@@ -1,0 +1,16 @@
+{
+  "name": "hatmp-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker serving the HatMP download portal",
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "web:deploy": "cf deploy",
+    "web:dev": "cf dev"
+  },
+  "devDependencies": {
+    "cf": "^1.4.0",
+    "wrangler": "^4.177.0"
+  }
+}

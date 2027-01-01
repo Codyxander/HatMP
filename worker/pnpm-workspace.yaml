@@ -1,0 +1,9 @@
+# Copyright 2026 Codyxander.
+# SPDX-License-Identifier: Apache-2.0
+
+allowBuilds:
+  esbuild: true
+  workerd: true
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+
