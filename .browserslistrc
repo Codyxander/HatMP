@@ -1,0 +1,8 @@
+# Copyright 2026 Codyxander.
+# SPDX-License-Identifier: Apache-2.0
+
+# WebView engines used by Tauri.
+# Windows and Android use Chromium; Linux uses WebKitGTK.
+chrome >= 105
+edge >= 105
+safari >= 15

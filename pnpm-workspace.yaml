@@ -1,0 +1,25 @@
+# Copyright 2026 Codyxander.
+# SPDX-License-Identifier: Apache-2.0
+
+allowBuilds:
+  '@parcel/watcher': true
+  cypress: true
+patchedDependencies:
+  postcss-px-to-viewport-8-plugin@1.2.5: patches/postcss-px-to-viewport-8-plugin-npm-1.2.5.patch
+overrides:
+  glob: ^14.0.6
+  minimatch: ^11.0.8
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+minimumReleaseAgeExclude:
+  - typescript-eslint@8.79.0
+  - '@typescript-eslint/eslint-plugin@8.79.0'
+  - '@typescript-eslint/parser@8.79.0'
+  - '@typescript-eslint/project-service@8.79.0'
+  - '@typescript-eslint/scope-manager@8.79.0'
+  - '@typescript-eslint/tsconfig-utils@8.79.0'
+  - '@typescript-eslint/type-utils@8.79.0'
+  - '@typescript-eslint/types@8.79.0'
+  - '@typescript-eslint/typescript-estree@8.79.0'
+  - '@typescript-eslint/utils@8.79.0'
+  - '@typescript-eslint/visitor-keys@8.79.0'
