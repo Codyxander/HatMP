@@ -1,0 +1,38 @@
+# Copyright 2026 Codyxander.
+# SPDX-License-Identifier: Apache-2.0
+
+# Licensing of the files that cannot carry an SPDX header (https://reuse.software/spec-3.3/).
+# Any other file needs the header itself.
+
+version = 1
+
+[[annotations]]
+path = [
+  ".claude/hooks/package.json",
+  ".claude/settings.json",
+  ".claude/settings.local.json",
+  ".codex/hooks.json",
+  "package.json",
+  "pnpm-lock.yaml",
+  "tsconfig.json",
+  "worker/package.json",
+  "worker/pnpm-lock.yaml",
+]
+SPDX-FileCopyrightText = "2026 Codyxander"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+  "public/favicon.ico",
+  "public/favicon.png",
+  "website/favicon.ico",
+  "website/logo.png",
+]
+SPDX-FileCopyrightText = "2026 Codyxander"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# The patch quotes and changes the code of the original package, which is under MIT.
+[[annotations]]
+path = "patches/postcss-px-to-viewport-8-plugin-npm-1.2.5.patch"
+SPDX-FileCopyrightText = ["lkxian888", "2026 Codyxander"]
+SPDX-License-Identifier = "MIT"
