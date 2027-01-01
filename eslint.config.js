@@ -13,6 +13,7 @@ import pluginNoUnsanitized from 'eslint-plugin-no-unsanitized';
 const NODE_TOOLING_SCRIPTS = [
   '.claude/**/*.{js,mjs,cjs}',
   '.codex/**/*.{js,mjs,cjs}',
+  '.hermes/**/*.{js,mjs,cjs}',
   '.vibe/**/*.{js,mjs,cjs}',
   'scripts/**/*.{js,mjs,cjs}',
 ];
