@@ -9,7 +9,7 @@ patchedDependencies:
 overrides:
   glob: ^14.0.6
   minimatch: ^11.0.8
-minimumReleaseAge: 10080
+minimumReleaseAge: 1440
 minimumReleaseAgeStrict: true
 minimumReleaseAgeExclude:
   - typescript-eslint@8.79.0
